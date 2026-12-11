@@ -804,7 +804,12 @@
 
       let tabletopHTML = '';
       let panelHTML = '';
-      const hasBottomPanel = step.type === 'ferment' || step.type === 'bake';
+      const hasBottomPanel = step.type === 'ferment';
+
+      function calcKnobDeg(val, min, max) {
+        const ratio = Math.max(0, Math.min(1, (val - min) / Math.max(1, max - min)));
+        return Math.round(-135 + ratio * 270);
+      }
 
       if (step.type === 'mix') {
         const half = Math.ceil(ingredientList.length / 2);
@@ -908,47 +913,44 @@
           </div>
         `;
       } else if (step.type === 'bake') {
-        const tempStep = step.isChillSet ? 1 : 5;
         const unit = step.isChillSet ? '时' : '分';
-        panelHTML = `
-          <div class="panel card">
-            <div class="dial-grid">
-              <div class="dial-pod">
-                <div class="dial-top">
-                  <span class="dial-icon">${step.isChillSet ? '❄️ 温度' : step.isFry ? '🍳 油温' : '🔥 炉温'}</span>
-                  <span class="dial-val" id="oTempNum">${state.temp}°C</span>
-                </div>
-                <div class="dial-ctrl">
-                  <button class="dial-btn" id="oTempMinus" type="button">−</button>
-                  <input class="bakery-range" id="oTempRange" type="range" step="${tempStep}" min="${step.minTemp}" max="${step.maxTemp}" value="${state.temp}" />
-                  <button class="dial-btn" id="oTempPlus" type="button">+</button>
-                </div>
+        const tempDeg = calcKnobDeg(state.temp, step.minTemp, step.maxTemp);
+        const timeDeg = calcKnobDeg(state.time, step.minTime, step.maxTime);
+        tabletopHTML = `
+          <div class="oven-knob-panel">
+            <div class="rotary-unit">
+              <span class="rotary-title">${step.isChillSet ? '❄️ 温度' : step.isFry ? '🍳 油温' : '🔥 温度'}</span>
+              <div class="knob-ring" id="tempKnob" role="slider" aria-label="温度旋钮">
+                <div class="knob-cap" id="tempKnobCap" style="transform:rotate(${tempDeg}deg)"></div>
               </div>
-              <div class="dial-pod">
-                <div class="dial-top">
-                  <span class="dial-icon">⏰ 时长</span>
-                  <span class="dial-val" id="oTimeNum">${state.time}${unit}</span>
-                </div>
-                <div class="dial-ctrl">
-                  <button class="dial-btn" id="oTimeMinus" type="button">−</button>
-                  <input class="bakery-range" id="oTimeRange" type="range" step="1" min="${step.minTime}" max="${step.maxTime}" value="${state.time}" />
-                  <button class="dial-btn" id="oTimePlus" type="button">+</button>
-                </div>
+              <div class="rotary-readout">
+                <button class="rotary-nudge" id="oTempMinus" type="button">−</button>
+                <span class="rotary-val" id="oTempNum">${state.temp}°C</span>
+                <button class="rotary-nudge" id="oTempPlus" type="button">+</button>
               </div>
             </div>
-            ${step.needsSteam ? `
-              <div class="switch-dock">
-                <button class="rocker-btn ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
-                  ${state.steamOn ? '💨 蒸汽已开 ✓' : '💨 开启蒸汽'}
-                </button>
+
+            <div class="rotary-unit">
+              <span class="rotary-title">⏰ 时间</span>
+              <div class="knob-ring" id="timeKnob" role="slider" aria-label="时间旋钮">
+                <div class="knob-cap" id="timeKnobCap" style="transform:rotate(${timeDeg}deg)"></div>
               </div>
+              <div class="rotary-readout">
+                <button class="rotary-nudge" id="oTimeMinus" type="button">−</button>
+                <span class="rotary-val" id="oTimeNum">${state.time}${unit}</span>
+                <button class="rotary-nudge" id="oTimePlus" type="button">+</button>
+              </div>
+            </div>
+
+            ${step.needsSteam ? `
+              <button class="oven-led-btn ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
+                <span class="led-dot"></span><span>💨 蒸汽</span>
+              </button>
             ` : ''}
             ${step.needsWaterBath ? `
-              <div class="switch-dock">
-                <button class="rocker-btn ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
-                  ${state.steamOn ? '♨️ 水浴已注水 ✓' : '♨️ 注入水浴温水'}
-                </button>
-              </div>
+              <button class="oven-led-btn ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
+                <span class="led-dot"></span><span>♨️ 水浴</span>
+              </button>
             ` : ''}
           </div>
         `;
@@ -975,7 +977,7 @@
           </div>
 
           <div class="canvas-shell card" id="canvasShell">
-            <canvas id="stageCanvas" class="stage-canvas ${hasBottomPanel ? '' : 'tall'}"></canvas>
+            <canvas id="stageCanvas" class="stage-canvas ${step.type === 'bake' ? 'oven' : (hasBottomPanel ? '' : 'tall')}"></canvas>
             <div class="center-drop-ring" id="dropOverlay" hidden><span class="drop-badge" id="dropBadge">松手放入</span></div>
             ${tabletopHTML}
             <div class="toast-pill ${statusTone}" id="stageFeedback" ${feedbackText ? '' : 'hidden'}>${feedbackText}</div>
@@ -1361,32 +1363,111 @@
       }
 
       if (step.type === 'bake') {
-        const oTempR = document.getElementById('oTempRange');
         const oTempN = document.getElementById('oTempNum');
-        const oTimeR = document.getElementById('oTimeRange');
         const oTimeN = document.getElementById('oTimeNum');
+        const tempCap = document.getElementById('tempKnobCap');
+        const timeCap = document.getElementById('timeKnobCap');
         const tempStep = step.isChillSet ? 1 : 5;
         const unit = step.isChillSet ? '时' : '分';
+
+        const degFor = (val, min, max) => Math.round(-135 + Math.max(0, Math.min(1, (val - min) / Math.max(1, max - min))) * 270);
+
         const setOTemp = (v) => {
           if (state.isBaking) return;
-          state.temp = Math.max(step.minTemp, Math.min(step.maxTemp, v));
-          oTempR.value = state.temp;
-          oTempN.textContent = `${state.temp}°C`;
-          Sound.play('tap', 60);
+          const snapped = Math.round(v / tempStep) * tempStep;
+          const next = Math.max(step.minTemp, Math.min(step.maxTemp, snapped));
+          if (next === state.temp) return;
+          state.temp = next;
+          if (oTempN) oTempN.textContent = `${state.temp}°C`;
+          if (tempCap) tempCap.style.transform = `rotate(${degFor(state.temp, step.minTemp, step.maxTemp)}deg)`;
+          Sound.play('tap', 45);
+          Sound.vibrate(6);
         };
         const setOTime = (v) => {
           if (state.isBaking) return;
-          state.time = Math.max(step.minTime, Math.min(step.maxTime, v));
-          oTimeR.value = state.time;
-          oTimeN.textContent = `${state.time}${unit}`;
-          Sound.play('tap', 60);
+          const next = Math.max(step.minTime, Math.min(step.maxTime, Math.round(v)));
+          if (next === state.time) return;
+          state.time = next;
+          if (oTimeN) oTimeN.textContent = `${state.time}${unit}`;
+          if (timeCap) timeCap.style.transform = `rotate(${degFor(state.time, step.minTime, step.maxTime)}deg)`;
+          Sound.play('tap', 45);
+          Sound.vibrate(6);
         };
+
+        const bindRotaryKnob = (knobEl, getVal, min, max, stepSize, setVal) => {
+          if (!knobEl) return;
+          let pid = null;
+          let lastAngle = 0;
+          let lastX = 0;
+          let lastY = 0;
+          let accumSteps = 0;
+          let moved = false;
+
+          knobEl.addEventListener('pointerdown', (e) => {
+            if (state.isBaking) return;
+            e.preventDefault();
+            pid = e.pointerId;
+            moved = false;
+            accumSteps = 0;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            const r = knobEl.getBoundingClientRect();
+            lastAngle = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+            knobEl.classList.add('turning');
+            try { knobEl.setPointerCapture(e.pointerId); } catch (_) {}
+          });
+
+          knobEl.addEventListener('pointermove', (e) => {
+            if (pid !== e.pointerId || state.isBaking) return;
+            const r = knobEl.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            if (Math.hypot(dx, dy) > 2) moved = true;
+            const distFromCenter = Math.hypot(e.clientX - cx, e.clientY - cy);
+            const curAngle = Math.atan2(e.clientY - cy, e.clientX - cx);
+            let delta = 0;
+            if (distFromCenter >= 20) {
+              let da = curAngle - lastAngle;
+              if (da > Math.PI) da -= Math.PI * 2;
+              if (da < -Math.PI) da += Math.PI * 2;
+              delta = da * 5.2;
+            } else {
+              delta = (dx - dy) * 0.11;
+            }
+            lastAngle = curAngle;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            accumSteps += delta;
+            if (Math.abs(accumSteps) >= 1) {
+              const stepCount = accumSteps > 0 ? Math.floor(accumSteps) : Math.ceil(accumSteps);
+              accumSteps -= stepCount;
+              setVal(getVal() + stepCount * stepSize);
+            }
+          });
+
+          const endKnob = (e) => {
+            if (pid !== e.pointerId) return;
+            knobEl.classList.remove('turning');
+            pid = null;
+            if (!moved && !state.isBaking) {
+              const r = knobEl.getBoundingClientRect();
+              const dir = e.clientX >= r.left + r.width / 2 ? 1 : -1;
+              setVal(getVal() + dir * stepSize);
+            }
+          };
+          knobEl.addEventListener('pointerup', endKnob);
+          knobEl.addEventListener('pointercancel', endKnob);
+        };
+
+        bindRotaryKnob(document.getElementById('tempKnob'), () => state.temp, step.minTemp, step.maxTemp, tempStep, setOTemp);
+        bindRotaryKnob(document.getElementById('timeKnob'), () => state.time, step.minTime, step.maxTime, 1, setOTime);
+
         document.getElementById('oTempMinus').addEventListener('click', () => setOTemp(state.temp - tempStep));
         document.getElementById('oTempPlus').addEventListener('click', () => setOTemp(state.temp + tempStep));
-        oTempR.addEventListener('input', () => setOTemp(Number(oTempR.value)));
         document.getElementById('oTimeMinus').addEventListener('click', () => setOTime(state.time - 1));
         document.getElementById('oTimePlus').addEventListener('click', () => setOTime(state.time + 1));
-        oTimeR.addEventListener('input', () => setOTime(Number(oTimeR.value)));
 
         const steamBtn = document.getElementById('steamBtn');
         if (steamBtn) {
@@ -1394,10 +1475,8 @@
             if (state.isBaking) return;
             state.steamOn = !state.steamOn;
             Sound.play('sprinkle', 0);
+            Sound.vibrate(10);
             steamBtn.classList.toggle('on', state.steamOn);
-            steamBtn.textContent = step.needsWaterBath
-              ? (state.steamOn ? '♨️ 水浴已注水 ✓' : '♨️ 注入水浴温水')
-              : (state.steamOn ? '💨 蒸汽已开 ✓' : '💨 开启蒸汽');
           });
         }
 

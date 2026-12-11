@@ -27,7 +27,7 @@
     <canvas
       type="2d"
       id="stageCanvas"
-      class="stage-canvas {{(currentStep.type !== 'ferment' && currentStep.type !== 'bake') ? 'tall' : ''}}"
+      class="stage-canvas {{currentStep.type === 'bake' ? 'oven' : (currentStep.type !== 'ferment' ? 'tall' : '')}}"
       disable-scroll="true"
       bindtouchstart="onCanvasTouchStart"
       catchtouchmove="onCanvasTouchMove"
@@ -204,6 +204,62 @@
       </view>
     </view>
 
+    <!-- 复古烤箱右侧实物旋转按钮面板（直接镶嵌在烤箱右侧！） -->
+    <view class="oven-knob-panel" wx:if="{{currentStep.type === 'bake'}}">
+      <view class="rotary-unit">
+        <text class="rotary-title">{{currentStep.isChillSet ? '❄️ 温度' : currentStep.isFry ? '🍳 油温' : '🔥 温度'}}</text>
+        <view
+          class="knob-ring"
+          id="tempKnob"
+          bindtouchstart="onKnobStart"
+          catchtouchmove="onKnobMove"
+          bindtouchend="onKnobEnd"
+          data-knob="temp"
+        >
+          <view class="knob-ring-inner"></view>
+          <view class="knob-cap" style="transform: rotate({{ovenTempDeg}}deg);">
+            <view class="knob-pointer"></view>
+          </view>
+        </view>
+        <view class="rotary-readout">
+          <view class="rotary-nudge" bindtap="onAdjustOvenTemp" data-delta="{{currentStep.isChillSet ? -1 : -5}}">−</view>
+          <text class="rotary-val">{{ovenTemp}}°C</text>
+          <view class="rotary-nudge" bindtap="onAdjustOvenTemp" data-delta="{{currentStep.isChillSet ? 1 : 5}}">+</view>
+        </view>
+      </view>
+
+      <view class="rotary-unit">
+        <text class="rotary-title">⏰ 时间</text>
+        <view
+          class="knob-ring"
+          id="timeKnob"
+          bindtouchstart="onKnobStart"
+          catchtouchmove="onKnobMove"
+          bindtouchend="onKnobEnd"
+          data-knob="time"
+        >
+          <view class="knob-ring-inner"></view>
+          <view class="knob-cap" style="transform: rotate({{ovenTimeDeg}}deg);">
+            <view class="knob-pointer"></view>
+          </view>
+        </view>
+        <view class="rotary-readout">
+          <view class="rotary-nudge" bindtap="onAdjustOvenTime" data-delta="-1">−</view>
+          <text class="rotary-val">{{ovenTime}}{{currentStep.isChillSet ? '时' : '分'}}</text>
+          <view class="rotary-nudge" bindtap="onAdjustOvenTime" data-delta="1">+</view>
+        </view>
+      </view>
+
+      <view class="oven-led-btn {{steamOn ? 'on' : ''}}" wx:if="{{currentStep.needsSteam}}" bindtap="onToggleSteam">
+        <view class="oven-led-dot"></view>
+        <text>💨 蒸汽</text>
+      </view>
+      <view class="oven-led-btn {{steamOn ? 'on' : ''}}" wx:if="{{currentStep.needsWaterBath}}" bindtap="onToggleSteam">
+        <view class="oven-led-dot"></view>
+        <text>♨️ 水浴</text>
+      </view>
+    </view>
+
     <view class="toast-pill {{statusTone}}" wx:if="{{feedbackText}}">
       <text>{{feedbackText}}</text>
     </view>
@@ -271,71 +327,6 @@
       </view>
       <view class="btn-secondary poke-btn" bindtap="onPokeTest">
         <text>👆 戳洞</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- 复古烤箱 / 油锅 / 冷藏柜 双旋钮面板 -->
-  <view class="panel card" wx:if="{{currentStep.type === 'bake'}}">
-    <view class="dial-grid">
-      <view class="dial-pod">
-        <view class="dial-top">
-          <text class="dial-icon">{{currentStep.isChillSet ? '❄️ 温度' : currentStep.isFry ? '🍳 油温' : '🔥 炉温'}}</text>
-          <text class="dial-val">{{ovenTemp}}°C</text>
-        </view>
-        <view class="dial-ctrl">
-          <view class="dial-btn" bindtap="onAdjustOvenTemp" data-delta="{{currentStep.isChillSet ? -1 : -5}}">−</view>
-          <slider
-            class="dial-slider"
-            min="{{currentStep.minTemp}}"
-            max="{{currentStep.maxTemp}}"
-            step="{{currentStep.isChillSet ? 1 : 5}}"
-            value="{{ovenTemp}}"
-            disabled="{{isBaking}}"
-            activeColor="{{currentStep.isChillSet ? '#5697C7' : '#E07535'}}"
-            backgroundColor="#EFE0CB"
-            block-size="16"
-            bindchange="onOvenTempChange"
-            bindchanging="onOvenTempChange"
-          />
-          <view class="dial-btn" bindtap="onAdjustOvenTemp" data-delta="{{currentStep.isChillSet ? 1 : 5}}">+</view>
-        </view>
-      </view>
-
-      <view class="dial-pod">
-        <view class="dial-top">
-          <text class="dial-icon">⏰ 时长</text>
-          <text class="dial-val">{{ovenTime}}{{currentStep.isChillSet ? '时' : '分'}}</text>
-        </view>
-        <view class="dial-ctrl">
-          <view class="dial-btn" bindtap="onAdjustOvenTime" data-delta="-1">−</view>
-          <slider
-            class="dial-slider"
-            min="{{currentStep.minTime}}"
-            max="{{currentStep.maxTime}}"
-            step="1"
-            value="{{ovenTime}}"
-            disabled="{{isBaking}}"
-            activeColor="{{currentStep.isChillSet ? '#5697C7' : '#E07535'}}"
-            backgroundColor="#EFE0CB"
-            block-size="16"
-            bindchange="onOvenTimeChange"
-            bindchanging="onOvenTimeChange"
-          />
-          <view class="dial-btn" bindtap="onAdjustOvenTime" data-delta="1">+</view>
-        </view>
-      </view>
-    </view>
-
-    <view class="switch-dock" wx:if="{{currentStep.needsSteam}}">
-      <view class="rocker-btn {{steamOn ? 'on' : ''}}" bindtap="onToggleSteam">
-        <text>{{steamOn ? '💨 蒸汽已开 ✓' : '💨 开启蒸汽'}}</text>
-      </view>
-    </view>
-
-    <view class="switch-dock" wx:if="{{currentStep.needsWaterBath}}">
-      <view class="rocker-btn {{steamOn ? 'on' : ''}}" bindtap="onToggleSteam">
-        <text>{{steamOn ? '♨️ 水浴已注水 ✓' : '♨️ 注入水浴温水'}}</text>
       </view>
     </view>
   </view>

@@ -7786,12 +7786,12 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
   ctx.fillStyle = '#EFE2D1';
   ctx.fillRect(0, 0, w, h);
 
-  const ovenW = w - 26;
+  const ovenW = w - 20;
   const ovenH = h - 20;
-  const ox = 13;
+  const ox = 10;
   const oy = 10;
 
-  // 复古奶油搪瓷石板烤箱外壳
+  // 复古奶油搪瓷石板烤箱外壳（右侧预留真实旋钮控制面板区）
   const shellGrad = ctx.createLinearGradient(ox, oy, ox, oy + ovenH);
   shellGrad.addColorStop(0, '#FFFBF3');
   shellGrad.addColorStop(1, '#EFE0CC');
@@ -7802,9 +7802,27 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
   ctx.fill();
   ctx.stroke();
 
-  // 顶部拉丝黄铜面板条
+  // 左侧观察舱 + 右侧旋钮金属控制面板
+  const panelW = Math.max(96, Math.round(ovenW * 0.31));
+  const winX = ox + 14;
+  const winW = ovenW - panelW - 34;
+  const winCX = winX + winW / 2;
+  const panelX = winX + winW + 10;
+
+  // 右侧拉丝香槟金旋钮背板（物理旋钮直接镶嵌在此区域上）
+  const bezelGrad = ctx.createLinearGradient(panelX, oy + 12, panelX + panelW, oy + ovenH - 12);
+  bezelGrad.addColorStop(0, '#F5EBDC');
+  bezelGrad.addColorStop(1, '#E6D4BC');
+  ctx.fillStyle = bezelGrad;
+  ctx.strokeStyle = '#D5BC9A';
+  ctx.lineWidth = 1.6;
+  roundRectPath(ctx, panelX, oy + 12, panelW, ovenH - 24, 16);
+  ctx.fill();
+  ctx.stroke();
+
+  // 顶部拉丝黄铜数显条（位于左观察窗上方）
   ctx.fillStyle = '#E5D3BC';
-  roundRectPath(ctx, ox + 16, oy + 12, ovenW - 32, 26, 9);
+  roundRectPath(ctx, winX, oy + 12, winW, 28, 9);
   ctx.fill();
 
   const temp = state.temp !== undefined ? state.temp : step.defaultTemp;
@@ -7814,33 +7832,46 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
 
   ctx.fillStyle = baking ? '#E6513C' : '#6FA364';
   ctx.beginPath();
-  ctx.arc(ox + 32, oy + 25, 5, 0, Math.PI * 2);
+  ctx.arc(winX + 14, oy + 26, 4.5, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = '#573620';
-  ctx.font = 'bold 12px sans-serif';
+  ctx.font = 'bold 11.5px sans-serif';
   ctx.textAlign = 'center';
-  const unit = step.isChillSet ? '小时' : '分钟';
-  const modePrefix = step.isChillSet ? '❄️ 冷藏定型' : step.isFry ? '🍳 恒温油炸' : '🔥 炉内烘烤';
-  const extraTag = state.steamOn ? (step.needsWaterBath ? ' · ♨️水浴开启' : ' · 💨蒸汽开启') : '';
+  const unit = step.isChillSet ? '时' : '分';
+  const modePrefix = step.isChillSet ? '❄️ 冷藏' : step.isFry ? '🍳 油炸' : '🔥 烘烤';
+  const extraTag = state.steamOn ? (step.needsWaterBath ? ' · ♨️水浴' : ' · 💨蒸汽') : '';
   ctx.fillText(
     baking
-      ? `${modePrefix} ${temp}°C · ${Math.round(bakeProgress * time)}/${time} ${unit}`
-      : `预设 ${temp}°C · ${time} ${unit}${extraTag}`,
-    cx + 6,
-    oy + 29
+      ? `${modePrefix} ${temp}°C · ${Math.round(bakeProgress * time)}/${time}${unit}`
+      : `${temp}°C · ${time}${unit}${extraTag}`,
+    winCX + 6,
+    oy + 30
   );
 
+  // 复古不锈钢炉门横把手
+  const handleGrad = ctx.createLinearGradient(0, oy + 46, 0, oy + 54);
+  handleGrad.addColorStop(0, '#FBF7F0');
+  handleGrad.addColorStop(0.5, '#D7C3AA');
+  handleGrad.addColorStop(1, '#A98B68');
+  ctx.fillStyle = handleGrad;
+  roundRectPath(ctx, winX + 14, oy + 46, winW - 28, 7, 3.5);
+  ctx.fill();
+
   // 烤箱耐高温玻璃视窗
-  const winX = ox + 18;
-  const winY = oy + 46;
-  const winW = ovenW - 36;
-  const winH = ovenH - 64;
-  const heatGlow = baking ? 0.5 + 0.14 * Math.sin(t * 4.5) : 0.12;
+  const winY = oy + 60;
+  const winH = ovenH - 76;
+  const heatGlow = baking ? 0.5 + 0.14 * Math.sin(t * 4.5) : (step.isChillSet ? 0.08 : 0.14);
   const winGrad = ctx.createLinearGradient(0, winY, 0, winY + winH);
-  winGrad.addColorStop(0, `rgba(255, 134, 58, ${heatGlow})`);
-  winGrad.addColorStop(0.5, '#3E271A');
-  winGrad.addColorStop(1, `rgba(255, 118, 42, ${heatGlow * 0.85})`);
+  if (step.isChillSet) {
+    winGrad.addColorStop(0, 'rgba(150, 210, 245, 0.34)');
+    winGrad.addColorStop(0.55, '#2A4357');
+    winGrad.addColorStop(1, 'rgba(130, 196, 238, 0.25)');
+  } else {
+    winGrad.addColorStop(0, `rgba(255, 134, 58, ${heatGlow})`);
+    winGrad.addColorStop(0.5, '#3E271A');
+    winGrad.addColorStop(1, `rgba(255, 118, 42, ${heatGlow * 0.85})`);
+  }
 
   ctx.fillStyle = winGrad;
   ctx.strokeStyle = '#62402C';
@@ -7849,27 +7880,27 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
   ctx.fill();
   ctx.stroke();
 
-  if (baking) {
-    ctx.strokeStyle = 'rgba(255, 118, 52, 0.9)';
+  if (baking && !step.isChillSet) {
+    ctx.strokeStyle = 'rgba(255, 118, 52, 0.92)';
     ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.moveTo(winX + 18, winY + 13);
-    ctx.lineTo(winX + winW - 18, winY + 13);
+    ctx.moveTo(winX + 16, winY + 13);
+    ctx.lineTo(winX + winW - 16, winY + 13);
     ctx.stroke();
   }
 
   // 烘焙石板/金属烤盘
   ctx.fillStyle = '#4A3930';
-  roundRectPath(ctx, winX + 16, winY + winH - 24, winW - 32, 9, 3.5);
+  roundRectPath(ctx, winX + 14, winY + winH - 26, winW - 28, 9, 3.5);
   ctx.fill();
 
   const idealMidTemp = (step.idealTempMin + step.idealTempMax) / 2;
   const idealMidTime = (step.idealTimeMin + step.idealTimeMax) / 2;
-  const targetBrown = (temp / idealMidTemp) * (time / idealMidTime);
+  const targetBrown = (temp / Math.max(1, idealMidTemp)) * (time / Math.max(1, idealMidTime));
   const currentBrown = lerp(0.08, Math.min(1.52, targetBrown), bakeProgress);
-  const riseScale = lerp(0.84, 1.14, Math.min(1, bakeProgress * 1.25));
+  const riseScale = lerp(0.84, 1.12, Math.min(1, bakeProgress * 1.25));
 
-  drawBreadIcon(ctx, cx, winY + winH - 52, riseScale, bread.id, {
+  drawBreadIcon(ctx, winCX, winY + winH - 56, riseScale, bread.id, {
     brownness: currentBrown,
     steam: baking && state.steamOn,
     frosting: false,
@@ -7883,9 +7914,9 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
     roundRectPath(
       ctx,
       winX + 4,
-      step.needsWaterBath ? winY + winH - 36 : winY + 4,
+      step.needsWaterBath ? winY + winH - 38 : winY + 4,
       winW - 8,
-      step.needsWaterBath ? 30 : winH - 8,
+      step.needsWaterBath ? 32 : winH - 8,
       10
     );
     ctx.fill();
@@ -7896,8 +7927,8 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
   ctx.lineWidth = 7;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(winX + 22, winY + 24);
-  ctx.lineTo(winX + 56, winY + 58);
+  ctx.moveTo(winX + 18, winY + 24);
+  ctx.lineTo(winX + 48, winY + 54);
   ctx.stroke();
 }
 

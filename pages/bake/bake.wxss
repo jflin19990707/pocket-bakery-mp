@@ -144,6 +144,131 @@
 .stage-canvas.tall {
   height: 760rpx;
 }
+.stage-canvas.oven {
+  height: 700rpx;
+}
+
+/* 复古烤箱右侧实物旋转按钮面板 */
+.oven-knob-panel {
+  position: absolute;
+  top: 44rpx;
+  bottom: 44rpx;
+  right: 38rpx;
+  width: 29%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  z-index: 9;
+}
+.rotary-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  width: 100%;
+}
+.rotary-title {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #775336;
+}
+.knob-ring {
+  position: relative;
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -135deg, rgba(138, 92, 48, 0.52) 0deg 2deg, transparent 2deg 27deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.knob-ring-inner {
+  position: absolute;
+  top: 12rpx; right: 12rpx; bottom: 12rpx; left: 12rpx;
+  border-radius: 50%;
+  background: #EDE0CE;
+  pointer-events: none;
+}
+.knob-cap {
+  position: relative;
+  z-index: 2;
+  width: 98rpx;
+  height: 98rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFFDF9 0%, #EFE1CE 58%, #CFB593 100%);
+  border: 4rpx solid #B89368;
+  box-shadow: 0 10rpx 20rpx rgba(84, 48, 18, 0.28), 0 4rpx 0 #A47E54;
+  pointer-events: none;
+}
+.knob-pointer {
+  position: absolute;
+  top: 10rpx;
+  left: 50%;
+  width: 8rpx;
+  height: 28rpx;
+  transform: translateX(-50%);
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #D95B26 0%, #9E3810 100%);
+}
+.rotary-readout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+}
+.rotary-nudge {
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 50%;
+  border: 2rpx solid #D3B48D;
+  background: #FFFBF2;
+  color: #845124;
+  font-size: 22rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rotary-val {
+  min-width: 80rpx;
+  text-align: center;
+  font-size: 21rpx;
+  font-weight: 800;
+  color: #5C361A;
+  background: #FFF9EE;
+  border: 2rpx solid #DFC5A2;
+  border-radius: 10rpx;
+  padding: 2rpx 6rpx;
+}
+.oven-led-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #FFFDF8 0%, #EFE0CA 100%);
+  border: 3rpx solid #C8A579;
+  box-shadow: 0 5rpx 0 #B38D60;
+  color: #6B4424;
+  font-size: 20rpx;
+  font-weight: 800;
+}
+.oven-led-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #B8A99A;
+}
+.oven-led-btn.on {
+  background: linear-gradient(180deg, #E8F6E3 0%, #CFEAC6 100%);
+  border-color: #6EA565;
+  box-shadow: 0 5rpx 0 #558C4D;
+  color: #2E6428;
+}
+.oven-led-btn.on .oven-led-dot {
+  background: #4CC742;
+}
 
 /* 桌面内置真实食材小碗（左右直接摆在木案板两侧） */
 .table-ing-col {

@@ -54,6 +54,8 @@ Page({
     // 烤箱
     ovenTemp: 200,
     ovenTime: 15,
+    ovenTempDeg: 0,
+    ovenTimeDeg: 0,
     steamOn: false,
     isBaking: false
   },
@@ -343,6 +345,8 @@ Page({
       this._state.steamOn = false;
       patch.ovenTemp = step.defaultTemp;
       patch.ovenTime = step.defaultTime;
+      patch.ovenTempDeg = this.calcKnobDeg(step.defaultTemp, step.minTemp, step.maxTemp);
+      patch.ovenTimeDeg = this.calcKnobDeg(step.defaultTime, step.minTime, step.maxTime);
       patch.steamOn = false;
     }
 
@@ -1089,40 +1093,142 @@ Page({
     });
   },
 
-  /* ================= 烤箱控制 ================= */
+  /* ================= 复古烤箱实物旋转按钮控制 ================= */
+
+  calcKnobDeg(val, min, max) {
+    const ratio = Math.max(0, Math.min(1, (val - min) / Math.max(1, max - min)));
+    return Math.round(-135 + ratio * 270);
+  },
+
+  onKnobStart(e) {
+    if (this.data.isBaking) return;
+    const touch = e.touches && e.touches[0];
+    if (!touch) return;
+    const which = e.currentTarget.dataset.knob;
+    this._knob = {
+      which,
+      lastX: touch.clientX,
+      lastY: touch.clientY,
+      accum: 0,
+      moved: false,
+      cx: touch.clientX,
+      cy: touch.clientY,
+      lastAngle: 0,
+      ready: false
+    };
+    wx.createSelectorQuery()
+      .select(which === 'temp' ? '#tempKnob' : '#timeKnob')
+      .boundingClientRect((rect) => {
+        if (rect && this._knob && this._knob.which === which) {
+          this._knob.cx = rect.left + rect.width / 2;
+          this._knob.cy = rect.top + rect.height / 2;
+          this._knob.lastAngle = Math.atan2(touch.clientY - this._knob.cy, touch.clientX - this._knob.cx);
+          this._knob.ready = true;
+        }
+      })
+      .exec();
+  },
+
+  onKnobMove(e) {
+    const kb = this._knob;
+    const touch = e.touches && e.touches[0];
+    if (!kb || !touch || this.data.isBaking) return;
+    const step = this._currentStep;
+    if (!step) return;
+    const dx = touch.clientX - kb.lastX;
+    const dy = touch.clientY - kb.lastY;
+    if (Math.hypot(dx, dy) > 2) kb.moved = true;
+
+    let delta = 0;
+    const distFromCenter = kb.ready ? Math.hypot(touch.clientX - kb.cx, touch.clientY - kb.cy) : 0;
+    if (kb.ready && distFromCenter >= 18) {
+      const curAngle = Math.atan2(touch.clientY - kb.cy, touch.clientX - kb.cx);
+      let da = curAngle - kb.lastAngle;
+      if (da > Math.PI) da -= Math.PI * 2;
+      if (da < -Math.PI) da += Math.PI * 2;
+      kb.lastAngle = curAngle;
+      delta = da * 5.2;
+    } else {
+      delta = (dx - dy) * 0.11;
+    }
+    kb.lastX = touch.clientX;
+    kb.lastY = touch.clientY;
+    kb.accum += delta;
+
+    if (Math.abs(kb.accum) >= 1) {
+      const cnt = kb.accum > 0 ? Math.floor(kb.accum) : Math.ceil(kb.accum);
+      kb.accum -= cnt;
+      if (kb.which === 'temp') {
+        const unitStep = step.isChillSet ? 1 : 5;
+        this.applyOvenTemp(this.data.ovenTemp + cnt * unitStep);
+      } else {
+        this.applyOvenTime(this.data.ovenTime + cnt);
+      }
+    }
+  },
+
+  onKnobEnd(e) {
+    const kb = this._knob;
+    this._knob = null;
+    if (!kb || this.data.isBaking) return;
+    if (!kb.moved) {
+      const touch = (e.changedTouches && e.changedTouches[0]) || null;
+      const step = this._currentStep;
+      const dir = (touch && kb.ready && touch.clientX < kb.cx) ? -1 : 1;
+      if (kb.which === 'temp') {
+        this.applyOvenTemp(this.data.ovenTemp + dir * (step.isChillSet ? 1 : 5));
+      } else {
+        this.applyOvenTime(this.data.ovenTime + dir);
+      }
+    }
+  },
+
+  applyOvenTemp(val) {
+    const step = this._currentStep;
+    const unitStep = step.isChillSet ? 1 : 5;
+    const snapped = Math.round(val / unitStep) * unitStep;
+    const next = Math.max(step.minTemp, Math.min(step.maxTemp, snapped));
+    if (next === this.data.ovenTemp) return;
+    this._state.temp = next;
+    sound.play('tap', 45);
+    sound.vibrate('light');
+    this.setData({
+      ovenTemp: next,
+      ovenTempDeg: this.calcKnobDeg(next, step.minTemp, step.maxTemp)
+    });
+  },
+
+  applyOvenTime(val) {
+    const step = this._currentStep;
+    const next = Math.max(step.minTime, Math.min(step.maxTime, Math.round(val)));
+    if (next === this.data.ovenTime) return;
+    this._state.time = next;
+    sound.play('tap', 45);
+    sound.vibrate('light');
+    this.setData({
+      ovenTime: next,
+      ovenTimeDeg: this.calcKnobDeg(next, step.minTime, step.maxTime)
+    });
+  },
 
   onAdjustOvenTemp(e) {
     if (this.data.isBaking) return;
-    const step = this._currentStep;
-    const delta = Number(e.currentTarget.dataset.delta);
-    const next = Math.max(step.minTemp, Math.min(step.maxTemp, this.data.ovenTemp + delta));
-    this._state.temp = next;
-    sound.play('tap', 60);
-    this.setData({ ovenTemp: next });
+    this.applyOvenTemp(this.data.ovenTemp + Number(e.currentTarget.dataset.delta));
   },
 
   onOvenTempChange(e) {
     if (this.data.isBaking) return;
-    const val = Number(e.detail.value);
-    this._state.temp = val;
-    this.setData({ ovenTemp: val });
+    this.applyOvenTemp(Number(e.detail.value));
   },
 
   onAdjustOvenTime(e) {
     if (this.data.isBaking) return;
-    const step = this._currentStep;
-    const delta = Number(e.currentTarget.dataset.delta);
-    const next = Math.max(step.minTime, Math.min(step.maxTime, this.data.ovenTime + delta));
-    this._state.time = next;
-    sound.play('tap', 60);
-    this.setData({ ovenTime: next });
+    this.applyOvenTime(this.data.ovenTime + Number(e.currentTarget.dataset.delta));
   },
 
   onOvenTimeChange(e) {
     if (this.data.isBaking) return;
-    const val = Number(e.detail.value);
-    this._state.time = val;
-    this.setData({ ovenTime: val });
+    this.applyOvenTime(Number(e.detail.value));
   },
 
   onToggleSteam() {
