@@ -1,0 +1,8 @@
+<view class="art-wrap" style="width:{{width}}rpx;height:{{height}}rpx;">
+  <canvas
+    type="2d"
+    id="artCanvas"
+    class="art-canvas"
+    style="width:{{width}}rpx;height:{{height}}rpx;"
+  ></canvas>
+</view>

@@ -1,0 +1,120 @@
+<view class="result-page safe-bottom" wx:if="{{result}}">
+  <!-- 顶部出炉舞台卡片 -->
+  <view class="hero-stage card {{result.success ? 'hero-success' : 'hero-fail'}} anim-pop">
+    <view class="ribbon-tag {{result.success ? 'pill-gold' : 'pill-rose'}}">
+      <text>{{result.success ? '✨ 叮！热腾腾出炉啦 ✨' : '💨 叮！好像有点小状况...'}}</text>
+    </view>
+
+    <view class="art-stage anim-float">
+      <bread-art
+        wx:if="{{result.success}}"
+        mode="bread"
+        breadId="{{bread.id}}"
+        steam="{{true}}"
+        animate="{{true}}"
+        width="320"
+        height="240"
+      />
+      <bread-art
+        wx:else
+        mode="fail"
+        breadId="{{bread.id}}"
+        failureArtType="{{result.failure.artType}}"
+        animate="{{true}}"
+        width="320"
+        height="240"
+      />
+    </view>
+
+    <view class="score-row">
+      <text class="stars">{{starsText}}</text>
+      <text class="score-num">{{result.score}} 分</text>
+    </view>
+
+    <text class="headline">{{result.headline}}</text>
+    <text class="subline">{{result.subline}}</text>
+  </view>
+
+  <!-- 完美勋章颁发仪式卡片 -->
+  <view class="badge-card card anim-pop" wx:if="{{result.badgeEvent && result.badgeEvent.unlocked}}">
+    <view class="badge-glow-head">
+      <text class="badge-ceremony-tag">{{result.badgeEvent.isNew ? '🎉 新解锁专属珐琅勋章！' : '🏅 再次点亮专属勋章'}}</text>
+    </view>
+    <view class="badge-row">
+      <bread-art
+        mode="badge"
+        breadId="{{bread.id}}"
+        unlocked="{{true}}"
+        animate="{{true}}"
+        width="176"
+        height="190"
+      />
+      <view class="badge-info">
+        <text class="badge-name">{{bread.badge.name}}</text>
+        <text class="badge-sub">{{bread.badge.subtitle}}</text>
+        <text class="badge-desc">代表你已经完美掌握「{{bread.name}}」的核心手作工艺！</text>
+        <view class="badge-link" bindtap="onOpenBadges">
+          <text>去勋章馆看看 →</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 翻车排错与图鉴收录卡片 -->
+  <view class="fail-card card" wx:if="{{!result.success && result.failure}}">
+    <view class="fail-head">
+      <view class="fail-title-wrap">
+        <text class="fail-emoji">{{result.failure.emoji}}</text>
+        <text class="fail-title">翻车图鉴：{{result.failure.title}}</text>
+      </view>
+      <text class="pill pill-rose" wx:if="{{result.failEvent && result.failEvent.isNew}}">新收录!</text>
+    </view>
+    <text class="fail-summary">{{result.failure.summary}}</text>
+    <view class="fix-box">
+      <text class="fix-label">💡 真实厨房避坑建议</text>
+      <text class="fix-text">{{result.failure.tip}}</text>
+    </view>
+  </view>
+
+  <!-- 制作完成后的完整制作指南入口（核心突出展示） -->
+  <view class="guide-promo card-dashed" bindtap="onOpenRecipe">
+    <view class="guide-promo-left">
+      <text class="guide-promo-title">📖 {{bread.name}} · 完整制作指南</text>
+      <text class="guide-promo-sub">含精准克重配料表、家庭烤箱温控与分步实操秘籍，可直接照着在厨房复刻！</text>
+    </view>
+    <view class="guide-promo-btn">
+      <text>查看指南</text>
+    </view>
+  </view>
+
+  <!-- 分步烘焙体检单 -->
+  <view class="report-card card">
+    <view class="report-head">
+      <text class="report-title">📋 本炉烘焙体检单</text>
+      <text class="report-count">共 {{result.stageReports.length}} 项工序</text>
+    </view>
+
+    <view class="stage-list">
+      <view class="stage-item" wx:for="{{result.stageReports}}" wx:key="id">
+        <view class="stage-top">
+          <view class="stage-name-row">
+            <view class="status-dot {{item.status}}"></view>
+            <text class="stage-name">{{item.name}}</text>
+          </view>
+          <text class="stage-score {{item.status}}">{{item.score}} 分</text>
+        </view>
+        <text class="stage-note">{{item.note}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部快捷操作区 -->
+  <view class="actions-bar">
+    <view class="btn-secondary action-half" bindtap="onBackHome">
+      <text>🏠 选其他面包</text>
+    </view>
+    <view class="btn-primary action-half" bindtap="onBakeAgain">
+      <text>{{result.success ? '🥐 再烤一炉' : '🔥 复仇重烤'}}</text>
+    </view>
+  </view>
+</view>

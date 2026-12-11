@@ -1,0 +1,166 @@
+/* 麦香小馆 · 全局日系暖烘烘手作视觉规范 */
+page {
+  background-color: #FFF9F0;
+  color: #4A3326;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, scroll-view, button, image, canvas {
+  box-sizing: border-box;
+}
+
+/* 温暖手账纸卡片 */
+.card {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  border: 3rpx solid #F0DFC8;
+  box-shadow: 0 10rpx 28rpx rgba(140, 88, 45, 0.08);
+}
+
+.card-cream {
+  background: #FFFDF8;
+  border-radius: 28rpx;
+  border: 2rpx solid #EFE0CB;
+  box-shadow: 0 8rpx 20rpx rgba(140, 88, 45, 0.06);
+}
+
+.card-dashed {
+  background: #FFFBF2;
+  border-radius: 28rpx;
+  border: 3rpx dashed #DFC29D;
+}
+
+/* 立体果冻触感按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  height: 92rpx;
+  padding: 0 36rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #E8944A 0%, #D47834 100%);
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  border: 3rpx solid #BA5F20;
+  box-shadow: 0 8rpx 0 #B3591C, 0 14rpx 24rpx rgba(186, 95, 32, 0.25);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-primary:active {
+  transform: translateY(6rpx);
+  box-shadow: 0 2rpx 0 #B3591C, 0 4rpx 10rpx rgba(186, 95, 32, 0.2);
+}
+
+.btn-primary.disabled {
+  background: linear-gradient(180deg, #DFD3C3 0%, #CFC0AC 100%);
+  border-color: #BBA992;
+  box-shadow: 0 6rpx 0 #B09D84;
+  color: #FFFDF9;
+}
+
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  height: 88rpx;
+  padding: 0 32rpx;
+  border-radius: 999rpx;
+  background: #FFF6E5;
+  color: #8C5123;
+  font-size: 28rpx;
+  font-weight: 700;
+  border: 3rpx solid #E5C79E;
+  box-shadow: 0 6rpx 0 #DFBC8E;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-secondary:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 2rpx 0 #DFBC8E;
+}
+
+.btn-sage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  height: 92rpx;
+  padding: 0 36rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #87B07F 0%, #6D9766 100%);
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  border: 3rpx solid #587D52;
+  box-shadow: 0 8rpx 0 #4F7249, 0 12rpx 20rpx rgba(88, 125, 82, 0.22);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-sage:active {
+  transform: translateY(6rpx);
+  box-shadow: 0 2rpx 0 #4F7249;
+}
+
+/* 迷你标签 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  background: #FBF0DC;
+  color: #9A602B;
+  border: 2rpx solid #EED6B0;
+}
+
+.pill-gold {
+  background: linear-gradient(180deg, #FFF3C4 0%, #FDE28A 100%);
+  color: #8B5700;
+  border-color: #E7BC4E;
+}
+
+.pill-sage {
+  background: #EAF4E7;
+  color: #466F41;
+  border-color: #C7DFC2;
+}
+
+.pill-rose {
+  background: #FCEAE7;
+  color: #B4483D;
+  border-color: #F2C5BE;
+}
+
+/* 安全区底部留白 */
+.safe-bottom {
+  padding-bottom: calc(36rpx + env(safe-area-inset-bottom));
+}
+
+/* 柔和小动画 */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8rpx); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.86); opacity: 0; }
+  70% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.anim-float {
+  animation: floatY 3s ease-in-out infinite;
+}
+
+.anim-pop {
+  animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

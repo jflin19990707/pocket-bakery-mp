@@ -1,0 +1,267 @@
+<view class="bake-page safe-bottom">
+  <!-- 顶部步骤进度条 -->
+  <view class="stepper-card card-cream">
+    <view class="stepper-head">
+      <text class="bread-pill">🍞 {{bread.name}}</text>
+      <text class="step-num">第 {{stepIndex + 1}} / {{bread.steps.length}} 步</text>
+    </view>
+    <view class="steps-row">
+      <view
+        class="step-dot-wrap"
+        wx:for="{{bread.steps}}"
+        wx:key="id"
+      >
+        <view class="step-dot {{index < stepIndex ? 'done' : index === stepIndex ? 'active' : ''}}">
+          <text wx:if="{{index < stepIndex}}">✓</text>
+          <text wx:else>{{index + 1}}</text>
+        </view>
+        <text class="step-label {{index === stepIndex ? 'active' : ''}}">{{item.shortTitle}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 当前步骤说明与烘焙贴士 -->
+  <view class="guide-banner card">
+    <view class="guide-title-row">
+      <text class="guide-title">{{currentStep.title}}</text>
+      <view class="tip-toggle" bindtap="onToggleTip">
+        <text>{{showTip ? '收起攻略' : '💡 攻略贴士'}}</text>
+      </view>
+    </view>
+    <text class="guide-desc">{{currentStep.instruction}}</text>
+    <view class="pro-tip" wx:if="{{showTip}}">
+      <text class="tip-badge">👩‍🍳 攻略</text>
+      <text class="tip-text">{{currentStep.proTip}}</text>
+    </view>
+  </view>
+
+  <!-- 核心互动 Canvas 2D 烘焙操作台 -->
+  <view class="canvas-shell card">
+    <canvas
+      type="2d"
+      id="stageCanvas"
+      class="stage-canvas"
+      disable-scroll="true"
+      bindtouchstart="onCanvasTouchStart"
+      catchtouchmove="onCanvasTouchMove"
+      bindtouchend="onCanvasTouchEnd"
+      bindtouchcancel="onCanvasTouchEnd"
+    ></canvas>
+
+    <!-- 飘浮状态反馈气泡 -->
+    <view class="toast-pill {{statusTone}}" wx:if="{{feedbackText}}">
+      <text>{{feedbackText}}</text>
+    </view>
+  </view>
+
+  <!-- 实时量化仪表盘（揉面/发酵/擀面/整形/涂抹等） -->
+  <view class="meter-card card-cream" wx:if="{{currentStep.type !== 'bake'}}">
+    <view class="meter-head">
+      <text class="meter-label">{{meterLabel}}</text>
+      <text class="meter-value {{statusTone}}">{{meterValueText}}</text>
+    </view>
+    <view class="meter-track">
+      <!-- 黄金理想区间高亮带 -->
+      <view
+        class="ideal-zone"
+        wx:if="{{idealZoneWidth > 0}}"
+        style="left: {{idealZoneLeft}}%; width: {{idealZoneWidth}}%;"
+      ></view>
+      <view
+        class="meter-fill {{statusTone}}"
+        style="width: {{meterPercent}}%;"
+      ></view>
+    </view>
+    <view class="meter-sub" wx:if="{{idealHintText}}">
+      <text>{{idealHintText}}</text>
+    </view>
+  </view>
+
+  <!-- 步骤专属互动面板 -->
+  <!-- 1. 和面：食材投料盘 -->
+  <view class="panel card" wx:if="{{currentStep.type === 'mix'}}">
+    <view class="panel-title">🥣 点击食材依次倒入面盆（{{addedCount}}/{{currentStep.ingredients.length}}）</view>
+    <view class="ing-grid">
+      <view
+        class="ing-chip {{item.added ? 'added' : ''}}"
+        wx:for="{{ingredientList}}"
+        wx:key="id"
+        bindtap="onAddIngredient"
+        data-index="{{index}}"
+      >
+        <view class="ing-dot" style="background: {{item.color}};"></view>
+        <view class="ing-meta">
+          <text class="ing-name">{{item.name}}</text>
+          <text class="ing-amt">{{item.amount}}</text>
+        </view>
+        <text class="ing-check" wx:if="{{item.added}}">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. 发酵：控温滑块 + 加速发酵 + 戳洞测试 -->
+  <view class="panel card" wx:if="{{currentStep.type === 'ferment'}}">
+    <view class="control-row">
+      <text class="ctrl-label">🌡 发酵箱温度</text>
+      <view class="stepper-btns">
+        <view class="mini-btn" bindtap="onAdjustFermentTemp" data-delta="-1">-</view>
+        <text class="ctrl-num {{fermentDanger ? 'danger' : ''}}">{{fermentTemp}}°C</text>
+        <view class="mini-btn" bindtap="onAdjustFermentTemp" data-delta="1">+</view>
+      </view>
+    </view>
+    <slider
+      min="{{currentStep.minTemp}}"
+      max="{{currentStep.maxTemp}}"
+      value="{{fermentTemp}}"
+      activeColor="{{fermentDanger ? '#D9534F' : '#E39045'}}"
+      backgroundColor="#EFE0CB"
+      block-size="22"
+      bindchange="onFermentTempChange"
+      bindchanging="onFermentTempChange"
+    />
+    <view class="ferment-actions">
+      <view
+        class="btn-primary hold-btn"
+        bindtouchstart="onStartFermentHold"
+        bindtouchend="onStopFermentHold"
+        bindtouchcancel="onStopFermentHold"
+        bindtap="onTapFermentBoost"
+      >
+        <text>⏱ 按住发酵（或轻点加速）</text>
+      </view>
+      <view class="btn-secondary poke-btn" bindtap="onPokeTest">
+        <text>👆 戳洞测试</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. 开酥擀面：放入片状发酵黄油按钮 -->
+  <view class="panel card" wx:if="{{currentStep.type === 'roll' && currentStep.needsButterSlab}}">
+    <view class="tool-row">
+      <view class="tool-info">
+        <text class="tool-title">🧈 冰凉片状发酵黄油 (125g)</text>
+        <text class="tool-sub">{{butterAdded ? '已稳稳包裹在面团中央，请轻柔上下擀开！' : '先放上冰黄油再三折开酥，注意力度要轻柔哦'}}</text>
+      </view>
+      <view
+        class="btn-secondary small-tool-btn {{butterAdded ? 'done-pill' : ''}}"
+        bindtap="onPlaceButterSlab"
+      >
+        <text>{{butterAdded ? '已放黄油 ✓' : '放入黄油'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 造型：海盐卷放有盐黄油棒 -->
+  <view class="panel card" wx:if="{{currentStep.type === 'shape' && currentStep.needsCore}}">
+    <view class="tool-row">
+      <view class="tool-info">
+        <text class="tool-title">🧈 {{currentStep.coreName}}</text>
+        <text class="tool-sub">{{coreAdded ? '黄油芯就位！手指从上往下顺着卷起面团吧' : '海盐卷的酥脆灵魂，先放黄油棒再卷起！'}}</text>
+      </view>
+      <view
+        class="btn-secondary small-tool-btn {{coreAdded ? 'done-pill' : ''}}"
+        bindtap="onPlaceCore"
+      >
+        <text>{{coreAdded ? '已放入 ✓' : '放黄油棒'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. 配料：喷水/筛粉辅助按钮 -->
+  <view class="panel card" wx:if="{{currentStep.type === 'topping' && (currentStep.mode === 'water-salt' || currentStep.mode === 'dust-score')}}">
+    <view class="tool-row" wx:if="{{currentStep.mode === 'water-salt'}}">
+      <view class="tool-info">
+        <text class="tool-title">💧 清水喷雾 + 马尔顿海盐</text>
+        <text class="tool-sub">{{sprayed ? '已喷雾！轻点上方海盐卷撒上 4–9 粒海盐' : '先喷一层细水雾，再点击上方海盐卷撒海盐'}}</text>
+      </view>
+      <view class="btn-secondary small-tool-btn {{sprayed ? 'done-pill' : ''}}" bindtap="onSprayWater">
+        <text>{{sprayed ? '已喷水 ✓' : '轻喷水雾'}}</text>
+      </view>
+    </view>
+    <view class="tool-row" wx:if="{{currentStep.mode === 'dust-score'}}">
+      <view class="tool-info">
+        <text class="tool-title">❄️ 筛面粉 + 割包刀</text>
+        <text class="tool-sub">{{dusted ? '雪白粉底完成！沿虚线弧线一刀划开割包' : '先筛一层雪白面粉，再沿弧线划出割包切口'}}</text>
+      </view>
+      <view class="btn-secondary small-tool-btn {{dusted ? 'done-pill' : ''}}" bindtap="onDustFlour">
+        <text>{{dusted ? '已筛粉 ✓' : '筛雪白粉'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. 复古烤箱烘烤控制面板 -->
+  <view class="panel card" wx:if="{{currentStep.type === 'bake'}}">
+    <view class="control-row">
+      <text class="ctrl-label">🔥 上下火温度</text>
+      <view class="stepper-btns">
+        <view class="mini-btn" bindtap="onAdjustOvenTemp" data-delta="-5">-5</view>
+        <text class="ctrl-num">{{ovenTemp}}°C</text>
+        <view class="mini-btn" bindtap="onAdjustOvenTemp" data-delta="5">+5</view>
+      </view>
+    </view>
+    <slider
+      min="{{currentStep.minTemp}}"
+      max="{{currentStep.maxTemp}}"
+      step="5"
+      value="{{ovenTemp}}"
+      disabled="{{isBaking}}"
+      activeColor="#E07535"
+      backgroundColor="#EFE0CB"
+      block-size="22"
+      bindchange="onOvenTempChange"
+      bindchanging="onOvenTempChange"
+    />
+
+    <view class="control-row mt-16">
+      <text class="ctrl-label">⏰ 烘烤时间</text>
+      <view class="stepper-btns">
+        <view class="mini-btn" bindtap="onAdjustOvenTime" data-delta="-1">-1</view>
+        <text class="ctrl-num">{{ovenTime}} 分钟</text>
+        <view class="mini-btn" bindtap="onAdjustOvenTime" data-delta="1">+1</view>
+      </view>
+    </view>
+    <slider
+      min="{{currentStep.minTime}}"
+      max="{{currentStep.maxTime}}"
+      step="1"
+      value="{{ovenTime}}"
+      disabled="{{isBaking}}"
+      activeColor="#E07535"
+      backgroundColor="#EFE0CB"
+      block-size="22"
+      bindchange="onOvenTimeChange"
+      bindchanging="onOvenTimeChange"
+    />
+
+    <view class="steam-row" wx:if="{{currentStep.needsSteam}}">
+      <view class="tool-info">
+        <text class="tool-title">💨 欧包石板蒸汽喷雾</text>
+        <text class="tool-sub">入炉制造蒸汽，烤出蓬松脆壳与漂亮耳朵</text>
+      </view>
+      <view
+        class="steam-switch {{steamOn ? 'on' : ''}}"
+        bindtap="onToggleSteam"
+      >
+        <text>{{steamOn ? '已开启 💨' : '未开启'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部主操作按钮 -->
+  <view class="bottom-cta">
+    <view
+      wx:if="{{currentStep.type !== 'bake'}}"
+      class="btn-primary next-btn"
+      bindtap="onNextStep"
+    >
+      <text>{{nextBtnLabel}}</text>
+    </view>
+    <view
+      wx:else
+      class="btn-primary next-btn {{isBaking ? 'disabled' : ''}}"
+      bindtap="onStartBakeOven"
+    >
+      <text>{{isBaking ? '🔥 正在炉中滋滋烘烤，请稍候...' : '🔥 关上炉门 · 开始烘烤'}}</text>
+    </view>
+  </view>
+</view>

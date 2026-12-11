@@ -1,0 +1,315 @@
+.recipe-page {
+  min-height: 100vh;
+  padding: 18rpx 26rpx 56rpx;
+  background: #FFF9F0;
+}
+
+.tabs-scroll {
+  width: 100%;
+  margin-bottom: 20rpx;
+  white-space: nowrap;
+}
+
+.tabs-row {
+  display: inline-flex;
+  gap: 12rpx;
+  padding: 4rpx 2rpx;
+}
+
+.tab-pill {
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background: #FFFDF8;
+  border: 2rpx solid #E7D2B6;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #886549;
+}
+
+.tab-pill.active {
+  background: #E58D42;
+  border-color: #BE621E;
+  color: #FFFFFF;
+}
+
+.cover-card {
+  padding: 24rpx;
+  margin-bottom: 22rpx;
+}
+
+.cover-top {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+
+.cover-art {
+  width: 196rpx;
+  height: 164rpx;
+  border-radius: 22rpx;
+  border: 2rpx solid rgba(212, 165, 108, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cover-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-title {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.cover-en {
+  font-size: 22rpx;
+  color: #A58063;
+  margin-top: 2rpx;
+}
+
+.cover-tagline {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #B66727;
+  margin-top: 8rpx;
+}
+
+.yield-chip {
+  margin-top: 12rpx;
+  align-self: flex-start;
+  font-size: 21rpx;
+  color: #6B503D;
+  background: #FAF1E3;
+  padding: 4rpx 14rpx;
+  border-radius: 12rpx;
+}
+
+.spec-grid {
+  margin-top: 20rpx;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12rpx;
+}
+
+.spec-item {
+  padding: 14rpx 18rpx;
+  border-radius: 18rpx;
+  background: #FFFBF3;
+  border: 2rpx solid #EFE0CB;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.spec-item.full {
+  grid-column: span 2;
+}
+
+.spec-k {
+  font-size: 21rpx;
+  color: #9A7A61;
+}
+
+.spec-v {
+  font-size: 25rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.spec-v.highlight {
+  color: #C25E1D;
+}
+
+.section-card {
+  padding: 24rpx;
+  margin-bottom: 22rpx;
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+}
+
+.sec-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.sec-sub {
+  display: block;
+  font-size: 21rpx;
+  color: #9A7B62;
+  margin-top: 4rpx;
+}
+
+.scale-switch {
+  display: flex;
+  padding: 4rpx;
+  border-radius: 999rpx;
+  background: #F4E7D5;
+  border: 2rpx solid #E5CCA9;
+}
+
+.scale-opt {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #8A6445;
+}
+
+.scale-opt.active {
+  background: #FFFFFF;
+  color: #B85E1B;
+  box-shadow: 0 2rpx 6rpx rgba(138, 86, 42, 0.14);
+}
+
+.ing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.ing-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 14rpx 16rpx;
+  border-radius: 18rpx;
+  background: #FFFDF8;
+  border: 2rpx solid #EFE2CE;
+}
+
+.ing-row.checked {
+  background: #F4FAF2;
+  border-color: #C6DFC1;
+  opacity: 0.72;
+}
+
+.checkbox {
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 10rpx;
+  border: 3rpx solid #D5B994;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.checkbox.on {
+  background: #77A770;
+  border-color: #5A8B53;
+}
+
+.ing-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ing-label {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #4A301F;
+}
+
+.ing-row.checked .ing-label {
+  text-decoration: line-through;
+  color: #8B8075;
+}
+
+.ing-note {
+  font-size: 21rpx;
+  color: #9A7B63;
+}
+
+.ing-grams {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #BC6220;
+  flex-shrink: 0;
+}
+
+.step-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.step-item {
+  padding: 18rpx 20rpx;
+  border-radius: 20rpx;
+  background: #FFFBF4;
+  border-left: 8rpx solid #E5954A;
+}
+
+.step-item-title {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 800;
+  color: #5C3920;
+  margin-bottom: 8rpx;
+}
+
+.step-item-detail {
+  display: block;
+  font-size: 24rpx;
+  color: #705543;
+  line-height: 1.6;
+}
+
+.tips-card {
+  padding: 24rpx;
+  margin-bottom: 26rpx;
+}
+
+.tips-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #8F5320;
+  margin-bottom: 14rpx;
+}
+
+.tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.tip-row {
+  display: flex;
+  gap: 10rpx;
+  align-items: flex-start;
+}
+
+.tip-bullet {
+  color: #E08D42;
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+
+.tip-body {
+  flex: 1;
+  font-size: 24rpx;
+  color: #6E513D;
+  line-height: 1.55;
+}
+
+.cta-wrap {
+  margin-top: 8rpx;
+}

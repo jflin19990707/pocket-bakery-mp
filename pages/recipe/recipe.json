@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "完整制作指南",
+  "usingComponents": {
+    "bread-art": "/components/bread-art/bread-art"
+  }
+}

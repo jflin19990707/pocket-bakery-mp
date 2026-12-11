@@ -1,0 +1,368 @@
+.home-page {
+  min-height: 100vh;
+  padding: 0 28rpx 48rpx;
+  background: linear-gradient(180deg, #FFF3E0 0%, #FFF9F0 28%, #FFF9F0 100%);
+}
+
+/* 可爱红白/焦糖条纹小雨棚 */
+.awning {
+  margin: 0 -28rpx 20rpx;
+  padding-top: 14rpx;
+  background: repeating-linear-gradient(
+    90deg,
+    #E6964F 0,
+    #E6964F 44rpx,
+    #FFF8EC 44rpx,
+    #FFF8EC 88rpx
+  );
+  border-bottom: 4rpx solid #D5823B;
+}
+
+.awning-scallops {
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(12rpx);
+}
+
+.scallop {
+  flex: 1;
+  height: 22rpx;
+  border-radius: 0 0 24rpx 24rpx;
+  background: #FFF8EC;
+  border-bottom: 4rpx solid #D5823B;
+}
+
+.scallop:nth-child(odd) {
+  background: #E6964F;
+}
+
+/* 顶部店铺名片 */
+.hero-card {
+  padding: 28rpx;
+  margin-top: 24rpx;
+  margin-bottom: 30rpx;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.shop-brand {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-badge {
+  align-self: flex-start;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #A25A22;
+  background: #FFF2DC;
+  border: 2rpx solid #EED0A2;
+  border-radius: 999rpx;
+  padding: 4rpx 18rpx;
+  margin-bottom: 10rpx;
+}
+
+.shop-title {
+  font-size: 46rpx;
+  font-weight: 800;
+  color: #4A301F;
+  letter-spacing: 3rpx;
+  line-height: 1.2;
+}
+
+.shop-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8C6D57;
+}
+
+.sound-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 26rpx;
+  background: #FFF6E7;
+  border: 2rpx solid #EBD3B0;
+}
+
+.sound-icon {
+  font-size: 34rpx;
+  line-height: 1;
+}
+
+.sound-label {
+  font-size: 20rpx;
+  color: #8F643E;
+  margin-top: 4rpx;
+}
+
+.baker-bar {
+  margin-top: 24rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(90deg, #FFF7E8 0%, #FDEED4 100%);
+  border: 2rpx solid #EBD0A4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.baker-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.rank-icon {
+  font-size: 44rpx;
+  line-height: 1;
+}
+
+.rank-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.rank-title {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #5C3920;
+}
+
+.rank-meta {
+  font-size: 22rpx;
+  color: #936946;
+  margin-top: 2rpx;
+}
+
+.badge-entry {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #E7C48F;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #A65E22;
+}
+
+.arrow {
+  font-size: 30rpx;
+  line-height: 1;
+}
+
+/* 菜单区标题 */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 8rpx 6rpx 20rpx;
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.section-tag {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #4C7746;
+  background: #EAF4E7;
+  border: 2rpx solid #C8E0C3;
+  border-radius: 999rpx;
+  padding: 2rpx 14rpx;
+}
+
+.section-hint {
+  font-size: 22rpx;
+  color: #A68468;
+}
+
+/* 面包卡片 */
+.bread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 26rpx;
+}
+
+.bread-card {
+  padding: 24rpx;
+}
+
+.bread-top {
+  display: flex;
+  gap: 22rpx;
+}
+
+.art-box {
+  position: relative;
+  width: 214rpx;
+  height: 196rpx;
+  flex-shrink: 0;
+  border-radius: 24rpx;
+  border: 2rpx solid rgba(212, 165, 108, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.earned-tag {
+  position: absolute;
+  top: 10rpx;
+  left: 10rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #FFF3C4 0%, #FBD975 100%);
+  border: 2rpx solid #DFA937;
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #7E4D00;
+}
+
+.bread-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10rpx;
+}
+
+.bread-name {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.diff-pill {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #9C5E26;
+  background: #FDF0DB;
+  border-radius: 999rpx;
+  padding: 4rpx 14rpx;
+  flex-shrink: 0;
+}
+
+.bread-en {
+  font-size: 22rpx;
+  color: #A38063;
+  margin-top: 4rpx;
+}
+
+.stars-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.star-label {
+  font-size: 22rpx;
+  color: #8C6B54;
+}
+
+.stars {
+  font-size: 22rpx;
+  color: #E39535;
+  letter-spacing: 2rpx;
+}
+
+.step-count {
+  font-size: 21rpx;
+  color: #8B6D57;
+  background: #F7EFE4;
+  border-radius: 10rpx;
+  padding: 2rpx 10rpx;
+}
+
+.bread-intro {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #775B48;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 工序小条 */
+.flow-strip {
+  margin-top: 18rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 18rpx;
+  background: #FFFBF3;
+  border: 2rpx dashed #E6CCA7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.flow-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.flow-name {
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #8A5D36;
+}
+
+.flow-sep {
+  font-size: 20rpx;
+  color: #CFA87E;
+}
+
+/* 底部双按钮 */
+.card-actions {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.recipe-btn {
+  width: 220rpx;
+  height: 82rpx;
+  font-size: 26rpx;
+}
+
+.bake-btn {
+  flex: 1;
+  height: 82rpx;
+  font-size: 28rpx;
+}
+
+.footer-note {
+  margin-top: 34rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: #AA886A;
+}

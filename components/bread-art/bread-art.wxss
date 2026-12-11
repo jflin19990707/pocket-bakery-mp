@@ -1,0 +1,10 @@
+.art-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.art-canvas {
+  display: block;
+}

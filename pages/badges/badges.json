@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "烘焙勋章馆",
+  "usingComponents": {
+    "bread-art": "/components/bread-art/bread-art"
+  }
+}

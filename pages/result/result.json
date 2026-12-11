@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "出炉时刻",
+  "usingComponents": {
+    "bread-art": "/components/bread-art/bread-art"
+  }
+}

@@ -1,0 +1,263 @@
+.badges-page {
+  min-height: 100vh;
+  padding: 22rpx 26rpx 56rpx;
+  background: linear-gradient(180deg, #FFF3DE 0%, #FFF9F0 30%, #FFF9F0 100%);
+}
+
+.rank-banner {
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 22rpx;
+}
+
+.rank-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.rank-big-icon {
+  font-size: 56rpx;
+  line-height: 1;
+}
+
+.rank-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.rank-sub {
+  display: block;
+  font-size: 22rpx;
+  color: #936E50;
+  margin-top: 4rpx;
+}
+
+.stats-pills {
+  display: flex;
+  gap: 12rpx;
+}
+
+.stat-box {
+  min-width: 90rpx;
+  padding: 10rpx 14rpx;
+  border-radius: 18rpx;
+  background: #FFF6E6;
+  border: 2rpx solid #EED4AD;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #C2641F;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 19rpx;
+  color: #947255;
+  margin-top: 4rpx;
+}
+
+.crown-card {
+  padding: 22rpx 24rpx;
+  margin-bottom: 24rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #FFF6D0 0%, #FFE599 100%);
+  border-color: #E0AE3C;
+}
+
+.crown-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #7D4B00;
+}
+
+.crown-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #8E5F1B;
+}
+
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 4rpx 6rpx 16rpx;
+}
+
+.mt-30 {
+  margin-top: 32rpx;
+}
+
+.shelf-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.shelf-sub {
+  font-size: 22rpx;
+  color: #9C7C62;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18rpx;
+}
+
+.badge-slot {
+  padding: 20rpx 16rpx 22rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.badge-slot.unlocked {
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFF5DC 100%);
+  border-color: #E7BF62;
+}
+
+.badge-slot.locked {
+  background: #FAF5EE;
+  border-color: #E8DDD0;
+}
+
+.slot-name {
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #4A301F;
+  margin-top: 6rpx;
+}
+
+.slot-bread {
+  font-size: 21rpx;
+  color: #9A785D;
+  margin-top: 4rpx;
+}
+
+.slot-foot {
+  margin-top: 12rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: #FCECC3;
+  font-size: 19rpx;
+  font-weight: 700;
+  color: #8C570A;
+}
+
+.locked-foot {
+  background: #EFE7DC;
+  color: #958270;
+}
+
+.fail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+}
+
+.fail-tile {
+  padding: 18rpx 12rpx;
+  border-radius: 22rpx;
+  background: #F6EFE6;
+  border: 2rpx dashed #DECBB3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.fail-tile.found {
+  background: #FFFFFF;
+  border-style: solid;
+  border-color: #E6C1B0;
+  box-shadow: 0 6rpx 16rpx rgba(140, 88, 45, 0.06);
+}
+
+.fail-tile-emoji {
+  font-size: 40rpx;
+  line-height: 1.1;
+}
+
+.fail-tile-name {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #5C3920;
+}
+
+.fail-tile-meta {
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  color: #9F7E66;
+}
+
+.history-card {
+  padding: 10rpx 22rpx;
+}
+
+.hist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 2rpx dashed #EFE0CB;
+}
+
+.hist-row:last-child {
+  border-bottom: none;
+}
+
+.hist-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.hist-bread {
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.hist-time {
+  font-size: 21rpx;
+  color: #997B63;
+  margin-top: 4rpx;
+}
+
+.hist-badge {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.hist-badge.ok {
+  background: #EAF4E7;
+  color: #477842;
+}
+
+.hist-badge.bad {
+  background: #FCEAE7;
+  color: #BC493D;
+}
+
+.empty-hist {
+  padding: 36rpx 24rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #9A7C64;
+}

@@ -1,0 +1,120 @@
+<view class="recipe-page safe-bottom" wx:if="{{bread}}">
+  <!-- 顶部面包切换胶囊 -->
+  <scroll-view scroll-x class="tabs-scroll" enable-flex="true">
+    <view class="tabs-row">
+      <view
+        class="tab-pill {{item.id === bread.id ? 'active' : ''}}"
+        wx:for="{{allBreads}}"
+        wx:key="id"
+        bindtap="onSwitchBread"
+        data-id="{{item.id}}"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 配方手账封面卡 -->
+  <view class="cover-card card">
+    <view class="cover-top">
+      <view class="cover-art" style="background: {{bread.softBg}};">
+        <bread-art
+          mode="bread"
+          breadId="{{bread.id}}"
+          steam="{{true}}"
+          width="190"
+          height="154"
+        />
+      </view>
+      <view class="cover-meta">
+        <text class="cover-title">{{bread.name}}</text>
+        <text class="cover-en">{{bread.enName}}</text>
+        <text class="cover-tagline">{{bread.tagline}}</text>
+        <view class="yield-chip">📦 成品量：{{bread.yieldText}}</view>
+      </view>
+    </view>
+
+    <view class="spec-grid">
+      <view class="spec-item">
+        <text class="spec-k">⏱ 揉面整形</text>
+        <text class="spec-v">{{bread.guide.prepTime}}</text>
+      </view>
+      <view class="spec-item">
+        <text class="spec-k">🌡 发酵总时</text>
+        <text class="spec-v">{{bread.guide.proofTime}}</text>
+      </view>
+      <view class="spec-item full">
+        <text class="spec-k">🔥 烤箱烘烤参考</text>
+        <text class="spec-v highlight">{{bread.guide.bakeSpec}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 精准配料表（支持 1x / 2x 换算 + 厨房打卡勾选） -->
+  <view class="section-card card">
+    <view class="sec-head">
+      <view>
+        <text class="sec-title">⚖️ 精准配料清单</text>
+        <text class="sec-sub">轻点任意食材可打勾备料</text>
+      </view>
+      <view class="scale-switch">
+        <view class="scale-opt {{scale === 1 ? 'active' : ''}}" bindtap="onSetScale" data-scale="1">1× 标准</view>
+        <view class="scale-opt {{scale === 2 ? 'active' : ''}}" bindtap="onSetScale" data-scale="2">2× 双倍</view>
+      </view>
+    </view>
+
+    <view class="ing-list">
+      <view
+        class="ing-row {{checkedMap[index] ? 'checked' : ''}}"
+        wx:for="{{scaledIngredients}}"
+        wx:key="name"
+        bindtap="onToggleCheck"
+        data-index="{{index}}"
+      >
+        <view class="checkbox {{checkedMap[index] ? 'on' : ''}}">
+          <text wx:if="{{checkedMap[index]}}">✓</text>
+        </view>
+        <view class="ing-main">
+          <text class="ing-label">{{item.name}}</text>
+          <text class="ing-note">{{item.note}}</text>
+        </view>
+        <text class="ing-grams">{{item.displayGrams}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 完整真实厨房制作步骤 -->
+  <view class="section-card card">
+    <view class="sec-head">
+      <view>
+        <text class="sec-title">👩‍🍳 完整实操步骤</text>
+        <text class="sec-sub">照着每一步温度与手法，在家也能完美出炉</text>
+      </view>
+    </view>
+
+    <view class="step-cards">
+      <view class="step-item" wx:for="{{bread.guide.instructions}}" wx:key="title">
+        <text class="step-item-title">{{item.title}}</text>
+        <text class="step-item-detail">{{item.detail}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主厨避坑小贴士 -->
+  <view class="tips-card card-dashed">
+    <text class="tips-title">💡 麦香小馆 · 主厨私房贴士</text>
+    <view class="tips-list">
+      <view class="tip-row" wx:for="{{bread.guide.tips}}" wx:key="*this">
+        <text class="tip-bullet">✦</text>
+        <text class="tip-body">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 去工坊亲手练习按钮 -->
+  <view class="cta-wrap">
+    <view class="btn-primary" bindtap="onPracticeNow">
+      <text>🥐 去工坊亲手体验制作</text>
+    </view>
+  </view>
+</view>

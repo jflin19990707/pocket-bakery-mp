@@ -1,0 +1,100 @@
+<view class="badges-page safe-bottom">
+  <!-- 烘焙师荣耀横幅 -->
+  <view class="rank-banner card">
+    <view class="rank-left">
+      <text class="rank-big-icon">{{rank.icon}}</text>
+      <view>
+        <text class="rank-name">{{rank.title}}</text>
+        <text class="rank-sub">完美收集 {{badgeCount}}/{{badgeSlots.length}} 枚专属勋章</text>
+      </view>
+    </view>
+    <view class="stats-pills">
+      <view class="stat-box">
+        <text class="stat-num">{{totalBakes}}</text>
+        <text class="stat-label">总出炉</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-num">{{successCount}}</text>
+        <text class="stat-label">成功</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 全收集皇冠横幅 -->
+  <view class="crown-card card" wx:if="{{badgeCount >= badgeSlots.length}}">
+    <text class="crown-title">👑 麦香小馆 · 金牌面包大师达成！</text>
+    <text class="crown-sub">你已完美点亮全部 4 款招牌面包的珐琅勋章，太厉害啦！</text>
+  </view>
+
+  <!-- 2x2 丝绒木质勋章陈列柜 -->
+  <view class="shelf-head">
+    <text class="shelf-title">🏅 完美面包珐琅勋章</text>
+    <text class="shelf-sub">点击任意槽位即可去制作</text>
+  </view>
+
+  <view class="badge-grid">
+    <view
+      class="badge-slot card {{item.unlocked ? 'unlocked' : 'locked'}}"
+      wx:for="{{badgeSlots}}"
+      wx:key="id"
+      bindtap="onTapBadge"
+      data-id="{{item.id}}"
+    >
+      <bread-art
+        mode="badge"
+        breadId="{{item.id}}"
+        unlocked="{{item.unlocked}}"
+        animate="{{item.unlocked}}"
+        width="180"
+        height="196"
+      />
+      <text class="slot-name">{{item.badge.name}}</text>
+      <text class="slot-bread">{{item.name}}</text>
+      <view class="slot-foot" wx:if="{{item.unlocked}}">
+        <text class="slot-score">最高 {{item.record.bestScore}} 分 · {{item.record.unlockedAt}}</text>
+      </view>
+      <view class="slot-foot locked-foot" wx:else>
+        <text>待点亮 · 去制作 →</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 厨房翻车纪念册 -->
+  <view class="shelf-head mt-30">
+    <text class="shelf-title">🤣 厨房翻车纪念册</text>
+    <text class="shelf-sub">已收集 {{failCollected}}/{{failSlots.length}} 种</text>
+  </view>
+
+  <view class="fail-grid">
+    <view
+      class="fail-tile {{item.discovered ? 'found' : ''}}"
+      wx:for="{{failSlots}}"
+      wx:key="id"
+    >
+      <text class="fail-tile-emoji">{{item.discovered ? item.emoji : '❓'}}</text>
+      <text class="fail-tile-name">{{item.discovered ? item.title : '未知翻车'}}</text>
+      <text class="fail-tile-meta">{{item.discovered ? '触发 ' + item.count + ' 次' : item.tag}}</text>
+    </view>
+  </view>
+
+  <!-- 最近出炉日志 -->
+  <view class="shelf-head mt-30">
+    <text class="shelf-title">📓 最近出炉手账</text>
+    <text class="shelf-sub">最多记录 30 炉</text>
+  </view>
+
+  <view class="history-card card" wx:if="{{history.length > 0}}">
+    <view class="hist-row" wx:for="{{history}}" wx:key="index">
+      <view class="hist-left">
+        <text class="hist-bread">{{item.breadName}}</text>
+        <text class="hist-time">{{item.timeStr}} · {{item.success ? '香喷喷成功' : item.failureTitle}}</text>
+      </view>
+      <view class="hist-badge {{item.success ? 'ok' : 'bad'}}">
+        <text>{{item.score}} 分</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty-hist card-dashed" wx:else>
+    <text>还没有出炉记录呢，快去麦香小馆烤出第一炉面包吧 🥐</text>
+  </view>
+</view>

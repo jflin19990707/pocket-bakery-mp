@@ -1,0 +1,108 @@
+<view class="home-page safe-bottom">
+  <!-- 顶部可爱面包房雨棚条纹 -->
+  <view class="awning">
+    <view class="awning-scallops">
+      <view class="scallop" wx:for="{{[1,2,3,4,5,6,7,8]}}" wx:key="*this"></view>
+    </view>
+  </view>
+
+  <!-- 店铺招牌与烘焙师名片 -->
+  <view class="hero-card card">
+    <view class="hero-top">
+      <view class="shop-brand">
+        <view class="shop-badge">🥐 手作烘焙体验馆</view>
+        <text class="shop-title">麦香小馆</text>
+        <text class="shop-sub">选一款喜欢的面包，亲手从揉面做到热腾腾出炉</text>
+      </view>
+      <view class="sound-btn" bindtap="onToggleSound">
+        <text class="sound-icon">{{soundEnabled ? '🔊' : '🔇'}}</text>
+        <text class="sound-label">{{soundEnabled ? '音效开' : '静音'}}</text>
+      </view>
+    </view>
+
+    <!-- 烘焙师进度条与勋章快捷入口 -->
+    <view class="baker-bar" bindtap="onOpenBadges">
+      <view class="baker-left">
+        <text class="rank-icon">{{rank.icon}}</text>
+        <view class="rank-info">
+          <text class="rank-title">{{rank.title}}</text>
+          <text class="rank-meta">完美勋章 {{badgeCount}}/{{breads.length}} · 翻车收集 {{failCount}} 种</text>
+        </view>
+      </view>
+      <view class="badge-entry">
+        <text>勋章馆</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 橱窗分区标题 -->
+  <view class="section-head">
+    <view class="section-title-wrap">
+      <text class="section-title">今日出炉菜单</text>
+      <text class="section-tag">真实攻略 · 互动手作</text>
+    </view>
+    <text class="section-hint">火候与手法不到位真的会翻车哦</text>
+  </view>
+
+  <!-- 4款招牌面包展示橱窗 -->
+  <view class="bread-list">
+    <view
+      class="bread-card card"
+      wx:for="{{breads}}"
+      wx:key="id"
+      style="border-color: {{item.unlocked ? '#EBC066' : '#F0DFC8'}};"
+    >
+      <view class="bread-top">
+        <view class="art-box" style="background: {{item.softBg}};" bindtap="onStartBake" data-id="{{item.id}}">
+          <bread-art
+            mode="bread"
+            breadId="{{item.id}}"
+            steam="{{true}}"
+            animate="{{false}}"
+            width="206"
+            height="168"
+          />
+          <view class="earned-tag" wx:if="{{item.unlocked}}">🏅 已获勋章</view>
+        </view>
+
+        <view class="bread-info">
+          <view class="name-row">
+            <text class="bread-name">{{item.name}}</text>
+            <text class="diff-pill">{{item.difficultyText}}</text>
+          </view>
+          <text class="bread-en">{{item.enName}} · {{item.tagline}}</text>
+          <view class="stars-row">
+            <text class="star-label">难度</text>
+            <text class="stars">{{item.starsText}}</text>
+            <text class="step-count">共 {{item.steps.length}} 步</text>
+          </view>
+          <text class="bread-intro">{{item.intro}}</text>
+        </view>
+      </view>
+
+      <!-- 制作工序小标签流 -->
+      <view class="flow-strip">
+        <view class="flow-item" wx:for="{{item.steps}}" wx:for-item="st" wx:key="id">
+          <text class="flow-name">{{st.shortTitle}}</text>
+          <text class="flow-sep" wx:if="{{index < item.steps.length - 1}}">→</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="card-actions">
+        <view class="btn-secondary recipe-btn" bindtap="onOpenRecipe" data-id="{{item.id}}">
+          <text>📖 制作指南</text>
+        </view>
+        <view class="btn-primary bake-btn" bindtap="onStartBake" data-id="{{item.id}}">
+          <text>👩‍🍳 开始做面包</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部暖心小贴士 -->
+  <view class="footer-note">
+    <text>✨ 完美出炉即可获得该面包专属珐琅勋章 ✨</text>
+  </view>
+</view>

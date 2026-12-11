@@ -1,0 +1,344 @@
+.result-page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 52rpx;
+  background: linear-gradient(180deg, #FFF3DE 0%, #FFF9F0 35%, #FFF9F0 100%);
+}
+
+.hero-stage {
+  padding: 30rpx 26rpx 34rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.hero-success {
+  background: linear-gradient(180deg, #FFFDF6 0%, #FFF7E5 100%);
+  border-color: #EBC574;
+}
+
+.hero-fail {
+  background: linear-gradient(180deg, #FFFDFB 0%, #FAF0EA 100%);
+  border-color: #E5C1B4;
+}
+
+.ribbon-tag {
+  padding: 8rpx 26rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 800;
+  border: 2rpx solid transparent;
+}
+
+.art-stage {
+  margin: 18rpx 0 8rpx;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 4rpx;
+}
+
+.stars {
+  font-size: 36rpx;
+  color: #E59B2D;
+  letter-spacing: 6rpx;
+}
+
+.score-num {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #8E5422;
+  background: #FFF1D6;
+  padding: 4rpx 18rpx;
+  border-radius: 999rpx;
+}
+
+.headline {
+  margin-top: 14rpx;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.subline {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: #7D5E47;
+  line-height: 1.5;
+  padding: 0 12rpx;
+}
+
+/* 勋章颁发仪式 */
+.badge-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  background: linear-gradient(135deg, #FFFDF2 0%, #FFF4D2 100%);
+  border: 3rpx solid #E7BC55;
+}
+
+.badge-glow-head {
+  margin-bottom: 12rpx;
+}
+
+.badge-ceremony-tag {
+  display: inline-block;
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #8C5600;
+  background: #FDE49B;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.badge-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-name {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #5C3914;
+}
+
+.badge-sub {
+  font-size: 23rpx;
+  font-weight: 700;
+  color: #B6741D;
+  margin-top: 4rpx;
+}
+
+.badge-desc {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #7D5E3A;
+  line-height: 1.45;
+}
+
+.badge-link {
+  margin-top: 14rpx;
+  align-self: flex-start;
+  font-size: 23rpx;
+  font-weight: 800;
+  color: #A45D18;
+  background: #FFFFFF;
+  border: 2rpx solid #E5BF6A;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+}
+
+/* 翻车卡片 */
+.fail-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  background: #FFFBF8;
+  border-color: #E7C3B6;
+}
+
+.fail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10rpx;
+}
+
+.fail-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.fail-emoji {
+  font-size: 36rpx;
+}
+
+.fail-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #823929;
+}
+
+.fail-summary {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: #6B4A3C;
+  line-height: 1.5;
+}
+
+.fix-box {
+  margin-top: 16rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 20rpx;
+  background: #FFF4E6;
+  border: 2rpx dashed #DFBA8E;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.fix-label {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #9A5820;
+}
+
+.fix-text {
+  font-size: 24rpx;
+  color: #6B4E3B;
+  line-height: 1.5;
+}
+
+/* 完整制作指南入口 */
+.guide-promo {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  background: linear-gradient(90deg, #FFFBF0 0%, #F4F9F2 100%);
+  border-color: #9CC095;
+}
+
+.guide-promo-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-promo-title {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #3D6238;
+}
+
+.guide-promo-sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #687E64;
+  line-height: 1.45;
+}
+
+.guide-promo-btn {
+  padding: 16rpx 24rpx;
+  border-radius: 999rpx;
+  background: #729E6A;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 6rpx 0 #537B4C;
+}
+
+/* 体检单 */
+.report-card {
+  padding: 24rpx;
+  margin-bottom: 28rpx;
+}
+
+.report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.report-title {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.report-count {
+  font-size: 22rpx;
+  color: #9C7C62;
+}
+
+.stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.stage-item {
+  padding: 16rpx 18rpx;
+  border-radius: 20rpx;
+  background: #FFFBF4;
+  border: 2rpx solid #F0DFC9;
+}
+
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stage-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.status-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #6DA065;
+}
+
+.status-dot.warn {
+  background: #E5A43B;
+}
+
+.status-dot.fail {
+  background: #D35141;
+}
+
+.stage-name {
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #4A301F;
+}
+
+.stage-score {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #4D8346;
+}
+
+.stage-score.warn {
+  color: #BD7B18;
+}
+
+.stage-score.fail {
+  color: #C74435;
+}
+
+.stage-note {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #7D604B;
+  line-height: 1.45;
+}
+
+.actions-bar {
+  display: flex;
+  gap: 18rpx;
+}
+
+.action-half {
+  flex: 1;
+}
