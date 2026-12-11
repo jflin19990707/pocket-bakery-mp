@@ -421,6 +421,164 @@ function drawBreadIcon(ctx, cx, cy, scale, breadId, options = {}) {
       ctx.ellipse(-10, -22, 14, 3.8, -0.1, 0, Math.PI * 2);
       ctx.fill();
     }
+  } else if (breadId === 'pineapple-bun') {
+    // 港式冰火菠萝包：圆润奶香底包 + 金黄菱格脆裂曲奇酥皮
+    const baseCol = crustTone('#F8EDD7', '#E3A456');
+    const crustCol = crustTone('#FCE7A2', '#E59A2B');
+    const deepCol = crustTone('#DFC27E', '#A85C12');
+    const hiCol = crustTone('#FFF8DA', '#FAD975');
+
+    ctx.fillStyle = baseCol;
+    ctx.beginPath();
+    ctx.ellipse(0, 14, 48, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const capGrad = ctx.createRadialGradient(-12, -16, 6, 0, 0, 52);
+    capGrad.addColorStop(0, hiCol);
+    capGrad.addColorStop(0.62, crustCol);
+    capGrad.addColorStop(1, deepCol);
+    ctx.fillStyle = capGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 48, 32, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 46, 30, 0, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.strokeStyle = crustTone('#DFC27E', '#9A4E0C');
+    ctx.lineWidth = 2.1;
+    for (let i = -3; i <= 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(i * 18 - 30, -34);
+      ctx.lineTo(i * 18 + 30, 34);
+      ctx.moveTo(i * 18 + 30, -34);
+      ctx.lineTo(i * 18 - 30, 34);
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (breadId === 'bagel') {
+    // 纽约原味贝果：油亮糖水红棕圆环 + 烘烤白芝麻
+    const mainCol = crustTone('#F6E9D0', '#CC7328');
+    const deepCol = crustTone('#D8C098', '#833C0E');
+    const hiCol = crustTone('#FFF9EC', '#F6C26B');
+
+    const ringG = ctx.createRadialGradient(-12, -14, 12, 0, 4, 54);
+    ringG.addColorStop(0, hiCol);
+    ringG.addColorStop(0.58, mainCol);
+    ringG.addColorStop(1, deepCol);
+    ctx.fillStyle = ringG;
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 50, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.fillStyle = '#EFE2CE';
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 16, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255, 248, 232, 0.55)';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 34, 21, 0, Math.PI * 1.1, Math.PI * 1.72);
+    ctx.stroke();
+
+    if (showToppings && brownness > 0.25) {
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2;
+        const rr = 28 + (i % 2) * 8;
+        ctx.save();
+        ctx.translate(Math.cos(a) * rr, 3 + Math.sin(a) * rr * 0.62);
+        ctx.rotate(a + 0.5);
+        ctx.fillStyle = '#FFF6DF';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 3.2, 1.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+  } else if (breadId === 'shokupan') {
+    // 北海道三峰山形生吐司
+    const mainCol = crustTone('#F8EDD7', '#DC9040');
+    const deepCol = crustTone('#DBC49C', '#9A5118');
+    const hiCol = crustTone('#FFFDF7', '#F9CF7E');
+
+    const bodyG = ctx.createLinearGradient(-46, 0, 46, 0);
+    bodyG.addColorStop(0, deepCol);
+    bodyG.addColorStop(0.25, mainCol);
+    bodyG.addColorStop(0.75, hiCol);
+    bodyG.addColorStop(1, deepCol);
+    ctx.fillStyle = bodyG;
+    roundRectPath(ctx, -46, -6, 92, 38, 10);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    [-28, 0, 28].forEach((px, idx) => {
+      const r = idx === 1 ? 21 : 18;
+      const g = ctx.createRadialGradient(px - 5, -18, 3, px, -8, r * 1.2);
+      g.addColorStop(0, hiCol);
+      g.addColorStop(0.6, mainCol);
+      g.addColorStop(1, deepCol);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(px, -8, r, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    });
+
+    ctx.fillStyle = 'rgba(255, 248, 232, 0.5)';
+    roundRectPath(ctx, -38, 2, 76, 8, 4);
+    ctx.fill();
+  } else if (breadId === 'garlic-baguette') {
+    // 法式蒜香脆法棍
+    const mainCol = crustTone('#F3E5CA', '#C77A34');
+    const deepCol = crustTone('#D2BA94', '#7C3E12');
+    const hiCol = crustTone('#FFF9EC', '#EBB060');
+
+    ctx.save();
+    ctx.rotate(-0.18);
+    const bg = ctx.createLinearGradient(0, -18, 0, 20);
+    bg.addColorStop(0, hiCol);
+    bg.addColorStop(0.55, mainCol);
+    bg.addColorStop(1, deepCol);
+    ctx.fillStyle = bg;
+    roundRectPath(ctx, -58, -16, 116, 32, 16);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    [-34, -12, 10, 32].forEach((sx) => {
+      ctx.fillStyle = crustTone('#FFF6E3', '#F5CB74');
+      ctx.beginPath();
+      ctx.ellipse(sx, -2, 11, 4.5, -0.42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = deepCol;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      if (showToppings) {
+        ctx.fillStyle = '#538243';
+        ctx.beginPath();
+        ctx.arc(sx - 2, -2, 1.8, 0, Math.PI * 2);
+        ctx.arc(sx + 3, -1, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    ctx.restore();
   } else {
     // 脆皮乡村欧包 (country-boule)：自然石炉烤色 + 真实面粉雾 + 霸气焦脆割包耳朵 + 表皮气泡
     const mainCol = crustTone('#EFE2CC', '#B3622A');
@@ -872,6 +1030,74 @@ function drawBakeStage(ctx, w, h, bread, step, state, t) {
   }
 
   drawParticles(ctx, state.particles);
+  drawAmbientMotes(ctx, w, h, t);
+  drawGestureTrail(ctx, state.trail);
+  drawGoldenZoneGlow(ctx, w, h, state.inIdealZone, t);
+  drawFloaters(ctx, state.floaters);
+}
+
+/** 烘焙坊柔光空气浮尘（营造温暖日光沉浸氛围） */
+function drawAmbientMotes(ctx, w, h, t) {
+  ctx.save();
+  for (let i = 0; i < 10; i++) {
+    const bx = seededRand(i * 11.3 + 5) * w;
+    const by = ((seededRand(i * 7.9 + 2) * h - t * (5 + (i % 3) * 2)) % h + h) % h;
+    const drift = Math.sin(t * 0.9 + i * 1.7) * 8;
+    const alpha = 0.16 + 0.14 * Math.sin(t * 1.8 + i);
+    ctx.fillStyle = `rgba(255, 250, 236, ${alpha})`;
+    ctx.beginPath();
+    ctx.arc(bx + drift, by, 1.2 + (i % 2) * 0.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** 丝滑暖金色指尖操作拖尾 */
+function drawGestureTrail(ctx, trail) {
+  if (!trail || trail.length < 2) return;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (let i = 1; i < trail.length; i++) {
+    const prev = trail[i - 1];
+    const cur = trail[i];
+    const ratio = i / trail.length;
+    ctx.strokeStyle = `rgba(255, 238, 198, ${ratio * cur.life * 0.52})`;
+    ctx.lineWidth = 2 + ratio * 7;
+    ctx.beginPath();
+    ctx.moveTo(prev.x, prev.y);
+    ctx.lineTo(cur.x, cur.y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** 进入完美黄金区间时的柔金边缘呼吸光晕 */
+function drawGoldenZoneGlow(ctx, w, h, active, t) {
+  if (!active) return;
+  ctx.save();
+  const pulse = 0.32 + 0.22 * Math.sin(t * 4.5);
+  ctx.strokeStyle = `rgba(128, 186, 114, ${pulse})`;
+  ctx.lineWidth = 5;
+  roundRectPath(ctx, 4, 4, w - 8, h - 8, 16);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** 画布内飘浮反馈动效文字 */
+function drawFloaters(ctx, floaters) {
+  if (!floaters || !floaters.length) return;
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 13px sans-serif';
+  floaters.forEach((f) => {
+    ctx.globalAlpha = Math.max(0, Math.min(1, f.life));
+    ctx.fillStyle = 'rgba(74, 46, 24, 0.22)';
+    ctx.fillText(f.text, f.x + 1, f.y + 1);
+    ctx.fillStyle = f.color || '#C2641E';
+    ctx.fillText(f.text, f.x, f.y);
+  });
+  ctx.restore();
 }
 
 /**
@@ -2039,6 +2265,181 @@ function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
         ctx.fillText(`✂️ 沿虚线上下划切出螺旋卷（${cuts}/3 刀）`, 0, -74);
       }
     }
+  } else if (step.mode === 'pineapple-crust') {
+    // 港式菠萝包：圆胖生甜面团 + 盖上金黄曲奇酥皮 + 斜向交叉划出经典菠萝菱格
+    ctx.fillStyle = 'rgba(105, 64, 28, 0.2)';
+    ctx.beginPath();
+    ctx.ellipse(2, 46, 68, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const baseG = ctx.createRadialGradient(-16, -16, 6, 0, 4, 70);
+    baseG.addColorStop(0, '#FFFDF7');
+    baseG.addColorStop(0.65, '#F5E7CE');
+    baseG.addColorStop(1, '#D5BA90');
+    ctx.fillStyle = baseG;
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 66, 48, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(182, 150, 108, 0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    if (state.coreAdded) {
+      const capG = ctx.createRadialGradient(-14, -18, 6, 0, -2, 62);
+      capG.addColorStop(0, '#FFF5C2');
+      capG.addColorStop(0.6, '#F6D36B');
+      capG.addColorStop(1, '#D9A438');
+      ctx.fillStyle = capG;
+      ctx.beginPath();
+      ctx.ellipse(0, -2, 60, 42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#C48D22';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, -2, 58, 40, 0, 0, Math.PI * 2);
+      ctx.clip();
+      const lines = Math.round(prog * 8);
+      ctx.strokeStyle = '#B87616';
+      ctx.lineWidth = 2.4;
+      for (let i = 0; i < lines; i++) {
+        const k = (i % 4) - 1.5;
+        ctx.beginPath();
+        if (i < 4) {
+          ctx.moveTo(k * 24 - 44, -46);
+          ctx.lineTo(k * 24 + 44, 44);
+        } else {
+          ctx.moveTo(k * 24 + 44, -46);
+          ctx.lineTo(k * 24 - 44, 44);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      if (prog < 0.85) {
+        ctx.fillStyle = '#B05B20';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✕ 斜向来回划出菠萝酥皮菱格纹 ✕', 0, 74);
+      }
+    } else {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('先点下方盖上冰凉菠萝酥皮 ↓', 0, 74);
+    }
+  } else if (step.mode === 'bagel-ring') {
+    ctx.fillStyle = 'rgba(105, 64, 28, 0.16)';
+    ctx.beginPath();
+    ctx.ellipse(2, 42, 68, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (prog < 0.88) {
+      ctx.strokeStyle = 'rgba(198, 108, 42, 0.45)';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 48, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    const span = lerp(Math.PI * 0.95, Math.PI * 2.02, prog);
+    ctx.strokeStyle = '#DFC69E';
+    ctx.lineWidth = 30;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 0, 46, -Math.PI / 2, -Math.PI / 2 + span);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#FBF2E0';
+    ctx.lineWidth = 24;
+    ctx.beginPath();
+    ctx.arc(0, -1.5, 46, -Math.PI / 2, -Math.PI / 2 + span);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.arc(0, -4, 46, -Math.PI / 2 + 0.15, -Math.PI / 2 + Math.max(0.2, span - 0.15));
+    ctx.stroke();
+
+    if (prog < 0.85) {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↻ 沿圆环滑动将首尾包紧成贝果圈 ↻', 0, 84);
+    }
+  } else if (step.mode === 'shokupan-roll') {
+    ctx.fillStyle = '#4A3C31';
+    ctx.strokeStyle = '#C8A165';
+    ctx.lineWidth = 2.4;
+    roundRectPath(ctx, -98, -42, 196, 84, 10);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#382D24';
+    roundRectPath(ctx, -92, -36, 184, 72, 7);
+    ctx.fill();
+
+    [-58, 0, 58].forEach((mx, idx) => {
+      const pLocal = Math.max(0, Math.min(1, prog * 1.15 - idx * 0.08));
+      const ry = lerp(38, 0, pLocal);
+      const rad = lerp(14, 27, pLocal);
+      const dg = ctx.createRadialGradient(mx - 6, ry - 8, 3, mx, ry, rad * 1.1);
+      dg.addColorStop(0, '#FFFDF8');
+      dg.addColorStop(0.65, '#F6EAD2');
+      dg.addColorStop(1, '#D7BE96');
+      ctx.fillStyle = dg;
+      ctx.strokeStyle = 'rgba(182, 148, 106, 0.7)';
+      ctx.lineWidth = 1.4;
+      roundRectPath(ctx, mx - 25, ry - rad, 50, rad * 2, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      const sp = ((rollAngle + idx) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      if (sp < Math.PI) {
+        const sy = ry - rad * 0.7 + (sp / Math.PI) * rad * 1.4;
+        ctx.strokeStyle = 'rgba(176, 140, 96, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(mx - 20, sy);
+        ctx.lineTo(mx + 20, sy);
+        ctx.stroke();
+      }
+    });
+
+    if (prog < 0.85) {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↑ 向上滑动卷紧三峰面卷入吐司盒 ↑', 0, 74);
+    }
+  } else if (step.mode === 'baguette-roll') {
+    const halfLen = lerp(52, 114, prog);
+    const halfH = lerp(32, 19, prog);
+
+    ctx.fillStyle = 'rgba(105, 64, 28, 0.18)';
+    roundRectPath(ctx, -halfLen + 3, -halfH + 6, halfLen * 2, halfH * 2, halfH);
+    ctx.fill();
+
+    const bg = ctx.createLinearGradient(0, -halfH, 0, halfH);
+    bg.addColorStop(0, '#FFFDF7');
+    bg.addColorStop(0.45, '#F6EAD3');
+    bg.addColorStop(1, '#D5BC94');
+    ctx.fillStyle = bg;
+    ctx.strokeStyle = 'rgba(182, 150, 108, 0.65)';
+    ctx.lineWidth = 1.5;
+    roundRectPath(ctx, -halfLen, -halfH, halfLen * 2, halfH * 2, halfH);
+    ctx.fill();
+    ctx.stroke();
+
+    if (prog < 0.85) {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('← 左右来回轻搓拉长法棍坯 →', 0, 68);
+    }
   } else {
     // 乡村欧包掌心滚圆：带真实随手转动的褶皱与表皮张力拉紧效果
     const r = lerp(66, 58, prog);
@@ -2146,9 +2547,112 @@ function drawToppingStage(ctx, w, h, cx, cy, bread, step, state, t) {
       ctx.stroke();
       ctx.restore();
     });
+  } else if (step.mode === 'bagel-boil') {
+    // 贝果专属：90°C 微沸糖水锅烫面 + 撒白芝麻
+    const boiled = !!state.boiled;
+    ctx.fillStyle = '#734F36';
+    ctx.beginPath();
+    ctx.arc(cx, cy + 4, 86, 0, Math.PI * 2);
+    ctx.fill();
+    const waterG = ctx.createRadialGradient(cx - 14, cy - 12, 8, cx, cy + 4, 78);
+    waterG.addColorStop(0, boiled ? '#FCEAC0' : '#F4E5C8');
+    waterG.addColorStop(1, boiled ? '#DFBA74' : '#D5C3A1');
+    ctx.fillStyle = waterG;
+    ctx.beginPath();
+    ctx.arc(cx, cy + 4, 78, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + t * 0.4;
+      const r = 56 + (i % 3) * 6;
+      const br = 2 + Math.abs(Math.sin(t * 3 + i)) * 2.5;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * r, cy + 4 + Math.sin(a) * r, br, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    drawBreadIcon(ctx, cx, cy + 4, 1.08, 'bagel', {
+      brownness: boiled ? 0.38 : 0.08,
+      showToppings: false,
+      steam: boiled,
+      t
+    });
+
+    (state.saltPoints || []).forEach((pt) => {
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.rot || 0.3);
+      ctx.fillStyle = '#FFF9E8';
+      ctx.strokeStyle = '#D5BC8E';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 3.6, 1.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+  } else if (step.mode === 'baguette-score') {
+    ctx.save();
+    ctx.translate(cx, cy + 4);
+    ctx.fillStyle = 'rgba(105, 64, 28, 0.18)';
+    roundRectPath(ctx, -112, -18, 224, 42, 20);
+    ctx.fill();
+
+    const bg = ctx.createLinearGradient(0, -22, 0, 22);
+    bg.addColorStop(0, state.dusted ? '#FFF4BE' : '#FFFDF7');
+    bg.addColorStop(0.55, state.dusted ? '#F6DE84' : '#F4E6CD');
+    bg.addColorStop(1, '#CEB184');
+    ctx.fillStyle = bg;
+    roundRectPath(ctx, -114, -22, 228, 44, 22);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(176, 144, 102, 0.7)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    if (state.dusted) {
+      for (let i = 0; i < 28; i++) {
+        const px = -92 + seededRand(i * 4.1) * 184;
+        const py = -12 + seededRand(i * 7.3) * 24;
+        ctx.fillStyle = i % 2 === 0 ? '#508040' : '#FAF0C0';
+        ctx.beginPath();
+        ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    const sp = Math.min(1, (state.scoreProgress || 0) / 100);
+    const slashes = [-72, -24, 24, 72];
+    slashes.forEach((sx, idx) => {
+      const done = sp >= (idx + 1) / 4.2;
+      ctx.save();
+      ctx.translate(sx, 0);
+      ctx.rotate(-0.42);
+      if (done) {
+        ctx.fillStyle = '#FFF9EC';
+        ctx.strokeStyle = '#BA8950';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 17, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(196, 108, 42, 0.65)';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(-16, 0);
+        ctx.lineTo(16, 0);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+    });
+    ctx.restore();
   } else if (step.mode === 'egg-wash') {
     const prog = Math.min(120, state.progress || 0);
-    drawBreadIcon(ctx, cx, cy + 4, 1.36, 'croissant', {
+    drawBreadIcon(ctx, cx, cy + 4, 1.36, bread.id === 'pineapple-bun' ? 'pineapple-bun' : 'croissant', {
       brownness: lerp(0.1, 0.44, Math.min(1, prog / 100))
     });
 

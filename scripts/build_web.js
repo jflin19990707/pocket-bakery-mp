@@ -76,6 +76,7 @@ ensureDir(DOCS);
 fs.writeFileSync(path.join(DOCS, 'core.js'), bundle, 'utf8');
 copyDir(path.join(ROOT, 'assets/audio'), path.join(DOCS, 'assets/audio'));
 copyDir(path.join(ROOT, 'assets/images/ingredients'), path.join(DOCS, 'assets/images/ingredients'));
+copyDir(path.join(ROOT, 'assets/images/breads'), path.join(DOCS, 'assets/images/breads'));
 // Ensure GitHub Pages serves cleanly without Jekyll interference
 fs.writeFileSync(path.join(DOCS, '.nojekyll'), '', 'utf8');
 

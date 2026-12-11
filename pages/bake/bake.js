@@ -8,8 +8,9 @@ Page({
   data: {
     bread: null,
     stepIndex: 0,
+    progressBarPercent: 16,
     currentStep: null,
-    showTip: true,
+    showTip: false,
 
     // UI 状态与仪表盘
     feedbackText: '',
@@ -35,6 +36,7 @@ Page({
     coreAdded: false,
     sprayed: false,
     dusted: false,
+    boiled: false,
 
     // 烤箱
     ovenTemp: 200,
@@ -84,6 +86,9 @@ Page({
   createEmptyStageState() {
     return {
       particles: [],
+      trail: [],
+      floaters: [],
+      inIdealZone: false,
       pointer: null,
       isTouching: false,
       lastPoint: null,
@@ -110,6 +115,7 @@ Page({
       saltPoints: [],
       brushStrokes: [],
       dusted: false,
+      boiled: false,
       scoreProgress: 0,
       time: 15,
       steamOn: false,
@@ -192,7 +198,7 @@ Page({
     if (st.pokeAlpha > 0) {
       st.pokeAlpha *= 0.94;
     }
-    // 粒子更新
+    // 粒子、指尖拖尾与飘浮反馈更新
     if (st.particles.length) {
       for (let i = st.particles.length - 1; i >= 0; i--) {
         const p = st.particles[i];
@@ -203,6 +209,25 @@ Page({
         if (p.life <= 0) st.particles.splice(i, 1);
       }
     }
+    if (st.trail && st.trail.length) {
+      for (let i = st.trail.length - 1; i >= 0; i--) {
+        st.trail[i].life -= 0.06;
+        if (st.trail[i].life <= 0) st.trail.splice(i, 1);
+      }
+    }
+    if (st.floaters && st.floaters.length) {
+      for (let i = st.floaters.length - 1; i >= 0; i--) {
+        st.floaters[i].y -= 0.7;
+        st.floaters[i].life -= 0.025;
+        if (st.floaters[i].life <= 0) st.floaters.splice(i, 1);
+      }
+    }
+  },
+
+  spawnFloater(x, y, text, color = '#B85D1E') {
+    const arr = this._state.floaters;
+    arr.push({ x, y, text, color, life: 1.15 });
+    if (arr.length > 8) arr.shift();
   },
 
   spawnParticles(x, y, count, color = '#FFFFFF', spread = 2.6) {
@@ -233,6 +258,7 @@ Page({
     const patch = {
       ...extraPatch,
       stepIndex: idx,
+      progressBarPercent: Math.round(((idx + 1) / this._bread.steps.length) * 100),
       currentStep: step,
       feedbackText: '',
       statusTone: 'normal',
@@ -240,6 +266,7 @@ Page({
       coreAdded: false,
       sprayed: false,
       dusted: false,
+      boiled: false,
       isBaking: false
     };
 
@@ -417,15 +444,34 @@ Page({
           statusTone = 'normal';
         }
         idealHintText = '轻点画布上的海盐卷即可撒盐，4–9 粒最佳';
-      } else if (step.mode === 'dust-score') {
+      } else if (step.mode === 'bagel-boil') {
+        const c = st.saltPoints.length;
+        meterLabel = st.boiled ? '白芝麻点缀' : '待糖水烫煮';
+        meterPercent = st.boiled ? Math.min(100, 45 + (c / 14) * 55) : 15;
+        idealZoneLeft = 50;
+        idealZoneWidth = 42;
+        if (!st.boiled) {
+          meterValueText = '请先糖水烫煮 30 秒';
+          statusTone = 'normal';
+        } else if (c >= step.tooManyCount) {
+          meterValueText = `⚠️ ${c} 撮（芝麻太多啦）`;
+          statusTone = 'warn';
+        } else {
+          meterValueText = `✨ 已烫煮 · ${c} 撮芝麻`;
+          statusTone = 'good';
+        }
+        idealHintText = '先点“糖水烫煮”，再轻点贝果撒上香烤白芝麻';
+      } else if (step.mode === 'dust-score' || step.mode === 'baguette-score') {
         const sp = Math.round(Math.min(100, st.scoreProgress));
-        meterLabel = '割包切口完整度';
+        meterLabel = step.mode === 'baguette-score' ? '法棍斜割口进度' : '割包切口完整度';
         meterValueText = sp >= 85 ? '✨ 利落一刀！' : `${sp}%`;
         meterPercent = sp;
         idealZoneLeft = 75;
         idealZoneWidth = 25;
         statusTone = sp >= 78 ? 'good' : 'normal';
-        idealHintText = '先筛粉，再用手指沿弯曲虚线一刀划过欧包表面';
+        idealHintText = step.mode === 'baguette-score'
+          ? '先刷蒜蓉黄油，再沿斜向虚线划开 4 道经典割口'
+          : '先筛粉，再用手指沿弯曲虚线一刀划过欧包表面';
       } else {
         const maxScale = 120;
         const p = Math.round(st.progress);
@@ -447,6 +493,13 @@ Page({
         }
         idealHintText = '来回轻刷至绿色黄金区间后即可收手';
       }
+    }
+
+    const prevIdeal = !!st.inIdealZone;
+    st.inIdealZone = statusTone === 'good';
+    if (!prevIdeal && st.inIdealZone && this._w && this._h) {
+      this.spawnParticles(this._w / 2, this._h / 2 - 20, 14, '#F7D269', 3.4);
+      this.spawnFloater(this._w / 2, this._h * 0.25, '✨ 完美黄金状态!', '#4A8242');
     }
 
     this.setData({
@@ -644,10 +697,44 @@ Page({
     sound.vibrate('light');
     if (this._w && this._h) {
       this.spawnParticles(this._w / 2, this._h / 2 - 20, 24, '#FFFFFF', 4.2);
+      this.spawnFloater(this._w / 2, this._h * 0.3, '❄️ 雪白筛粉!', '#8A6238');
     }
     this.setData({
       dusted: true,
       feedbackText: '❄️ 筛好雪白面粉！请沿弧线一刀划出割包耳朵',
+      statusTone: 'good'
+    });
+  },
+
+  onBoilBagel() {
+    this._state.boiled = true;
+    sound.play('sprinkle', 0);
+    sound.vibrate('medium');
+    if (this._w && this._h) {
+      this.spawnParticles(this._w / 2, this._h / 2 - 14, 22, '#FFF3C4', 3.8);
+      this.spawnFloater(this._w / 2, this._h * 0.28, '🫧 90°C 烫煮 30s!', '#B8641C');
+    }
+    this.setData(
+      {
+        boiled: true,
+        feedbackText: '🫧 烫煮完成表皮发亮！轻点贝果撒白芝麻吧',
+        statusTone: 'good'
+      },
+      () => this.syncMeter()
+    );
+  },
+
+  onBrushGarlic() {
+    this._state.dusted = true;
+    sound.play('roll', 0);
+    sound.vibrate('light');
+    if (this._w && this._h) {
+      this.spawnParticles(this._w / 2, this._h / 2 - 10, 18, '#FCE482', 3.2);
+      this.spawnFloater(this._w / 2, this._h * 0.28, '🧄 蒜蓉欧芹黄油!', '#5B8442');
+    }
+    this.setData({
+      dusted: true,
+      feedbackText: '🧄 蒜蓉黄油刷满！现在沿斜虚线划出法棍割口',
       statusTone: 'good'
     });
   },
@@ -724,14 +811,13 @@ Page({
     const step = this._currentStep;
     if (step.type === 'ferment') {
       this.onPokeTest();
-    } else if (step.type === 'topping' && step.mode === 'water-salt') {
-      // 点击面包表面精准撒上一粒粗海盐
+    } else if (step.type === 'topping' && (step.mode === 'water-salt' || step.mode === 'bagel-boil')) {
       this._state.saltPoints.push({
         x: pt.x + (Math.random() - 0.5) * 8,
         y: pt.y + (Math.random() - 0.5) * 8,
         rot: Math.random() * Math.PI
       });
-      this.spawnParticles(pt.x, pt.y, 6, '#FFFFFF', 2.0);
+      this.spawnParticles(pt.x, pt.y, 6, step.mode === 'bagel-boil' ? '#FFF5D6' : '#FFFFFF', 2.0);
       sound.play('sprinkle', 60);
       sound.vibrate('light');
       this.syncMeter();
@@ -753,6 +839,10 @@ Page({
     this._state.pointer = pt;
     this._state.lastPoint = pt;
     this._state.lastTime = now;
+    if (this._state.trail) {
+      this._state.trail.push({ x: pt.x, y: pt.y, life: 1 });
+      if (this._state.trail.length > 16) this._state.trail.shift();
+    }
 
     if (dist < 1.5) return;
     const step = this._currentStep;
@@ -847,9 +937,22 @@ Page({
             this.spawnParticles(pt.x, pt.y, 10, '#E8A860', 2.5);
           }
         }
+      } else if (step.mode === 'shokupan-roll') {
+        const gain = dy < 0 ? -dy * 0.34 : 0;
+        if (gain > 0) {
+          this._state.progress = Math.min(100, this._state.progress + gain);
+          this._state.rollAngle = (this._state.rollAngle || 0) + (-dy) * 0.11;
+          sound.play('roll', 180);
+        }
+      } else if (step.mode === 'baguette-roll') {
+        this._state.progress = Math.min(100, this._state.progress + Math.abs(dx) * 0.22 + dist * 0.05);
+        sound.play('roll', 190);
+      } else if (step.mode === 'pineapple-crust') {
+        this._state.progress = Math.min(100, this._state.progress + dist * 0.16);
+        sound.play('slice', 180);
       } else {
-        // 欧包画圈收圆（面团随手指画圈真实转动收紧）
-        this._state.progress = Math.min(100, this._state.progress + dist * 0.12);
+        // 欧包画圈收圆 / 贝果捏环
+        this._state.progress = Math.min(100, this._state.progress + dist * 0.13);
         this._state.rollAngle = (this._state.rollAngle || 0) + dist * 0.055;
         if (Math.random() < 0.22) this.spawnParticles(pt.x, pt.y, 2, '#FFFDF7', 1.5);
         sound.play('squish', 220);
@@ -862,8 +965,8 @@ Page({
         if (this._state.brushStrokes.length > 75) this._state.brushStrokes.shift();
         sound.play('roll', 240);
         this.syncMeter();
-      } else if (step.mode === 'dust-score') {
-        this._state.scoreProgress = Math.min(100, this._state.scoreProgress + Math.abs(dx) * 0.45 + dist * 0.12);
+      } else if (step.mode === 'dust-score' || step.mode === 'baguette-score') {
+        this._state.scoreProgress = Math.min(100, this._state.scoreProgress + Math.abs(dx) * 0.45 + dist * 0.14);
         if (Math.random() < 0.4) this.spawnParticles(pt.x, pt.y, 3, '#FFF8EB', 2.4);
         sound.play('slice', 180);
         this.syncMeter();
@@ -911,6 +1014,7 @@ Page({
         saltCount: st.saltPoints.length,
         progress: st.progress,
         dusted: st.dusted,
+        boiled: st.boiled,
         scoreProgress: st.scoreProgress
       };
     } else if (step.type === 'bake') {

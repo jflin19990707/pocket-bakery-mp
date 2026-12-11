@@ -325,131 +325,138 @@ html, body {
 }
 .section-hint { font-size: 11.5px; color: #A68468; }
 
-.bread-list { display: flex; flex-direction: column; gap: 14px; }
-.bread-card { padding: 13px; }
-.bread-top { display: flex; gap: 12px; }
-
-.art-box {
-  position: relative;
-  width: 110px;
-  height: 100px;
-  flex-shrink: 0;
-  border-radius: 13px;
-  border: 1px solid rgba(212, 165, 108, 0.35);
+/* 分类筛选胶囊与实拍大片卡片 */
+.cat-row {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+  margin-bottom: 6px;
+  scrollbar-width: none;
+}
+.cat-row::-webkit-scrollbar { display: none; }
+.cat-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #FFFDF8;
+  border: 1px solid #E8D4B8;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #876348;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.cat-pill.active {
+  background: #E48B3F;
+  border-color: #BC5E1C;
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(212, 120, 52, 0.25);
+}
+
+.bread-list { display: flex; flex-direction: column; gap: 16px; }
+.bread-card { padding: 0; overflow: hidden; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+
+.photo-hero {
+  position: relative;
+  width: 100%;
+  height: 196px;
+  background: #F3E6D3;
   overflow: hidden;
   cursor: pointer;
 }
-
+.bread-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.photo-hero:hover .bread-photo { transform: scale(1.03); }
+.photo-vignette {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 96px;
+  background: linear-gradient(180deg, rgba(44, 24, 10, 0) 0%, rgba(44, 24, 10, 0.72) 100%);
+}
 .earned-tag {
   position: absolute;
-  top: 5px;
-  left: 5px;
-  padding: 2px 6px;
+  top: 10px; left: 10px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: linear-gradient(180deg, #FFF3C4 0%, #FBD975 100%);
   border: 1px solid #DFA937;
-  font-size: 9.5px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 800;
   color: #7E4D00;
 }
-
-.bread-info { flex: 1; min-width: 0; }
-.name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.bread-name { font-size: 16px; font-weight: 800; color: #4A301F; }
-.diff-pill {
-  font-size: 10px;
-  font-weight: 700;
-  color: #9C5E26;
-  background: #FDF0DB;
+.diff-float {
+  position: absolute;
+  top: 10px; right: 10px;
+  padding: 3px 9px;
   border-radius: 999px;
-  padding: 2px 7px;
-  flex-shrink: 0;
+  background: rgba(255, 250, 240, 0.92);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #9C5A22;
 }
-.bread-en { display: block; font-size: 11px; color: #A38063; margin-top: 2px; }
-.stars-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-.star-label { font-size: 11px; color: #8C6B54; }
-.stars { font-size: 11px; color: #E39535; letter-spacing: 1px; }
-.step-count { font-size: 10.5px; color: #8B6D57; background: #F7EFE4; border-radius: 5px; padding: 1px 6px; }
-.bread-intro {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin-top: 5px;
-  font-size: 11.5px;
-  color: #775B48;
-  line-height: 1.45;
+.photo-caption {
+  position: absolute;
+  left: 13px; right: 13px; bottom: 10px;
 }
+.photo-name { display: block; font-size: 19px; font-weight: 800; color: #FFFFFF; letter-spacing: 0.5px; }
+.photo-tagline { display: block; font-size: 12px; color: rgba(255, 244, 224, 0.94); margin-top: 1px; }
 
-.flow-strip {
-  margin-top: 10px;
-  padding: 6px 8px;
-  border-radius: 10px;
-  background: #FFFBF3;
-  border: 1px dashed #E6CCA7;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
+.card-body { padding: 12px 13px 13px; }
+.bread-intro { font-size: 12.5px; color: #6E523F; line-height: 1.55; }
+.meta-line { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.meta-chip {
   font-size: 11px;
   font-weight: 600;
-  color: #8A5D36;
-}
-.flow-sep { color: #CFA87E; font-weight: 400; }
-
-.card-actions { margin-top: 10px; display: flex; gap: 8px; }
-.recipe-btn { width: 114px; height: 42px; font-size: 13px; }
-.bake-btn { flex: 1; height: 42px; font-size: 14px; }
-.footer-note { margin-top: 18px; text-align: center; font-size: 12px; color: #AA886A; }
-
-/* ==================== 烘焙工坊 ==================== */
-.bake-page { padding: 10px 12px 32px; }
-.stepper-card { padding: 10px 11px; margin-bottom: 10px; }
-.stepper-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.bread-pill { font-size: 13px; font-weight: 800; color: #5C3920; }
-.step-num { font-size: 11px; font-weight: 700; color: #A06431; background: #FBF0DC; padding: 2px 8px; border-radius: 999px; }
-
-.steps-row { display: flex; justify-content: space-between; }
-.step-dot-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.step-dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #EFE4D4;
-  color: #9C7E63;
-  font-size: 11px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1.5px solid #DFCBB0;
-}
-.step-dot.done { background: #87B07F; border-color: #638D5B; color: #FFFFFF; }
-.step-dot.active { background: #E8944A; border-color: #BA5F20; color: #FFFFFF; transform: scale(1.1); }
-.step-label { font-size: 10px; color: #9B7F68; }
-.step-label.active { color: #B45C1D; font-weight: 800; }
-
-.guide-banner { padding: 10px 12px; margin-bottom: 10px; }
-.guide-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.guide-title { font-size: 15px; font-weight: 800; color: #4A301F; }
-.tip-toggle {
-  font-size: 11px;
-  font-weight: 700;
-  color: #A35D24;
-  background: #FFF3DD;
-  border: 1px solid #ECD0A3;
-  border-radius: 999px;
+  color: #8C6442;
+  background: #FAF1E3;
   padding: 2px 9px;
-  cursor: pointer;
-  flex-shrink: 0;
+  border-radius: 999px;
 }
-.guide-desc { display: block; margin-top: 4px; font-size: 12px; color: #745642; }
+
+.card-actions { margin-top: 12px; display: flex; gap: 8px; }
+.recipe-btn { width: 100px; height: 42px; font-size: 13px; }
+.bake-btn { flex: 1; height: 42px; font-size: 14px; }
+.footer-note { margin-top: 20px; text-align: center; font-size: 12px; color: #AA886A; }
+
+/* ==================== 烘焙工坊（沉浸式焦点动效） ==================== */
+@keyframes stepEnter {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes goodPulse {
+  0%, 100% { box-shadow: 0 6px 18px rgba(102, 162, 92, 0.18); }
+  50% { box-shadow: 0 8px 26px rgba(102, 162, 92, 0.34); }
+}
+
+.bake-page { padding: 10px 12px 32px; animation: stepEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.top-focus { padding: 11px 13px; margin-bottom: 10px; }
+.progress-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+.step-badge { font-size: 11.5px; font-weight: 800; color: #A05D24; background: #FDF0DB; padding: 2px 9px; border-radius: 999px; }
+.tip-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #547C4E;
+  background: #EAF4E7;
+  border: 1px solid #C7DFC2;
+  padding: 2px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tip-pill.open { background: #FFF3DD; border-color: #E7C48F; color: #A25B22; }
+.slim-progress { height: 5px; border-radius: 999px; background: #EFE2CE; overflow: hidden; margin-bottom: 8px; }
+.slim-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #F0AD58 0%, #DF7D34 100%); transition: width 0.3s ease; }
+.focus-title { display: block; font-size: 16px; font-weight: 800; color: #4A301F; }
+.focus-desc { display: block; margin-top: 3px; font-size: 12.5px; color: #775945; line-height: 1.5; }
 .pro-tip {
-  margin-top: 7px;
-  padding: 6px 8px;
+  margin-top: 8px;
+  padding: 7px 9px;
   border-radius: 9px;
   background: #FFFBF2;
   border: 1px dashed #E2C49A;
@@ -457,27 +464,28 @@ html, body {
   align-items: flex-start;
   gap: 6px;
 }
-.tip-badge {
-  font-size: 10px;
-  font-weight: 700;
-  color: #547C4E;
-  background: #E8F4E5;
-  padding: 1px 5px;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-.tip-text { font-size: 11.5px; color: #7D5E46; line-height: 1.45; }
+.tip-badge { font-size: 10px; font-weight: 700; color: #547C4E; background: #E8F4E5; padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
+.tip-text { font-size: 11.5px; color: #7D5E46; line-height: 1.48; }
 
 .canvas-shell {
   position: relative;
   padding: 7px;
   margin-bottom: 10px;
   overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.canvas-shell.glow-good {
+  border-color: #82B379;
+  animation: goodPulse 1.8s ease-in-out infinite;
+}
+.canvas-shell.glow-warn {
+  border-color: #DF7B68;
+  box-shadow: 0 6px 20px rgba(206, 86, 66, 0.22);
 }
 
 .stage-canvas {
   width: 100%;
-  height: 215px;
+  height: 256px;
   border-radius: 12px;
   display: block;
   touch-action: none;
@@ -655,6 +663,16 @@ html, body {
 /* ==================== 结果页 ==================== */
 .result-page { padding: 14px 14px 36px; background: linear-gradient(180deg, #FFF3DE 0%, #FFF9F0 35%, #FFF9F0 100%); min-height: calc(100vh - 48px); }
 .hero-stage { padding: 16px 14px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 13px; }
+.result-photo-frame {
+  width: 268px;
+  height: 184px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 10px 24px rgba(138, 86, 42, 0.2);
+  margin: 12px 0 8px;
+}
+.result-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero-success { background: linear-gradient(180deg, #FFFDF6 0%, #FFF7E5 100%); border-color: #EBC574; }
 .hero-fail { background: linear-gradient(180deg, #FFFDFB 0%, #FAF0EA 100%); border-color: #E5C1B4; }
 .ribbon-tag { padding: 4px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; }
@@ -737,7 +755,8 @@ html, body {
 
 .cover-card { padding: 13px; margin-bottom: 12px; }
 .cover-top { display: flex; gap: 11px; align-items: center; }
-.cover-art { width: 102px; height: 86px; border-radius: 12px; border: 1px solid rgba(212, 165, 108, 0.35); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cover-art { width: 110px; height: 88px; border-radius: 12px; border: 1.5px solid #EFE0C8; overflow: hidden; flex-shrink: 0; }
+.cover-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cover-title { display: block; font-size: 17px; font-weight: 800; color: #4A301F; }
 .cover-en { display: block; font-size: 11px; color: #A58063; }
 .cover-tagline { display: block; font-size: 12px; font-weight: 700; color: #B66727; margin-top: 3px; }

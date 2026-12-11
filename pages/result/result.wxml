@@ -6,15 +6,9 @@
     </view>
 
     <view class="art-stage anim-float">
-      <bread-art
-        wx:if="{{result.success}}"
-        mode="bread"
-        breadId="{{bread.id}}"
-        steam="{{true}}"
-        animate="{{true}}"
-        width="320"
-        height="240"
-      />
+      <view class="result-photo-frame" wx:if="{{result.success}}">
+        <image class="result-photo" src="{{bread.photo}}" mode="aspectFill" />
+      </view>
       <bread-art
         wx:else
         mode="fail"

@@ -1,10 +1,14 @@
-const { getAllBreads } = require('../../data/breads');
+const { getAllBreads, getCategories } = require('../../data/breads');
 const storage = require('../../utils/storage');
 const sound = require('../../utils/sound');
 
 Page({
   data: {
-    breads: [],
+    categories: [],
+    activeCategory: 'all',
+    allBreads: [],
+    filteredBreads: [],
+    totalBreads: 8,
     badgeCount: 0,
     failCount: 0,
     rank: { title: '见习烘焙师', icon: '🌱', level: 0 },
@@ -22,14 +26,20 @@ Page({
     const failCount = Object.keys(failDex).length;
     const rank = storage.getBakerRank(badgeCount);
 
-    const breads = getAllBreads().map((b) => ({
+    const allBreads = getAllBreads().map((b) => ({
       ...b,
       unlocked: !!badges[b.id],
       starsText: '★'.repeat(b.difficulty) + '☆'.repeat(3 - b.difficulty)
     }));
 
+    const cat = this.data.activeCategory || 'all';
+    const filteredBreads = cat === 'all' ? allBreads : allBreads.filter((b) => b.category === cat);
+
     this.setData({
-      breads,
+      categories: getCategories(),
+      allBreads,
+      filteredBreads,
+      totalBreads: allBreads.length,
       badgeCount,
       failCount,
       rank,
@@ -37,13 +47,20 @@ Page({
     });
   },
 
+  onSelectCategory(e) {
+    const cat = e.currentTarget.dataset.id;
+    sound.play('tap', 0);
+    const filteredBreads = cat === 'all'
+      ? this.data.allBreads
+      : this.data.allBreads.filter((b) => b.category === cat);
+    this.setData({ activeCategory: cat, filteredBreads });
+  },
+
   onToggleSound() {
     const next = !this.data.soundEnabled;
     sound.setEnabled(next);
     this.setData({ soundEnabled: next });
-    if (next) {
-      sound.play('tap', 0);
-    }
+    if (next) sound.play('tap', 0);
     wx.showToast({
       title: next ? '已开启手作音效' : '已切换静音',
       icon: 'none',
@@ -55,23 +72,17 @@ Page({
     const id = e.currentTarget.dataset.id;
     sound.play('tap', 0);
     sound.vibrate('light');
-    wx.navigateTo({
-      url: `/pages/bake/bake?breadId=${id}`
-    });
+    wx.navigateTo({ url: `/pages/bake/bake?breadId=${id}` });
   },
 
   onOpenRecipe(e) {
     const id = e.currentTarget.dataset.id;
     sound.play('tap', 0);
-    wx.navigateTo({
-      url: `/pages/recipe/recipe?breadId=${id}`
-    });
+    wx.navigateTo({ url: `/pages/recipe/recipe?breadId=${id}` });
   },
 
   onOpenBadges() {
     sound.play('tap', 0);
-    wx.navigateTo({
-      url: '/pages/badges/badges'
-    });
+    wx.navigateTo({ url: '/pages/badges/badges' });
   }
 });

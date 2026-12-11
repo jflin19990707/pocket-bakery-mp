@@ -182,13 +182,15 @@ function evaluateBake(bread, metrics) {
       let note = '手法利落收口紧实，面团轮廓圆润可爱！';
 
       if (step.needsCore && !coreAdded) {
-        score = 55;
-        status = 'warn';
-        note = '忘了包入有盐黄油棒！虽然能烤熟，但少了海盐卷灵魂的酥脆黄油底。';
+        score = 52;
+        status = 'fail';
+        note = step.mode === 'pineapple-crust'
+          ? '忘记盖上金黄菠萝酥皮啦，烤成了普通小餐包！'
+          : '海盐卷忘记包入核心黄油条，少了灵魂风味与造型支撑。';
         fatalIssues.push({
-          priority: 60,
+          priority: 68,
           failureId: 'poor_shaping',
-          reason: '海盐卷忘记包入核心黄油条，少了灵魂风味与造型支撑。',
+          reason: note,
           stageName: step.shortTitle
         });
       } else if (val < 78) {
@@ -253,6 +255,52 @@ function evaluateBake(bread, metrics) {
           note = step.mode === 'egg-wash'
             ? '蛋液刷得不够均匀，表皮光泽稍显斑驳。'
             : '肉桂红糖抹得偏少，螺旋香甜感略有不足。';
+        }
+      } else if (step.mode === 'bagel-boil') {
+        const boiled = !!m.boiled;
+        const count = m.saltCount || 0;
+        if (!boiled) {
+          score = 36;
+          status = 'fail';
+          note = '忘记在 90°C 糖水里烫煮贝果了！表皮失去光泽与弹韧嚼劲。';
+          fatalIssues.push({
+            priority: 89,
+            failureId: 'no_boil_dull',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else if (count >= step.tooManyCount) {
+          score = 45;
+          status = 'fail';
+          note = `白芝麻撒了足足 ${count} 撮，整个贝果变成芝麻球啦！`;
+          fatalIssues.push({
+            priority: 72,
+            failureId: 'too_much_topping',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else {
+          note = `90°C 糖水烫煮到位${count > 0 ? `并点缀 ${count} 撮香白芝麻` : ''}，坐等钻石光泽出炉！`;
+        }
+      } else if (step.mode === 'baguette-score') {
+        const garlicBrushed = !!m.dusted;
+        const scoreVal = m.scoreProgress || 0;
+        if (scoreVal < 72) {
+          score = 36;
+          status = 'fail';
+          note = '法棍斜割口未划到位，高温蒸汽憋在肚子里把表皮炸裂变形！';
+          fatalIssues.push({
+            priority: 88,
+            failureId: 'no_score_burst',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else if (!garlicBrushed) {
+          score = 84;
+          status = 'warn';
+          note = '法棍裂口很帅，只是忘了刷蒜蓉欧芹黄油，变成了原味法棍。';
+        } else {
+          note = '经典斜割口配上浓香蒜蓉欧芹黄油，脆香满屋预定！';
         }
       } else if (step.mode === 'dust-score') {
         const dusted = !!m.dusted;

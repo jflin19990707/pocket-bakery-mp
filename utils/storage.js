@@ -106,10 +106,11 @@ function toggleChecklistItem(breadId, index) {
 }
 
 function getBakerRank(badgeCount) {
-  if (badgeCount >= 4) return { title: '金牌面包大师', icon: '👑', level: 4 };
-  if (badgeCount === 3) return { title: '暖炉主厨', icon: '👨‍🍳', level: 3 };
-  if (badgeCount === 2) return { title: '揉面能手', icon: '🥐', level: 2 };
-  if (badgeCount === 1) return { title: '甜香学徒', icon: '🌾', level: 1 };
+  if (badgeCount >= 8) return { title: '金牌面包大满贯', icon: '👑', level: 5 };
+  if (badgeCount >= 6) return { title: '暖炉明星主厨', icon: '👨‍🍳', level: 4 };
+  if (badgeCount >= 4) return { title: '开酥烘焙匠人', icon: '🥐', level: 3 };
+  if (badgeCount >= 2) return { title: '揉面小能手', icon: '🥖', level: 2 };
+  if (badgeCount >= 1) return { title: '甜香学徒', icon: '🌾', level: 1 };
   return { title: '见习烘焙师', icon: '🌱', level: 0 };
 }
 

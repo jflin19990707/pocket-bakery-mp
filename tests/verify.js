@@ -66,7 +66,7 @@ test('所有 .js 文件通过 Node 语法检查', () => {
   });
 });
 
-test('8 个离线音效文件与 9 个写实食材图片资源存在且非空', () => {
+test('8 个离线音效、9 张写实食材图与 8 张实拍面包照存在且非空', () => {
   const expectedAudio = ['tap.wav', 'squish.wav', 'roll.wav', 'sprinkle.wav', 'slice.wav', 'ding.wav', 'success.wav', 'fail.wav'];
   expectedAudio.forEach((name) => {
     const stat = fs.statSync(path.join(ROOT, 'assets/audio', name));
@@ -76,6 +76,11 @@ test('8 个离线音效文件与 9 个写实食材图片资源存在且非空', 
   expectedImgs.forEach((name) => {
     const stat = fs.statSync(path.join(ROOT, 'assets/images/ingredients', name));
     assert(stat.size > 5000, `Ingredient image too small: ${name}`);
+  });
+  getAllBreads().forEach((b) => {
+    const rel = b.photo.replace(/^\//, '');
+    const stat = fs.statSync(path.join(ROOT, rel));
+    assert(stat.size > 15000, `Bread photo too small: ${rel}`);
   });
 });
 
@@ -103,6 +108,7 @@ function makePerfectMetrics(bread) {
         saltCount: 6,
         progress: 86,
         dusted: true,
+        boiled: true,
         scoreProgress: 95
       };
     } else if (step.type === 'bake') {
@@ -207,6 +213,15 @@ test('乡村欧包忘记开蒸汽 -> 触发 no_steam_dry (厚壳干硬包)', () 
   assert.strictEqual(res.failureId, 'no_steam_dry');
 });
 
+test('纽约贝果忘记糖水烫煮 -> 触发 no_boil_dull (哑光干硬圈)', () => {
+  const bread = getBreadById('bagel');
+  const m = makePerfectMetrics(bread);
+  m.topping.boiled = false;
+  const res = evaluateBake(bread, m);
+  assert.strictEqual(res.success, false);
+  assert.strictEqual(res.failureId, 'no_boil_dull');
+});
+
 test('烤箱高温过久 -> 触发 burnt (炭烤黑煤球)', () => {
   const bread = getBreadById('shio-pan');
   const m = makePerfectMetrics(bread);
@@ -286,7 +301,11 @@ test('全部面包、翻车图鉴、勋章与全部步骤画面零报错渲染',
         step,
         {
           particles: [{ x: 100, y: 100, r: 3, life: 0.8 }],
+          trail: [{ x: 100, y: 100, life: 0.5 }, { x: 130, y: 120, life: 0.9 }],
+          floaters: [{ x: 150, y: 80, text: '✨ 完美!', color: '#4A8242', life: 0.8 }],
+          inIdealZone: true,
           pointer: { x: 150, y: 120 },
+          boiled: true,
           addedIngredients: step.ingredients || [],
           stirProgress: 60,
           progress: 65,

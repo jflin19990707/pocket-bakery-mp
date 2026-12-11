@@ -17,14 +17,8 @@
   <!-- 配方手账封面卡 -->
   <view class="cover-card card">
     <view class="cover-top">
-      <view class="cover-art" style="background: {{bread.softBg}};">
-        <bread-art
-          mode="bread"
-          breadId="{{bread.id}}"
-          steam="{{true}}"
-          width="190"
-          height="154"
-        />
+      <view class="cover-art">
+        <image class="cover-photo" src="{{bread.photo}}" mode="aspectFill" />
       </view>
       <view class="cover-meta">
         <text class="cover-title">{{bread.name}}</text>

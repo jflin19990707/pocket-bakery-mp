@@ -1,14 +1,19 @@
 /**
  * 麦香小馆 · 1:1 手机端 H5 应用引擎
- * 复用与微信小程序完全相同的配方数据、翻车物理评估引擎与写实 Canvas 2D 渲染器
+ * 支持 8 款主流面包真实实拍图、清爽杂志感排版、沉浸式光效/拖尾/浮字操作台
  */
 (function () {
   const { breads: breadsMod, failures: failuresMod, evaluator, renderer } = window.BakeryCore;
   const getAllBreads = breadsMod.getAllBreads;
   const getBreadById = breadsMod.getBreadById;
+  const getCategories = breadsMod.getCategories;
   const getAllFailures = failuresMod.getAllFailures;
 
-  /* ==================== 本地存储 (localStorage) ==================== */
+  function photoUrl(bread) {
+    return `./assets/images/breads/${bread.id}.jpg`;
+  }
+
+  /* ==================== 本地存储 ==================== */
   const KEYS = {
     BADGES: 'pb_badges_v1',
     FAIL_DEX: 'pb_fail_dex_v1',
@@ -29,9 +34,7 @@
   function safeSet(k, v) {
     try {
       localStorage.setItem(k, JSON.stringify(v));
-    } catch (e) {
-      // ignore private browsing quota errors
-    }
+    } catch (e) {}
   }
 
   const Storage = {
@@ -87,15 +90,16 @@
       return all[breadId];
     },
     getBakerRank(badgeCount) {
-      if (badgeCount >= 4) return { title: '金牌面包大师', icon: '👑', level: 4 };
-      if (badgeCount === 3) return { title: '暖炉主厨', icon: '👨‍🍳', level: 3 };
-      if (badgeCount === 2) return { title: '揉面能手', icon: '🥐', level: 2 };
-      if (badgeCount === 1) return { title: '甜香学徒', icon: '🌾', level: 1 };
+      if (badgeCount >= 8) return { title: '金牌面包大满贯', icon: '👑', level: 5 };
+      if (badgeCount >= 6) return { title: '暖炉明星主厨', icon: '👨‍🍳', level: 4 };
+      if (badgeCount >= 4) return { title: '开酥烘焙匠人', icon: '🥐', level: 3 };
+      if (badgeCount >= 2) return { title: '揉面小能手', icon: '🥖', level: 2 };
+      if (badgeCount >= 1) return { title: '甜香学徒', icon: '🌾', level: 1 };
       return { title: '见习烘焙师', icon: '🌱', level: 0 };
     }
   };
 
-  /* ==================== 音效与触感 ==================== */
+  /* ==================== 音效与震动 ==================== */
   const SOUND_FILES = {
     tap: './assets/audio/tap.wav',
     squish: './assets/audio/squish.wav',
@@ -106,7 +110,6 @@
     success: './assets/audio/success.wav',
     fail: './assets/audio/fail.wav'
   };
-
   const audioPool = {};
   const lastSoundTs = {};
 
@@ -130,18 +133,14 @@
         el.currentTime = 0;
         const p = el.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
-      } catch (e) {
-        // silent fallback
-      }
+      } catch (e) {}
     },
     vibrate(ms = 12) {
-      try {
-        if (navigator.vibrate) navigator.vibrate(ms);
-      } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
     }
   };
 
-  /* ==================== 全局 Toast & Canvas 辅助 ==================== */
+  /* ==================== 导航与画布工具 ==================== */
   const appEl = document.getElementById('app');
   const topbarEl = document.getElementById('topbar');
   const navTitleEl = document.getElementById('navTitle');
@@ -149,21 +148,18 @@
   let toastTimer = null;
   let activeCleanups = [];
   let lastBakeResult = null;
+  let activeCategory = 'all';
   const navStack = [];
 
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 1700);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 1700);
   }
 
   function cleanupView() {
-    activeCleanups.forEach((fn) => {
-      try { fn(); } catch (e) {}
-    });
+    activeCleanups.forEach((fn) => { try { fn(); } catch (e) {} });
     activeCleanups = [];
   }
 
@@ -189,11 +185,7 @@
         renderer.drawFailedBread(ctx, w / 2, h * 0.54, s, opts.breadId, opts.failureArtType || 'burnt', t);
       } else {
         const s = Math.min(w / 140, h / 112);
-        renderer.drawBreadIcon(ctx, w / 2, h * 0.56, s, opts.breadId, {
-          brownness: 1,
-          steam: !!opts.steam,
-          t
-        });
+        renderer.drawBreadIcon(ctx, w / 2, h * 0.56, s, opts.breadId, { brownness: 1, steam: !!opts.steam, t });
       }
     }
 
@@ -250,11 +242,13 @@
     }
   }
 
-  /* ==================== 1. 橱窗首页 ==================== */
+  /* ==================== 1. 杂志风实拍橱窗首页 ==================== */
   function renderHome() {
     const badges = Storage.getUnlockedBadges();
     const failDex = Storage.getFailDex();
-    const breads = getAllBreads();
+    const allBreads = getAllBreads();
+    const categories = getCategories();
+    const filtered = activeCategory === 'all' ? allBreads : allBreads.filter((b) => b.category === activeCategory);
     const badgeCount = Object.keys(badges).length;
     const failCount = Object.keys(failDex).length;
     const rank = Storage.getBakerRank(badgeCount);
@@ -270,7 +264,7 @@
             <div class="shop-brand">
               <span class="shop-badge">🥐 手作烘焙体验馆</span>
               <span class="shop-title">麦香小馆</span>
-              <span class="shop-sub">选一款喜欢的面包，亲手从揉面做到热腾腾出炉</span>
+              <span class="shop-sub">${allBreads.length} 款人气经典面包 · 全流程亲手揉烤</span>
             </div>
             <button class="sound-btn" id="toggleSoundBtn" type="button">
               <span class="sound-icon">${soundOn ? '🔊' : '🔇'}</span>
@@ -282,7 +276,7 @@
               <span class="rank-icon">${rank.icon}</span>
               <div>
                 <span class="rank-title">${rank.title}</span>
-                <span class="rank-meta">完美勋章 ${badgeCount}/${breads.length} · 翻车收集 ${failCount} 种</span>
+                <span class="rank-meta">完美勋章 ${badgeCount}/${allBreads.length} · 翻车收集 ${failCount} 种</span>
               </div>
             </div>
             <div class="badge-entry">勋章馆 ›</div>
@@ -292,55 +286,53 @@
         <div class="section-head">
           <div class="section-title-wrap">
             <span class="section-title">今日出炉菜单</span>
-            <span class="section-tag">真实攻略 · 互动手作</span>
+            <span class="section-tag">真实工艺 · 亲手互动</span>
           </div>
           <span class="section-hint">火候与手法不到位真的会翻车哦</span>
         </div>
 
+        <div class="cat-row">
+          ${categories.map((c) => `
+            <button class="cat-pill ${activeCategory === c.id ? 'active' : ''}" data-cat="${c.id}" type="button">${c.name}</button>
+          `).join('')}
+        </div>
+
         <div class="bread-list">
-          ${breads.map((b) => {
+          ${filtered.map((b) => {
             const unlocked = !!badges[b.id];
             const stars = '★'.repeat(b.difficulty) + '☆'.repeat(3 - b.difficulty);
             return `
               <div class="bread-card card" style="border-color:${unlocked ? '#EBC066' : '#F0DFC8'}">
-                <div class="bread-top">
-                  <div class="art-box" data-start="${b.id}" style="background:${b.softBg}">
-                    <canvas data-art-bread="${b.id}"></canvas>
-                    ${unlocked ? '<div class="earned-tag">🏅 已获勋章</div>' : ''}
-                  </div>
-                  <div class="bread-info">
-                    <div class="name-row">
-                      <span class="bread-name">${b.name}</span>
-                      <span class="diff-pill">${b.difficultyText}</span>
-                    </div>
-                    <span class="bread-en">${b.enName} · ${b.tagline}</span>
-                    <div class="stars-row">
-                      <span class="star-label">难度</span>
-                      <span class="stars">${stars}</span>
-                      <span class="step-count">共 ${b.steps.length} 步</span>
-                    </div>
-                    <p class="bread-intro">${b.intro}</p>
+                <div class="photo-hero" data-start="${b.id}">
+                  <img class="bread-photo" src="${photoUrl(b)}" alt="${b.name}" loading="lazy" />
+                  <div class="photo-vignette"></div>
+                  ${unlocked ? '<div class="earned-tag">🏅 已获勋章</div>' : ''}
+                  <div class="diff-float">${b.difficultyText} · ${stars}</div>
+                  <div class="photo-caption">
+                    <span class="photo-name">${b.name}</span>
+                    <span class="photo-tagline">${b.tagline}</span>
                   </div>
                 </div>
-                <div class="flow-strip">
-                  ${b.steps.map((s, i) => `<span>${s.shortTitle}</span>${i < b.steps.length - 1 ? '<span class="flow-sep">→</span>' : ''}`).join('')}
-                </div>
-                <div class="card-actions">
-                  <button class="btn-secondary recipe-btn" data-recipe="${b.id}" type="button">📖 制作指南</button>
-                  <button class="btn-primary bake-btn" data-start="${b.id}" type="button">👩‍🍳 开始做面包</button>
+                <div class="card-body">
+                  <p class="bread-intro">${b.intro}</p>
+                  <div class="meta-line">
+                    <span class="meta-chip">共 ${b.steps.length} 道工序</span>
+                    <span class="meta-chip">${b.estTime}</span>
+                    <span class="meta-chip">${b.enName}</span>
+                  </div>
+                  <div class="card-actions">
+                    <button class="btn-secondary recipe-btn" data-recipe="${b.id}" type="button">📖 指南</button>
+                    <button class="btn-primary bake-btn" data-start="${b.id}" type="button">👩‍🍳 开始制作</button>
+                  </div>
                 </div>
               </div>
             `;
           }).join('')}
         </div>
 
-        <div class="footer-note">✨ 完美出炉即可获得该面包专属珐琅勋章 ✨</div>
+        <div class="footer-note">✨ 集齐全部 ${allBreads.length} 枚珐琅勋章，晋升「金牌面包大满贯」 ✨</div>
       </div>
     `;
-
-    appEl.querySelectorAll('canvas[data-art-bread]').forEach((c) => {
-      mountArtCanvas(c, { mode: 'bread', breadId: c.dataset.artBread, steam: true, width: 106, height: 92 });
-    });
 
     document.getElementById('toggleSoundBtn').addEventListener('click', () => {
       const next = !Sound.isEnabled();
@@ -353,6 +345,14 @@
     document.getElementById('openBadgesBtn').addEventListener('click', () => {
       Sound.play('tap', 0);
       navigate('badges');
+    });
+
+    appEl.querySelectorAll('[data-cat]').forEach((el) => {
+      el.addEventListener('click', () => {
+        activeCategory = el.dataset.cat;
+        Sound.play('tap', 0);
+        renderHome();
+      });
     });
 
     appEl.querySelectorAll('[data-start]').forEach((el) => {
@@ -377,7 +377,7 @@
     navTitleEl.textContent = `制作 · ${bread.name}`;
 
     let stepIndex = 0;
-    let showTip = true;
+    let showTip = false; // 默认折叠，让主操作台焦点更纯净
     const metrics = {};
     let state = emptyStageState();
     let ingredientList = [];
@@ -391,6 +391,9 @@
     function emptyStageState() {
       return {
         particles: [],
+        trail: [],
+        floaters: [],
+        inIdealZone: false,
         pointer: null,
         isTouching: false,
         lastPoint: null,
@@ -419,6 +422,7 @@
         saltPoints: [],
         brushStrokes: [],
         dusted: false,
+        boiled: false,
         scoreProgress: 0,
         time: 15,
         steamOn: false,
@@ -452,6 +456,11 @@
         });
       }
       if (state.particles.length > 90) state.particles.splice(0, state.particles.length - 90);
+    }
+
+    function spawnFloater(x, y, text, color = '#B85D1E') {
+      state.floaters.push({ x, y, text, color, life: 1.15 });
+      if (state.floaters.length > 8) state.floaters.shift();
     }
 
     function enterStep(idx) {
@@ -528,9 +537,8 @@
           valueText = '🧈 黄油融化中！';
           tone = 'warn';
           feedbackText = `⚠️ 温度 ≥ ${step.meltTemp}°C，开酥黄油正在融化流油！`;
-        } else if (p < step.idealProgressMin) {
-          valueText = `发酵中 (${p}%)`;
-        } else if (p <= step.idealProgressMax) {
+        } else if (p < step.idealProgressMin) valueText = `发酵中 (${p}%)`;
+        else if (p <= step.idealProgressMax) {
           valueText = `✨ 完美 2 倍大 (${p}%)`;
           tone = 'good';
           feedbackText = '✨ 体积膨大饱满，可以结束发酵啦！';
@@ -560,7 +568,7 @@
           tone = 'warn';
         }
         hint = step.mode === 'laminate'
-          ? '请像抚摸猫咪一样轻柔上下滑动，太急会压破黄油层！'
+          ? '请轻柔上下滑动，太急会压破黄油层！'
           : '用手指上下拖拽擀面杖，延展至绿色理想区间';
       } else if (step.type === 'shape') {
         const p = Math.round(Math.min(100, state.progress));
@@ -572,7 +580,7 @@
         tone = p >= 82 ? 'good' : 'normal';
         hint = step.mode === 'spiral-slice'
           ? (p < 55 ? '先向上滚动卷成长筒，再沿虚线切出 4 个肉桂卷' : `已切 ${state.cutsDone}/3 刀`)
-          : '顺着画面箭头方向轻轻滑动，卷紧/收圆即可';
+          : '顺着画面指引方向轻轻滑动即可';
       } else if (step.type === 'topping') {
         if (step.mode === 'water-salt') {
           const c = state.saltPoints.length;
@@ -589,15 +597,27 @@
             tone = 'good';
           } else valueText = `${c} 粒`;
           hint = '轻点画布上的生海盐卷即可撒盐，4–9 粒最佳';
-        } else if (step.mode === 'dust-score') {
+        } else if (step.mode === 'bagel-boil') {
+          const c = state.saltPoints.length;
+          label = state.boiled ? '白芝麻点缀' : '待糖水烫煮';
+          percent = state.boiled ? Math.min(100, 45 + (c / 14) * 55) : 15;
+          idealLeft = 50;
+          idealWidth = 42;
+          if (!state.boiled) valueText = '请先糖水烫煮 30 秒';
+          else if (c >= step.tooManyCount) { valueText = `⚠️ ${c} 撮（太多啦）`; tone = 'warn'; }
+          else { valueText = `✨ 已烫煮 · ${c} 撮芝麻`; tone = 'good'; }
+          hint = '先点“糖水烫煮”，再轻点贝果撒上白芝麻';
+        } else if (step.mode === 'dust-score' || step.mode === 'baguette-score') {
           const sp = Math.round(Math.min(100, state.scoreProgress));
-          label = '割包切口完整度';
+          label = step.mode === 'baguette-score' ? '法棍斜割口进度' : '割包切口完整度';
           valueText = sp >= 85 ? '✨ 利落一刀！' : `${sp}%`;
           percent = sp;
           idealLeft = 75;
           idealWidth = 25;
           tone = sp >= 78 ? 'good' : 'normal';
-          hint = '先筛粉，再用手指沿弯曲虚线一刀划过欧包表面';
+          hint = step.mode === 'baguette-score'
+            ? '先刷蒜蓉黄油，再沿斜向虚线划开 4 道经典割口'
+            : '先筛粉，再用手指沿弯曲虚线一刀划过欧包表面';
         } else {
           const maxScale = 120;
           const p = Math.round(state.progress);
@@ -623,7 +643,29 @@
 
     function updateHUD() {
       const step = bread.steps[stepIndex];
+      const shell = document.getElementById('canvasShell');
       const pill = document.getElementById('stageFeedback');
+      if (step.type !== 'bake') {
+        const m = computeMeter(step);
+        const prevIdeal = !!state.inIdealZone;
+        state.inIdealZone = m.tone === 'good';
+        if (!prevIdeal && state.inIdealZone) {
+          const c = document.getElementById('stageCanvas');
+          if (c) {
+            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 20, 14, '#F7D269', 3.4);
+            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.24, '✨ 完美黄金状态!', '#4A8242');
+          }
+        }
+        const valEl = document.getElementById('meterValue');
+        const fillEl = document.getElementById('meterFill');
+        const hintEl = document.getElementById('meterHint');
+        if (valEl) { valEl.textContent = m.valueText; valEl.className = `meter-value ${m.tone}`; }
+        if (fillEl) { fillEl.style.width = m.percent + '%'; fillEl.className = `meter-fill ${m.tone}`; }
+        if (hintEl) hintEl.textContent = m.hint;
+      }
+      if (shell) {
+        shell.className = `canvas-shell card ${statusTone === 'good' ? 'glow-good' : statusTone === 'warn' ? 'glow-warn' : ''}`;
+      }
       if (pill) {
         if (feedbackText) {
           pill.hidden = false;
@@ -633,24 +675,12 @@
           pill.hidden = true;
         }
       }
-      if (step.type === 'bake') return;
-      const m = computeMeter(step);
-      const valEl = document.getElementById('meterValue');
-      const fillEl = document.getElementById('meterFill');
-      const hintEl = document.getElementById('meterHint');
-      if (valEl) { valEl.textContent = m.valueText; valEl.className = `meter-value ${m.tone}`; }
-      if (fillEl) { fillEl.style.width = m.percent + '%'; fillEl.className = `meter-fill ${m.tone}`; }
-      if (hintEl) hintEl.textContent = m.hint;
-      if (pill && feedbackText) {
-        pill.hidden = false;
-        pill.className = `toast-pill ${statusTone}`;
-        pill.textContent = feedbackText;
-      }
     }
 
     function renderStepDOM() {
       const step = bread.steps[stepIndex];
       const m = step.type !== 'bake' ? computeMeter(step) : null;
+      const pct = Math.round(((stepIndex + 1) / bread.steps.length) * 100);
       const nextLabels = {
         mix: '搅拌成团，下一步 →',
         knead: '面筋到位，下一步 →',
@@ -664,8 +694,8 @@
       if (step.type === 'mix') {
         panelHTML = `
           <div class="panel card">
-            <div class="panel-title">🥣 点击食材依次倒入陶盆（<span id="addedCnt">${state.addedIngredients.length}</span>/${step.ingredients.length}）</div>
-            <div class="ing-grid" id="ingGrid">
+            <div class="panel-title">🥣 点击写实食材依次倒入陶盆（<span id="addedCnt">${state.addedIngredients.length}</span>/${step.ingredients.length}）</div>
+            <div class="ing-grid">
               ${ingredientList.map((ing, i) => `
                 <button class="ing-chip ${ing.added ? 'added' : ''}" data-ing-idx="${i}" type="button">
                   <div class="ing-thumb-wrap">
@@ -695,7 +725,7 @@
             </div>
             <input class="bakery-range" id="fTempRange" type="range" min="${step.minTemp}" max="${step.maxTemp}" value="${state.temp}" />
             <div class="ferment-actions">
-              <button class="btn-primary hold-btn" id="fermentHoldBtn" type="button">⏱ 按住发酵（或轻点加速）</button>
+              <button class="btn-primary hold-btn" id="fermentHoldBtn" type="button">⏱ 按住发酵（或轻点）</button>
               <button class="btn-secondary poke-btn" id="pokeBtn" type="button">👆 戳洞测试</button>
             </div>
           </div>
@@ -706,10 +736,10 @@
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">🧈 冰凉片状发酵黄油 (125g)</span>
-                <span class="tool-sub" id="butterSub">${state.butterAdded ? '已稳稳包裹在面团中央，请轻柔上下擀开！' : '先放上冰黄油再三折开酥，注意力度要轻柔哦'}</span>
+                <span class="tool-sub" id="butterSub">${state.butterAdded ? '已稳稳包裹在面团中央，轻柔上下擀开！' : '先放上冰黄油再三折开酥'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.butterAdded ? 'done-pill' : ''}" id="placeButterBtn" type="button">
-                ${state.butterAdded ? '已放黄油 ✓' : '放入黄油'}
+                ${state.butterAdded ? '已放入 ✓' : '放入黄油'}
               </button>
             </div>
           </div>
@@ -720,10 +750,10 @@
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">🧈 ${step.coreName}</span>
-                <span class="tool-sub" id="coreSub">${state.coreAdded ? '黄油芯就位！手指从上往下顺着滚动卷起吧' : '海盐卷的酥脆灵魂，先放黄油棒再卷起！'}</span>
+                <span class="tool-sub" id="coreSub">${state.coreAdded ? '已就位！现在开始在画布上整形吧' : '先放上核心配料，再开始整形'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.coreAdded ? 'done-pill' : ''}" id="placeCoreBtn" type="button">
-                ${state.coreAdded ? '已放入 ✓' : '放黄油棒'}
+                ${state.coreAdded ? '已就位 ✓' : '放上配料'}
               </button>
             </div>
           </div>
@@ -734,7 +764,7 @@
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">💧 清水喷雾 + 马尔顿海盐</span>
-                <span class="tool-sub" id="spraySub">${state.sprayed ? '已喷雾！轻点上方生海盐卷撒上 4–9 粒海盐' : '先喷一层细水雾，再点击上方生海盐卷撒海盐'}</span>
+                <span class="tool-sub" id="spraySub">${state.sprayed ? '已喷雾！轻点上方生海盐卷撒 4–9 粒海盐' : '先喷一层细水雾，再点击上方撒海盐'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.sprayed ? 'done-pill' : ''}" id="sprayBtn" type="button">
                 ${state.sprayed ? '已喷水 ✓' : '轻喷水雾'}
@@ -748,10 +778,38 @@
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">❄️ 筛面粉 + 割包刀</span>
-                <span class="tool-sub" id="dustSub">${state.dusted ? '雪白粉底完成！沿虚线弧线一刀划开割包' : '先筛一层雪白面粉，再沿弧线划出割包切口'}</span>
+                <span class="tool-sub" id="dustSub">${state.dusted ? '雪白粉底完成！沿虚线弧线一刀划开割包' : '先筛雪白面粉，再沿弧线割包'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.dusted ? 'done-pill' : ''}" id="dustBtn" type="button">
                 ${state.dusted ? '已筛粉 ✓' : '筛雪白粉'}
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (step.type === 'topping' && step.mode === 'bagel-boil') {
+        panelHTML = `
+          <div class="panel card">
+            <div class="tool-row">
+              <div class="tool-info">
+                <span class="tool-title">🫧 90°C 糖水烫煮 + 白芝麻</span>
+                <span class="tool-sub" id="boilSub">${state.boiled ? '烫煮完成表皮发亮！轻点贝果撒白芝麻' : '贝果灵魂步骤！先两面各烫 30 秒再撒芝麻'}</span>
+              </div>
+              <button class="btn-secondary small-tool-btn ${state.boiled ? 'done-pill' : ''}" id="boilBtn" type="button">
+                ${state.boiled ? '已烫煮 ✓' : '糖水烫煮'}
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (step.type === 'topping' && step.mode === 'baguette-score') {
+        panelHTML = `
+          <div class="panel card">
+            <div class="tool-row">
+              <div class="tool-info">
+                <span class="tool-title">🧄 蒜蓉欧芹黄油 + 斜割口</span>
+                <span class="tool-sub" id="garlicSub">${state.dusted ? '蒜蓉黄油刷好！沿虚线斜划 4 道经典割口' : '先刷浓香蒜蓉黄油，再划法棍割口'}</span>
+              </div>
+              <button class="btn-secondary small-tool-btn ${state.dusted ? 'done-pill' : ''}" id="garlicBtn" type="button">
+                ${state.dusted ? '已刷油 ✓' : '刷蒜蓉油'}
               </button>
             </div>
           </div>
@@ -782,8 +840,8 @@
             ${step.needsSteam ? `
               <div class="steam-row">
                 <div class="tool-info">
-                  <span class="tool-title">💨 欧包石板蒸汽喷雾</span>
-                  <span class="tool-sub">入炉制造蒸汽，烤出蓬松脆壳与漂亮耳朵</span>
+                  <span class="tool-title">💨 高温石板蒸汽喷雾</span>
+                  <span class="tool-sub">入炉制造蒸汽，烤出薄脆焦壳与漂亮耳朵</span>
                 </div>
                 <button class="steam-switch ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
                   ${state.steamOn ? '已开启 💨' : '未开启'}
@@ -796,34 +854,21 @@
 
       appEl.innerHTML = `
         <div class="bake-page safe-bottom">
-          <div class="stepper-card card-cream">
-            <div class="stepper-head">
-              <span class="bread-pill">🍞 ${bread.name}</span>
-              <span class="step-num">第 ${stepIndex + 1} / ${bread.steps.length} 步</span>
+          <div class="top-focus card-cream">
+            <div class="progress-head">
+              <span class="step-badge">第 ${stepIndex + 1}/${bread.steps.length} 步 · ${step.shortTitle}</span>
+              <button class="tip-pill ${showTip ? 'open' : ''}" id="tipToggleBtn" type="button">${showTip ? '收起攻略 ▲' : '💡 烘焙攻略'}</button>
             </div>
-            <div class="steps-row">
-              ${bread.steps.map((s, i) => `
-                <div class="step-dot-wrap">
-                  <div class="step-dot ${i < stepIndex ? 'done' : i === stepIndex ? 'active' : ''}">${i < stepIndex ? '✓' : i + 1}</div>
-                  <span class="step-label ${i === stepIndex ? 'active' : ''}">${s.shortTitle}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="guide-banner card">
-            <div class="guide-title-row">
-              <span class="guide-title">${step.title}</span>
-              <button class="tip-toggle" id="tipToggleBtn" type="button">${showTip ? '收起攻略' : '💡 攻略贴士'}</button>
-            </div>
-            <span class="guide-desc">${step.instruction}</span>
+            <div class="slim-progress"><div class="slim-fill" style="width:${pct}%"></div></div>
+            <span class="focus-title">${step.title}</span>
+            <span class="focus-desc">${step.instruction}</span>
             <div class="pro-tip" id="proTipBox" ${showTip ? '' : 'hidden'}>
               <span class="tip-badge">👩‍🍳 攻略</span>
               <span class="tip-text">${step.proTip}</span>
             </div>
           </div>
 
-          <div class="canvas-shell card">
+          <div class="canvas-shell card" id="canvasShell">
             <canvas id="stageCanvas" class="stage-canvas"></canvas>
             <div class="toast-pill ${statusTone}" id="stageFeedback" ${feedbackText ? '' : 'hidden'}>${feedbackText}</div>
           </div>
@@ -858,11 +903,12 @@
     }
 
     function bindStepEvents(step) {
-      document.getElementById('tipToggleBtn').addEventListener('click', () => {
+      document.getElementById('tipToggleBtn').addEventListener('click', (ev) => {
         showTip = !showTip;
         Sound.play('tap', 0);
         document.getElementById('proTipBox').hidden = !showTip;
-        document.getElementById('tipToggleBtn').textContent = showTip ? '收起攻略' : '💡 攻略贴士';
+        ev.currentTarget.textContent = showTip ? '收起攻略 ▲' : '💡 烘焙攻略';
+        ev.currentTarget.classList.toggle('open', showTip);
       });
 
       if (step.type === 'mix') {
@@ -896,10 +942,11 @@
 
             Sound.play('sprinkle', 60);
             Sound.vibrate(10);
-            const canvas = document.getElementById('stageCanvas');
-            if (canvas) {
+            const c = document.getElementById('stageCanvas');
+            if (c) {
               const pCol = ing.id === 'wholewheat' ? '#B78852' : ing.id === 'egg' ? '#F6B22B' : ing.id === 'water' ? '#BCE2F8' : ing.color;
-              spawnParticles(canvas.clientWidth / 2, canvas.clientHeight / 2 - 10, 18, pCol, 3.4);
+              spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 12, 18, pCol, 3.4);
+              spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, `+ ${ing.name}`, '#9C5A22');
             }
             updateHUD();
           });
@@ -936,11 +983,7 @@
         holdBtn.addEventListener('pointerup', stopHold);
         holdBtn.addEventListener('pointerleave', stopHold);
         holdBtn.addEventListener('pointercancel', stopHold);
-        holdBtn.addEventListener('click', () => {
-          Sound.play('squish', 100);
-          boost(10);
-        });
-
+        holdBtn.addEventListener('click', () => { Sound.play('squish', 100); boost(10); });
         document.getElementById('pokeBtn').addEventListener('click', () => doPokeTest(step));
       }
 
@@ -949,9 +992,11 @@
           if (state.butterAdded) return;
           state.butterAdded = true;
           Sound.play('tap', 0);
-          ev.currentTarget.textContent = '已放黄油 ✓';
+          ev.currentTarget.textContent = '已放入 ✓';
           ev.currentTarget.classList.add('done-pill');
-          document.getElementById('butterSub').textContent = '已稳稳包裹在面团中央，请轻柔上下擀开！';
+          document.getElementById('butterSub').textContent = '已稳稳包裹在面团中央，轻柔上下擀开！';
+          const c = document.getElementById('stageCanvas');
+          if (c) spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, '🧈 冰黄油就位!', '#C48418');
           feedbackText = '🧈 已放上冰片状黄油！请轻柔匀速上下擀开';
           statusTone = 'good';
           updateHUD();
@@ -963,10 +1008,12 @@
           if (state.coreAdded) return;
           state.coreAdded = true;
           Sound.play('tap', 0);
-          ev.currentTarget.textContent = '已放入 ✓';
+          ev.currentTarget.textContent = '已就位 ✓';
           ev.currentTarget.classList.add('done-pill');
-          document.getElementById('coreSub').textContent = '黄油芯就位！手指从上往下顺着滚动卷起吧';
-          feedbackText = '🧈 黄油棒就位！手指从上往下滚动卷起吧';
+          document.getElementById('coreSub').textContent = '已就位！现在开始在画布上整形吧';
+          const c = document.getElementById('stageCanvas');
+          if (c) spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, '🧈 配料就位!', '#C48418');
+          feedbackText = '✨ 已就位！按画面提示开始整形吧';
           statusTone = 'good';
           updateHUD();
         });
@@ -978,9 +1025,12 @@
           Sound.play('sprinkle', 0);
           ev.currentTarget.textContent = '已喷水 ✓';
           ev.currentTarget.classList.add('done-pill');
-          document.getElementById('spraySub').textContent = '已喷雾！轻点上方生海盐卷撒上 4–9 粒海盐';
+          document.getElementById('spraySub').textContent = '已喷雾！轻点上方生海盐卷撒 4–9 粒海盐';
           const c = document.getElementById('stageCanvas');
-          if (c) spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 12, 18, 'rgba(135,206,250,0.85)', 3.6);
+          if (c) {
+            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 12, 18, 'rgba(135,206,250,0.85)', 3.6);
+            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, '💧 细密水雾!', '#3B82B6');
+          }
           feedbackText = '💧 水雾喷好啦！轻点面包撒上 4–9 粒海盐';
           statusTone = 'good';
           updateHUD();
@@ -995,8 +1045,48 @@
           ev.currentTarget.classList.add('done-pill');
           document.getElementById('dustSub').textContent = '雪白粉底完成！沿虚线弧线一刀划开割包';
           const c = document.getElementById('stageCanvas');
-          if (c) spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 18, 24, '#FFFFFF', 4.2);
+          if (c) {
+            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 18, 24, '#FFFFFF', 4.2);
+            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, '❄️ 雪白筛粉!', '#8A6238');
+          }
           feedbackText = '❄️ 筛好雪白面粉！请沿弧线一刀划出割包耳朵';
+          statusTone = 'good';
+          updateHUD();
+        });
+      }
+
+      if (step.type === 'topping' && step.mode === 'bagel-boil') {
+        document.getElementById('boilBtn').addEventListener('click', (ev) => {
+          state.boiled = true;
+          Sound.play('sprinkle', 0);
+          Sound.vibrate(18);
+          ev.currentTarget.textContent = '已烫煮 ✓';
+          ev.currentTarget.classList.add('done-pill');
+          document.getElementById('boilSub').textContent = '烫煮完成表皮发亮！轻点贝果撒白芝麻';
+          const c = document.getElementById('stageCanvas');
+          if (c) {
+            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 12, 22, '#FFF3C4', 3.8);
+            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.26, '🫧 90°C 烫煮 30s!', '#B8641C');
+          }
+          feedbackText = '🫧 糖水烫煮完成！表皮发亮了，点贝果撒白芝麻吧';
+          statusTone = 'good';
+          updateHUD();
+        });
+      }
+
+      if (step.type === 'topping' && step.mode === 'baguette-score') {
+        document.getElementById('garlicBtn').addEventListener('click', (ev) => {
+          state.dusted = true;
+          Sound.play('roll', 0);
+          ev.currentTarget.textContent = '已刷油 ✓';
+          ev.currentTarget.classList.add('done-pill');
+          document.getElementById('garlicSub').textContent = '蒜蓉黄油刷好！沿虚线斜划 4 道经典割口';
+          const c = document.getElementById('stageCanvas');
+          if (c) {
+            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 10, 18, '#FCE482', 3.2);
+            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.26, '🧄 蒜蓉欧芹黄油!', '#5B8442');
+          }
+          feedbackText = '🧄 蒜蓉黄油刷满！沿斜虚线划出法棍经典割口';
           statusTone = 'good';
           updateHUD();
         });
@@ -1108,7 +1198,7 @@
       if (!canvas) return;
       const dpr = Math.min(window.devicePixelRatio || 2, 3);
       const w = canvas.clientWidth || 340;
-      const h = canvas.clientHeight || 215;
+      const h = canvas.clientHeight || 256;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       const ctx = canvas.getContext('2d');
@@ -1130,13 +1220,13 @@
 
         if (step.type === 'ferment') {
           doPokeTest(step);
-        } else if (step.type === 'topping' && step.mode === 'water-salt') {
+        } else if (step.type === 'topping' && (step.mode === 'water-salt' || step.mode === 'bagel-boil')) {
           state.saltPoints.push({
             x: pt.x + (Math.random() - 0.5) * 8,
             y: pt.y + (Math.random() - 0.5) * 8,
             rot: Math.random() * Math.PI
           });
-          spawnParticles(pt.x, pt.y, 6, '#FFFFFF', 2.0);
+          spawnParticles(pt.x, pt.y, 6, step.mode === 'bagel-boil' ? '#FFF5D6' : '#FFFFFF', 2.0);
           Sound.play('sprinkle', 60);
           Sound.vibrate(8);
           updateHUD();
@@ -1158,6 +1248,8 @@
         state.pointer = pt;
         state.lastPoint = pt;
         state.lastTime = now;
+        state.trail.push({ x: pt.x, y: pt.y, life: 1 });
+        if (state.trail.length > 16) state.trail.shift();
         if (dist < 1.5) return;
 
         if (step.type === 'mix') {
@@ -1203,7 +1295,7 @@
           updateHUD();
         } else if (step.type === 'shape') {
           if (step.needsCore && !state.coreAdded) {
-            feedbackText = '别忘了先放上冰有盐黄油棒哦 🧈';
+            feedbackText = '请先点击下方放上核心配料哦 🧈';
             statusTone = 'warn';
             updateHUD();
             return;
@@ -1215,13 +1307,21 @@
               if (Math.random() < 0.25) spawnParticles(pt.x, pt.y, 2, '#FFFDF7', 1.6);
               Sound.play('roll', 180);
             }
-          } else if (step.mode === 'croissant-roll') {
+          } else if (step.mode === 'croissant-roll' || step.mode === 'shokupan-roll') {
             if (dy < 0) {
               state.progress = Math.min(100, state.progress + (-dy) * 0.34);
               state.rollAngle += (-dy) * 0.11;
               if (Math.random() < 0.25) spawnParticles(pt.x, pt.y, 2, '#FFFDF7', 1.6);
               Sound.play('roll', 180);
             }
+          } else if (step.mode === 'baguette-roll') {
+            state.progress = Math.min(100, state.progress + Math.abs(dx) * 0.22 + dist * 0.05);
+            if (Math.random() < 0.25) spawnParticles(pt.x, pt.y, 2, '#FFFDF7', 1.6);
+            Sound.play('roll', 190);
+          } else if (step.mode === 'pineapple-crust') {
+            state.progress = Math.min(100, state.progress + dist * 0.16);
+            if (Math.random() < 0.28) spawnParticles(pt.x, pt.y, 2, '#FCE288', 1.8);
+            Sound.play('slice', 180);
           } else if (step.mode === 'spiral-slice') {
             if (state.progress < 55) {
               if (dy < 0) {
@@ -1238,10 +1338,11 @@
                 Sound.play('slice', 80);
                 Sound.vibrate(18);
                 spawnParticles(pt.x, pt.y, 10, '#E8A860', 2.5);
+                spawnFloater(pt.x, pt.y - 16, `✂️ 第 ${state.cutsDone} 刀!`, '#B85D1E');
               }
             }
           } else {
-            state.progress = Math.min(100, state.progress + dist * 0.12);
+            state.progress = Math.min(100, state.progress + dist * 0.13);
             state.rollAngle += dist * 0.055;
             if (Math.random() < 0.22) spawnParticles(pt.x, pt.y, 2, '#FFFDF7', 1.5);
             Sound.play('squish', 220);
@@ -1254,8 +1355,8 @@
             if (state.brushStrokes.length > 75) state.brushStrokes.shift();
             Sound.play('roll', 240);
             updateHUD();
-          } else if (step.mode === 'dust-score') {
-            state.scoreProgress = Math.min(100, state.scoreProgress + Math.abs(dx) * 0.45 + dist * 0.12);
+          } else if (step.mode === 'dust-score' || step.mode === 'baguette-score') {
+            state.scoreProgress = Math.min(100, state.scoreProgress + Math.abs(dx) * 0.45 + dist * 0.14);
             if (Math.random() < 0.4) spawnParticles(pt.x, pt.y, 3, '#FFF8EB', 2.4);
             Sound.play('slice', 180);
             updateHUD();
@@ -1283,6 +1384,15 @@
           p.vy += p.g || 0.04;
           p.life -= p.decay || 0.035;
           if (p.life <= 0) state.particles.splice(i, 1);
+        }
+        for (let i = state.trail.length - 1; i >= 0; i--) {
+          state.trail[i].life -= 0.06;
+          if (state.trail[i].life <= 0) state.trail.splice(i, 1);
+        }
+        for (let i = state.floaters.length - 1; i >= 0; i--) {
+          state.floaters[i].y -= 0.7;
+          state.floaters[i].life -= 0.024;
+          if (state.floaters[i].life <= 0) state.floaters.splice(i, 1);
         }
         renderer.drawBakeStage(ctx, w, h, bread, step, state, t);
         rafId = requestAnimationFrame(loop);
@@ -1315,6 +1425,7 @@
           saltCount: state.saltPoints.length,
           progress: state.progress,
           dusted: state.dusted,
+          boiled: state.boiled,
           scoreProgress: state.scoreProgress
         };
       } else if (step.type === 'bake') {
@@ -1379,7 +1490,10 @@
           <span class="ribbon-tag ${result.success ? 'pill-gold' : 'pill-rose'}">
             ${result.success ? '✨ 叮！热腾腾出炉啦 ✨' : '💨 叮！好像有点小状况...'}
           </span>
-          <canvas id="resultHeroCanvas" style="margin:10px 0 4px;"></canvas>
+          ${result.success
+            ? `<div class="result-photo-frame"><img src="${photoUrl(bread)}" alt="${bread.name}" /></div>`
+            : '<canvas id="resultFailCanvas" style="margin:10px 0 4px;"></canvas>'
+          }
           <div class="score-row">
             <span class="result-stars">${stars}</span>
             <span class="score-num">${result.score} 分</span>
@@ -1457,15 +1571,17 @@
       </div>
     `;
 
-    mountArtCanvas(document.getElementById('resultHeroCanvas'), {
-      mode: result.success ? 'bread' : 'fail',
-      breadId: bread.id,
-      failureArtType: result.failure ? result.failure.artType : 'burnt',
-      steam: result.success,
-      animate: true,
-      width: 185,
-      height: 140
-    });
+    const failCanvas = document.getElementById('resultFailCanvas');
+    if (failCanvas) {
+      mountArtCanvas(failCanvas, {
+        mode: 'fail',
+        breadId: bread.id,
+        failureArtType: result.failure ? result.failure.artType : 'burnt',
+        animate: true,
+        width: 185,
+        height: 140
+      });
+    }
 
     const badgeCanvas = document.getElementById('resultBadgeCanvas');
     if (badgeCanvas) {
@@ -1485,7 +1601,7 @@
       Sound.play('tap', 0);
       const url = window.location.href.split('#')[0];
       const text = result.success
-        ? `🥐 我在「麦香小馆」以 ${result.score} 分完美烤出了【${bread.name}】，解锁了「${bread.badge.name}」！你也来试试亲手揉面烤面包吧：${url}`
+        ? `🥐 我在「麦香小馆」以 ${result.score} 分完美烤出了【${bread.name}】，解锁了「${bread.badge.name}」！你也来亲手揉面烤面包吧：${url}`
         : `🤣 我在「麦香小馆」做【${bread.name}】翻车了，烤出了「${result.failure.title}」（${result.score} 分）！快来看看你能烤成什么样：${url}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast('✨ 战绩文案已复制，快去微信粘贴分享！')).catch(() => showToast('请直接复制浏览器地址分享给好友'));
@@ -1521,9 +1637,7 @@
 
         <div class="cover-card card">
           <div class="cover-top">
-            <div class="cover-art" style="background:${bread.softBg}">
-              <canvas id="recipeArtCanvas"></canvas>
-            </div>
+            <div class="cover-art"><img src="${photoUrl(bread)}" alt="${bread.name}" /></div>
             <div>
               <span class="cover-title">${bread.name}</span>
               <span class="cover-en">${bread.enName}</span>
@@ -1589,8 +1703,6 @@
       </div>
     `;
 
-    mountArtCanvas(document.getElementById('recipeArtCanvas'), { mode: 'bread', breadId: bread.id, steam: true, width: 96, height: 82 });
-
     appEl.querySelectorAll('[data-sw]').forEach((el) => {
       el.addEventListener('click', () => {
         Sound.play('tap', 0);
@@ -1649,8 +1761,8 @@
 
         ${badgeCount >= breads.length ? `
           <div class="crown-card card">
-            <span class="crown-title">👑 麦香小馆 · 金牌面包大师达成！</span>
-            <span class="crown-sub">你已完美点亮全部 4 款招牌面包的珐琅勋章，太厉害啦！</span>
+            <span class="crown-title">👑 麦香小馆 · 金牌面包大满贯达成！</span>
+            <span class="crown-sub">你已完美点亮全部 ${breads.length} 款招牌面包的珐琅勋章，太厉害啦！</span>
           </div>
         ` : ''}
 
@@ -1727,6 +1839,5 @@
     });
   }
 
-  /* ==================== 启动入口 ==================== */
   navigate('home', {}, false);
 })();

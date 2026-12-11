@@ -156,6 +156,17 @@ const FAILURES = {
     artType: 'lumpy',
     summary: '材料还没充分水合拌匀就匆忙揉面，烤好的面包里竟然还能吃到小白面粉疙瘩。',
     tip: '先将液体与干粉充分搅拌至无干粉状态，静置水合 15 分钟再揉面会省力很多！'
+  },
+  no_boil_dull: {
+    id: 'no_boil_dull',
+    title: '哑光干硬圈',
+    tag: '忘了烫糖水',
+    emoji: '🍩',
+    color: '#9C7B5A',
+    bgColor: '#F7EFE4',
+    artType: 'cracked',
+    summary: '贝果进烤箱前忘了在微沸糖水里烫面！表皮失去淀粉糊化光泽，烤成干巴巴的普通面包圈。',
+    tip: '贝果弹韧发亮的灵魂就在入炉前 90°C 糖水里两面各煮 30 秒，千万别偷懒跳过这一步哦！'
   }
 };
 
