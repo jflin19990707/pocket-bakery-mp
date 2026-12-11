@@ -12,16 +12,27 @@ Page({
   },
 
   onLoad(options) {
+    const app = getApp();
     const allBreads = getAllBreads();
+    if (options.breadId === 'custom' && app && app.globalData && app.globalData.customBread) {
+      this._customBread = app.globalData.customBread;
+      this.setData({ allBreads: [this._customBread, ...allBreads] });
+      this.loadBread('custom');
+      return;
+    }
     const bread = getBreadById(options.breadId);
     this.setData({ allBreads });
     this.loadBread(bread.id);
   },
 
   loadBread(breadId) {
-    const bread = getBreadById(breadId);
+    const bread = (breadId === 'custom' && this._customBread)
+      ? this._customBread
+      : (this._customBread && breadId === this._customBread.id && this.data.bread && this.data.bread.isCustom)
+        ? this._customBread
+        : getBreadById(breadId);
     wx.setNavigationBarTitle({ title: `${bread.name} · 指南` });
-    const checkedMap = storage.getChecklist(bread.id);
+    const checkedMap = storage.getChecklist(bread.customId || bread.id);
     this.setData(
       {
         bread,
@@ -63,8 +74,9 @@ Page({
 
   onPracticeNow() {
     sound.play('tap', 0);
+    const id = this.data.bread && this.data.bread.isCustom ? 'custom' : this.data.bread.id;
     wx.navigateTo({
-      url: `/pages/bake/bake?breadId=${this.data.bread.id}`
+      url: `/pages/bake/bake?breadId=${id}`
     });
   }
 });

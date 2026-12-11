@@ -11,8 +11,9 @@ Page({
   onLoad(options) {
     const app = getApp();
     let result = app && app.globalData ? app.globalData.lastBakeResult : null;
+    const isCustom = options.breadId === 'custom' && app && app.globalData && app.globalData.customBread;
     const breadId = (result && result.breadId) || options.breadId || 'shio-pan';
-    const bread = getBreadById(breadId);
+    const bread = isCustom ? app.globalData.customBread : getBreadById(breadId);
 
     // 兜底：若直接预览结算页，展示一份默认完美范例
     if (!result) {
@@ -52,8 +53,9 @@ Page({
 
   onOpenRecipe() {
     sound.play('tap', 0);
+    const id = this.data.bread && this.data.bread.isCustom ? 'custom' : this.data.bread.id;
     wx.navigateTo({
-      url: `/pages/recipe/recipe?breadId=${this.data.bread.id}`
+      url: `/pages/recipe/recipe?breadId=${id}`
     });
   },
 
@@ -66,8 +68,9 @@ Page({
 
   onBakeAgain() {
     sound.play('tap', 0);
+    const id = this.data.bread && this.data.bread.isCustom ? 'custom' : this.data.bread.id;
     wx.redirectTo({
-      url: `/pages/bake/bake?breadId=${this.data.bread.id}`
+      url: `/pages/bake/bake?breadId=${id}`
     });
   },
 

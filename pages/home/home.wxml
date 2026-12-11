@@ -35,6 +35,20 @@
     </view>
   </view>
 
+  <!-- 创意探索实验室入口 -->
+  <view class="lab-banner" bindtap="onOpenLab">
+    <view class="lab-banner-left">
+      <view class="lab-banner-icon">🧪</view>
+      <view>
+        <text class="lab-banner-title">创意探索实验室</text>
+        <text class="lab-banner-sub">16 种原料自由混搭 · 自选步骤与火候</text>
+      </view>
+    </view>
+    <view class="lab-banner-cta">
+      <text>自由研发 →</text>
+    </view>
+  </view>
+
   <!-- 分类筛选胶囊 -->
   <view class="section-head">
     <view class="section-title-wrap">

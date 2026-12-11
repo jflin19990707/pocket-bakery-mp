@@ -4,6 +4,7 @@
  */
 
 const { getFailureById } = require('../data/failures');
+const { applyCreativeChemistry } = require('./creative');
 
 /**
  * 评估整次面包制作过程
@@ -563,7 +564,7 @@ function evaluateBake(bread, metrics) {
     fatalIssues.sort((a, b) => b.priority - a.priority);
     const primary = fatalIssues[0];
     const failure = getFailureById(primary.failureId);
-    return {
+    const failRes = {
       success: false,
       perfect: false,
       breadId: bread.id,
@@ -577,11 +578,12 @@ function evaluateBake(bread, metrics) {
       headline: `哎呀！烤出了「${failure.title}」`,
       subline: primary.reason
     };
+    return bread.isCustom ? applyCreativeChemistry(bread, failRes) : failRes;
   }
 
   // 无致命错误：成功出炉！
   const perfect = avgScore >= 88;
-  return {
+  const okRes = {
     success: true,
     perfect,
     breadId: bread.id,
@@ -597,6 +599,7 @@ function evaluateBake(bread, metrics) {
       ? '每一个步骤都拿捏得恰到好处，整间小美面包坊都弥漫着幸福麦香！'
       : '整体非常成功，还有一两个小细节稍加打磨就能冲刺满分哦！'
   };
+  return bread.isCustom ? applyCreativeChemistry(bread, okRes) : okRes;
 }
 
 module.exports = {

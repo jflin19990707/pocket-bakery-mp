@@ -84,5 +84,11 @@ Page({
   onOpenBadges() {
     sound.play('tap', 0);
     wx.navigateTo({ url: '/pages/badges/badges' });
+  },
+
+  onOpenLab() {
+    sound.play('tap', 0);
+    sound.vibrate('light');
+    wx.navigateTo({ url: '/pages/lab/lab' });
   }
 });

@@ -28,6 +28,7 @@ const modules = [
   { id: 'data/breads_extra.js', file: path.join(ROOT, 'data/breads_extra.js') },
   { id: 'data/cakes.js', file: path.join(ROOT, 'data/cakes.js') },
   { id: 'data/breads.js', file: path.join(ROOT, 'data/breads.js') },
+  { id: 'utils/creative.js', file: path.join(ROOT, 'utils/creative.js') },
   { id: 'utils/evaluator.js', file: path.join(ROOT, 'utils/evaluator.js') },
   { id: 'utils/renderer.js', file: path.join(ROOT, 'utils/renderer.js') }
 ];
@@ -68,6 +69,7 @@ ${wrapped}
   global.BakeryCore = {
     breads: __require('data/breads.js'),
     failures: __require('data/failures.js'),
+    creative: __require('utils/creative.js'),
     evaluator: __require('utils/evaluator.js'),
     renderer: __require('utils/renderer.js')
   };

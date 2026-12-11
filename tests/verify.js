@@ -13,6 +13,7 @@ const ROOT = path.resolve(__dirname, '..');
 const { getAllBreads, getBreadById, getCategories, getBreadsByCategory } = require('../data/breads');
 const { getAllFailures } = require('../data/failures');
 const { evaluateBake } = require('../utils/evaluator');
+const creative = require('../utils/creative');
 const renderer = require('../utils/renderer');
 
 let passed = 0;
@@ -32,7 +33,7 @@ console.log('\n1. 配置文件与语法校验');
 
 test('app.json 与所有页面/组件配置完整有效', () => {
   const appJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'app.json'), 'utf8'));
-  assert(Array.isArray(appJson.pages) && appJson.pages.length === 5, 'Expected 5 pages');
+  assert(Array.isArray(appJson.pages) && appJson.pages.length === 6, 'Expected 6 pages');
   appJson.pages.forEach((p) => {
     ['.js', '.json', '.wxml', '.wxss'].forEach((ext) => {
       const full = path.join(ROOT, p + ext);
@@ -336,6 +337,66 @@ test('提拉米苏手指饼干浸过久 -> 触发 soggy_tiramisu (坍塌咖啡�
   const res = evaluateBake(cake, m);
   assert.strictEqual(res.success, false);
   assert.strictEqual(res.failureId, 'soggy_tiramisu');
+});
+
+test('创意探索模式：预设配方编译、完美试做成功并可渲染全部步骤', () => {
+  const ctx = createMockCtx();
+  creative.LAB_PRESETS.forEach((p) => {
+    const custom = creative.buildCustomRecipe({
+      customName: p.name,
+      ingredients: p.ingredients,
+      steps: p.steps
+    });
+    assert.strictEqual(custom.isCustom, true);
+    const m = makePerfectMetrics(custom);
+    const res = evaluateBake(custom, m);
+    assert.strictEqual(res.success, true, `Preset ${p.name} should succeed: ${res.headline}`);
+    custom.steps.forEach((st) => {
+      renderer.drawBakeStage(ctx, 320, 400, custom, st, {
+        particles: [], trail: [], floaters: [], addedIngredients: st.ingredients || [],
+        progress: 80, stirProgress: 90, temp: 200, time: 18, steamOn: true, boiled: true, dusted: true
+      }, 1.0);
+    });
+  });
+});
+
+test('创意探索模式：加酵母却跳过发酵 -> 触发真实化学翻车（沉睡酵母实心饼）', () => {
+  const custom = creative.buildCustomRecipe({
+    customName: '忘发酵实验包',
+    ingredients: [
+      { id: 'flour', grams: 220 },
+      { id: 'water', grams: 140 },
+      { id: 'yeast', grams: 4 }
+    ],
+    steps: [
+      { key: 'mix', mode: 'standard' },
+      { key: 'knead', mode: 'windowpane' },
+      { key: 'bake', mode: 'oven' }
+    ]
+  });
+  const m = makePerfectMetrics(custom);
+  const res = evaluateBake(custom, m);
+  assert.strictEqual(res.success, false);
+  assert.strictEqual(res.failure.id, 'lab_no_ferment');
+});
+
+test('创意探索模式：零面粉零奶酪 -> 触发真实化学翻车（热腾腾甜品奶昔）', () => {
+  const custom = creative.buildCustomRecipe({
+    customName: '纯液体实验',
+    ingredients: [
+      { id: 'milk', grams: 180 },
+      { id: 'sugar', grams: 50 },
+      { id: 'coffee', grams: 40 }
+    ],
+    steps: [
+      { key: 'mix', mode: 'standard' },
+      { key: 'bake', mode: 'oven' }
+    ]
+  });
+  const m = makePerfectMetrics(custom);
+  const res = evaluateBake(custom, m);
+  assert.strictEqual(res.success, false);
+  assert.strictEqual(res.failure.id, 'lab_no_base');
 });
 
 console.log('\n3. Canvas 2D 渲染引擎兼容性校验（不含 roundRect 依赖）');

@@ -1,0 +1,156 @@
+<view class="lab-page safe-bottom">
+  <!-- 顶部新品命名与预设灵感 -->
+  <view class="lab-card card">
+    <view class="lab-sec-head">
+      <text class="lab-sec-title">✨ 研发新品命名 & 灵感</text>
+      <text class="lab-sec-meta">{{previewName}}</text>
+    </view>
+    <view class="lab-name-row">
+      <input
+        class="lab-name-input"
+        maxlength="16"
+        placeholder="输入新品名字（留空自动取名）"
+        value="{{customName}}"
+        bindinput="onNameInput"
+      />
+      <view class="lab-rand-btn" bindtap="onRandomize">
+        <text>🎲 随机灵感</text>
+      </view>
+    </view>
+    <scroll-view scroll-x class="preset-scroll" enable-flex="true">
+      <view class="preset-row">
+        <view
+          class="preset-pill"
+          wx:for="{{presets}}"
+          wx:key="id"
+          bindtap="onPickPreset"
+          data-id="{{item.id}}"
+        >
+          <text>{{item.emoji}} {{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ① 自由挑选 16 种原材料 + 克重微调 -->
+  <view class="lab-card card">
+    <view class="lab-sec-head">
+      <text class="lab-sec-title">🥣 ① 自选原材料（16 种可选）</text>
+      <text class="lab-sec-meta">已选 {{selectedIngredients.length}} 种</text>
+    </view>
+    <view class="lab-ing-grid">
+      <view
+        class="lab-ing-tile {{item.selected ? 'on' : ''}}"
+        wx:for="{{ingredientTiles}}"
+        wx:key="id"
+        bindtap="onToggleIngredient"
+        data-id="{{item.id}}"
+      >
+        <view class="lab-ing-chk" wx:if="{{item.selected}}">✓</view>
+        <image class="lab-ing-img" src="/assets/images/ingredients/{{item.id}}.png" mode="aspectFill" />
+        <text class="lab-ing-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <view class="lab-gram-list" wx:if="{{selectedIngredients.length > 0}}">
+      <view class="lab-gram-pill" wx:for="{{selectedIngredients}}" wx:key="id">
+        <text>{{item.name}}</text>
+        <view class="gram-btn" bindtap="onAdjustGram" data-id="{{item.id}}" data-delta="{{-item.stepG}}">−</view>
+        <text>{{item.grams}}g</text>
+        <view class="gram-btn" bindtap="onAdjustGram" data-id="{{item.id}}" data-delta="{{item.stepG}}">+</view>
+      </view>
+    </view>
+
+    <view class="lab-diag">
+      <view class="lab-diag-stats">
+        <text>⚖️ 总重 {{analysis.totalG}}g</text>
+        <text>💧 含水 {{analysis.hydration}}%</text>
+        <text>{{analysis.isCakeLike ? '🍰 偏向蛋糕甜点' : '🥖 偏向手作面包'}}</text>
+      </view>
+      <text class="lab-diag-hint">{{analysisHint}}</text>
+    </view>
+  </view>
+
+  <!-- ② 自由编排工序与手法 -->
+  <view class="lab-card card">
+    <view class="lab-sec-head">
+      <text class="lab-sec-title">🧩 ② 自由编排步骤与手法</text>
+      <text class="lab-sec-meta">共 {{activeSteps.length}} 道工序</text>
+    </view>
+
+    <view class="step-toggle-row">
+      <view
+        class="step-toggle-pill {{item.enabled ? 'on' : ''}}"
+        wx:for="{{optionalStepToggles}}"
+        wx:key="key"
+        bindtap="onToggleStep"
+        data-key="{{item.key}}"
+      >
+        <text>{{item.emoji}} {{item.shortTitle}} {{item.enabled ? '✓' : '+'}}</text>
+      </view>
+    </view>
+
+    <view class="lab-step-list">
+      <view class="lab-step-item" wx:for="{{activeSteps}}" wx:key="key" wx:for-index="sIdx">
+        <view class="lab-step-top">
+          <text class="lab-step-title">{{sIdx + 1}}. {{item.emoji}} {{item.shortTitle}}</text>
+          <view class="lab-step-order" wx:if="{{!item.locked}}">
+            <view
+              class="order-btn {{item.canUp ? '' : 'disabled'}}"
+              bindtap="onMoveStep"
+              data-idx="{{sIdx}}"
+              data-dir="-1"
+            >↑</view>
+            <view
+              class="order-btn {{item.canDown ? '' : 'disabled'}}"
+              bindtap="onMoveStep"
+              data-idx="{{sIdx}}"
+              data-dir="1"
+            >↓</view>
+          </view>
+          <text class="lab-sec-meta" wx:else>必选</text>
+        </view>
+        <view class="lab-mode-row" wx:if="{{item.modes.length > 1}}">
+          <view
+            class="lab-mode-pill {{item.mode === md.id ? 'active' : ''}}"
+            wx:for="{{item.modes}}"
+            wx:for-item="md"
+            wx:key="id"
+            bindtap="onSelectMode"
+            data-idx="{{sIdx}}"
+            data-mode="{{md.id}}"
+          >
+            <text>{{md.label}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-primary next-btn" bindtap="onStartLabBake">
+    <text>🚀 进入工坊 · 亲手试做「{{previewName}}」</text>
+  </view>
+
+  <!-- 🏆 我的实验室新品档案 -->
+  <view class="lab-card card mt-24" wx:if="{{creations.length > 0}}">
+    <view class="lab-sec-head">
+      <text class="lab-sec-title">🏆 我的研发新品档案</text>
+      <text class="lab-sec-meta">已成功 {{creations.length}} 款</text>
+    </view>
+    <view class="creation-list">
+      <view
+        class="creation-row"
+        wx:for="{{creations}}"
+        wx:key="index"
+        bindtap="onReplayCreation"
+        data-idx="{{index}}"
+      >
+        <view>
+          <text class="creation-name">🧪 {{item.name}}</text>
+          <text class="creation-meta">{{item.savedAt}} · 点击载入重做</text>
+        </view>
+        <text class="creation-score">{{item.score}} 分</text>
+      </view>
+    </view>
+  </view>
+</view>

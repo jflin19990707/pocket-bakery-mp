@@ -3,12 +3,24 @@
  * 支持 8 款主流面包真实实拍图、清爽杂志感排版、沉浸式光效/拖尾/浮字操作台
  */
 (function () {
-  const { breads: breadsMod, failures: failuresMod, evaluator, renderer } = window.BakeryCore;
+  const { breads: breadsMod, failures: failuresMod, creative, evaluator, renderer } = window.BakeryCore;
   const getAllBreads = breadsMod.getAllBreads;
   const getBreadById = breadsMod.getBreadById;
   const getBreadsByCategory = breadsMod.getBreadsByCategory;
   const getCategories = breadsMod.getCategories;
   const getAllFailures = failuresMod.getAllFailures;
+
+  let activeCustomBread = null;
+  let labDraft = {
+    customName: '',
+    ingredients: creative.LAB_PRESETS[0].ingredients.map((i) => ({ ...i })),
+    steps: creative.LAB_PRESETS[0].steps.map((s) => ({ ...s }))
+  };
+
+  function resolveBread(id) {
+    if (id === 'custom' && activeCustomBread) return activeCustomBread;
+    return getBreadById(id);
+  }
 
   function photoUrl(bread) {
     return `./assets/images/breads/${bread.id}.jpg?v=3`;
@@ -20,7 +32,8 @@
     FAIL_DEX: 'pb_fail_dex_v1',
     HISTORY: 'pb_history_v1',
     SOUND: 'pb_sound_v1',
-    CHECKLIST: 'pb_checklist_v1'
+    CHECKLIST: 'pb_checklist_v1',
+    CREATIONS: 'pb_creations_v1'
   };
 
   function safeGet(k, fb) {
@@ -89,6 +102,14 @@
       all[breadId][index] = !all[breadId][index];
       safeSet(KEYS.CHECKLIST, all);
       return all[breadId];
+    },
+    getCreations: () => safeGet(KEYS.CREATIONS, []),
+    saveCreation(creation) {
+      const list = this.getCreations();
+      const now = new Date();
+      const savedAt = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      list.unshift({ ...creation, savedAt });
+      safeSet(KEYS.CREATIONS, list.slice(0, 20));
     },
     getBakerRank(badgeCount) {
       if (badgeCount >= 26) return { title: '传奇烘焙大满贯', icon: '👑', level: 5 };
@@ -240,6 +261,7 @@
       else if (route === 'result') renderResult(params.breadId || 'shio-pan');
       else if (route === 'recipe') renderRecipe(params.breadId || 'shio-pan');
       else if (route === 'badges') renderBadges();
+      else if (route === 'lab') renderLab();
     }
   }
 
@@ -282,6 +304,17 @@
             </div>
             <div class="badge-entry">勋章馆 ›</div>
           </div>
+        </div>
+
+        <div class="lab-banner" id="openLabBtn">
+          <div class="lab-banner-left">
+            <div class="lab-banner-icon">🧪</div>
+            <div>
+              <span class="lab-banner-title">创意探索实验室</span>
+              <span class="lab-banner-sub">16 种原料自由混搭 · 自选步骤与火候</span>
+            </div>
+          </div>
+          <span class="lab-banner-cta">自由研发 →</span>
         </div>
 
         <div class="section-head">
@@ -348,6 +381,11 @@
       navigate('badges');
     });
 
+    document.getElementById('openLabBtn').addEventListener('click', () => {
+      Sound.play('tap', 0);
+      navigate('lab');
+    });
+
     appEl.querySelectorAll('[data-cat]').forEach((el) => {
       el.addEventListener('click', () => {
         activeCategory = el.dataset.cat;
@@ -374,7 +412,7 @@
 
   /* ==================== 2. 沉浸式触控烘焙工坊 ==================== */
   function renderBake(breadId) {
-    const bread = getBreadById(breadId);
+    const bread = resolveBread(breadId);
     navTitleEl.textContent = `制作 · ${bread.name}`;
 
     let stepIndex = 0;
@@ -1831,7 +1869,15 @@
       let badgeEvent = { unlocked: false, isNew: false };
       let failEvent = { isNew: false };
 
-      if (res.success && (res.perfect || res.score >= 82)) {
+      if (res.success && bread.isCustom) {
+        Storage.saveCreation({
+          name: bread.name,
+          visualId: bread.id,
+          score: res.score,
+          labConfig: bread.labConfig
+        });
+        badgeEvent = { unlocked: true, isNew: true, badge: bread.badge };
+      } else if (res.success && (res.perfect || res.score >= 82)) {
         const u = Storage.unlockBadge(bread.id, bread.badge, res.score);
         badgeEvent = { unlocked: true, isNew: u.isNew, badge: bread.badge };
       } else if (!res.success && res.failureId) {
@@ -1848,7 +1894,7 @@
       });
 
       lastBakeResult = { ...res, badgeEvent, failEvent };
-      setTimeout(() => navigate('result', { breadId: bread.id }, true), 420);
+      setTimeout(() => navigate('result', { breadId: bread.isCustom ? 'custom' : bread.id }, true), 420);
     }
 
     enterStep(0);
@@ -1857,7 +1903,9 @@
   /* ==================== 3. 出炉结算页 ==================== */
   function renderResult(breadId) {
     navTitleEl.textContent = '出炉时刻';
-    const bread = getBreadById((lastBakeResult && lastBakeResult.breadId) || breadId);
+    const bread = breadId === 'custom' && activeCustomBread
+      ? activeCustomBread
+      : resolveBread((lastBakeResult && lastBakeResult.breadId) || breadId);
     const result = lastBakeResult || {
       success: true,
       perfect: true,
@@ -1984,7 +2032,7 @@
 
     document.getElementById('resOpenRecipe').addEventListener('click', () => {
       Sound.play('tap', 0);
-      navigate('recipe', { breadId: bread.id });
+      navigate('recipe', { breadId: bread.isCustom ? 'custom' : bread.id });
     });
 
     document.getElementById('copyShareBtn').addEventListener('click', () => {
@@ -2008,16 +2056,16 @@
 
     document.getElementById('resAgainBtn').addEventListener('click', () => {
       Sound.play('tap', 0);
-      navigate('bake', { breadId: bread.id }, true);
+      navigate('bake', { breadId: bread.isCustom ? 'custom' : bread.id }, true);
     });
   }
 
   /* ==================== 4. 完整制作指南 ==================== */
   function renderRecipe(breadId, scale = 1) {
-    const allBreads = getAllBreads();
-    const bread = getBreadById(breadId);
+    const allBreads = activeCustomBread ? [activeCustomBread, ...getAllBreads()] : getAllBreads();
+    const bread = resolveBread(breadId);
     navTitleEl.textContent = `${bread.name} · 指南`;
-    const checked = Storage.getChecklist(bread.id);
+    const checked = Storage.getChecklist(bread.customId || bread.id);
 
     appEl.innerHTML = `
       <div class="recipe-page safe-bottom">
@@ -2097,28 +2145,293 @@
     appEl.querySelectorAll('[data-sw]').forEach((el) => {
       el.addEventListener('click', () => {
         Sound.play('tap', 0);
-        renderRecipe(el.dataset.sw, scale);
+        const swId = el.dataset.sw;
+        renderRecipe(activeCustomBread && swId === activeCustomBread.customId ? 'custom' : swId, scale);
       });
     });
 
     appEl.querySelectorAll('[data-sc]').forEach((el) => {
       el.addEventListener('click', () => {
         Sound.play('tap', 0);
-        renderRecipe(bread.id, Number(el.dataset.sc));
+        renderRecipe(bread.isCustom ? 'custom' : bread.id, Number(el.dataset.sc));
       });
     });
 
     appEl.querySelectorAll('[data-chk]').forEach((el) => {
       el.addEventListener('click', () => {
         Sound.play('tap', 0);
-        Storage.toggleChecklistItem(bread.id, Number(el.dataset.chk));
-        renderRecipe(bread.id, scale);
+        Storage.toggleChecklistItem(bread.customId || bread.id, Number(el.dataset.chk));
+        renderRecipe(bread.isCustom ? 'custom' : bread.id, scale);
       });
     });
 
     document.getElementById('practiceNowBtn').addEventListener('click', () => {
       Sound.play('tap', 0);
-      navigate('bake', { breadId: bread.id });
+      navigate('bake', { breadId: bread.isCustom ? 'custom' : bread.id });
+    });
+  }
+
+  /* ==================== 6. 创意探索实验室 ==================== */
+  function renderLab() {
+    navTitleEl.textContent = '🧪 创意探索实验室';
+    const selMap = {};
+    labDraft.ingredients.forEach((it) => { selMap[it.id] = it.grams; });
+    const stepKeys = new Set(labDraft.steps.map((s) => s.key));
+    const analysis = creative.analyzeLabFormula(labDraft.ingredients, labDraft.steps);
+    const preview = creative.inferCreativeIdentity(labDraft.ingredients, labDraft.steps, labDraft.customName);
+    const creations = Storage.getCreations();
+
+    appEl.innerHTML = `
+      <div class="lab-page safe-bottom">
+        <div class="lab-card card">
+          <div class="lab-sec-head">
+            <span class="lab-sec-title">✨ 研发新品命名 & 灵感</span>
+            <span class="lab-sec-meta">${preview.finalName}</span>
+          </div>
+          <div class="lab-name-row">
+            <input class="lab-name-input" id="labNameInput" type="text" maxlength="16" placeholder="输入新品名字（留空自动取名）" value="${labDraft.customName}" />
+            <button class="lab-rand-btn" id="labRandBtn" type="button">🎲 随机灵感</button>
+          </div>
+          <div class="preset-row">
+            ${creative.LAB_PRESETS.map((p) => `
+              <button class="preset-pill" data-preset="${p.id}" type="button">${p.emoji} ${p.name}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="lab-card card">
+          <div class="lab-sec-head">
+            <span class="lab-sec-title">🥣 ① 自选原材料（16 种可选）</span>
+            <span class="lab-sec-meta">已选 ${labDraft.ingredients.length} 种</span>
+          </div>
+          <div class="lab-ing-grid">
+            ${creative.LAB_INGREDIENTS.map((ing) => {
+              const on = selMap[ing.id] !== undefined;
+              return `
+                <button class="lab-ing-tile ${on ? 'on' : ''}" data-lab-ing="${ing.id}" type="button">
+                  ${on ? '<span class="lab-ing-chk">✓</span>' : ''}
+                  <img class="lab-ing-img" src="./assets/images/ingredients/${ing.id}.png" alt="${ing.name}" />
+                  <span class="lab-ing-name">${ing.name}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${labDraft.ingredients.length ? `
+            <div class="lab-gram-list">
+              ${labDraft.ingredients.map((it) => {
+                const meta = creative.getIngredientMeta(it.id);
+                return `
+                  <div class="lab-gram-pill">
+                    <span>${meta.name}</span>
+                    <button class="gram-btn" data-g-id="${it.id}" data-g-delta="${-meta.stepG}" type="button">−</button>
+                    <span>${it.grams}g</span>
+                    <button class="gram-btn" data-g-id="${it.id}" data-g-delta="${meta.stepG}" type="button">+</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          <div class="lab-diag">
+            <div class="lab-diag-stats">
+              <span>⚖️ 总重 ${analysis.totalG}g</span>
+              <span>💧 含水 ${analysis.hydration}%</span>
+              <span>${analysis.isCakeLike ? '🍰 偏向蛋糕甜点' : '🥖 偏向手作面包'}</span>
+            </div>
+            <div class="lab-diag-hint">${analysis.hints.join(' · ')}</div>
+          </div>
+        </div>
+
+        <div class="lab-card card">
+          <div class="lab-sec-head">
+            <span class="lab-sec-title">🧩 ② 自由编排步骤与手法</span>
+            <span class="lab-sec-meta">共 ${labDraft.steps.length} 道工序</span>
+          </div>
+          <div class="step-toggle-row">
+            ${creative.LAB_STEP_TEMPLATES.filter((t) => !t.locked).map((tpl) => {
+              const on = stepKeys.has(tpl.key);
+              return `
+                <button class="step-toggle-pill ${on ? 'on' : ''}" data-toggle-step="${tpl.key}" type="button">
+                  ${tpl.emoji} ${tpl.shortTitle} ${on ? '✓' : '+'}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="lab-step-list">
+            ${labDraft.steps.map((st, idx) => {
+              const tpl = creative.getStepTemplate(st.key);
+              const canUp = !tpl.locked && idx > 1;
+              const canDown = !tpl.locked && idx < labDraft.steps.length - 2;
+              return `
+                <div class="lab-step-item">
+                  <div class="lab-step-top">
+                    <span class="lab-step-title">${idx + 1}. ${tpl.emoji} ${tpl.shortTitle}</span>
+                    ${!tpl.locked ? `
+                      <div class="lab-step-order">
+                        <button class="order-btn" data-move="${idx}" data-dir="-1" type="button" ${canUp ? '' : 'disabled'}>↑</button>
+                        <button class="order-btn" data-move="${idx}" data-dir="1" type="button" ${canDown ? '' : 'disabled'}>↓</button>
+                      </div>
+                    ` : '<span class="lab-sec-meta">必选</span>'}
+                  </div>
+                  ${tpl.modes.length > 1 ? `
+                    <div class="lab-mode-row">
+                      ${tpl.modes.map((md) => `
+                        <button class="lab-mode-pill ${st.mode === md.id ? 'active' : ''}" data-step-idx="${idx}" data-mode="${md.id}" type="button">${md.label}</button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <button class="btn-primary next-btn" id="startLabBakeBtn" type="button">🚀 进入工坊 · 亲手试做「${preview.finalName}」</button>
+
+        ${creations.length ? `
+          <div class="lab-card card" style="margin-top:12px;">
+            <div class="lab-sec-head">
+              <span class="lab-sec-title">🏆 我的研发新品档案</span>
+              <span class="lab-sec-meta">已成功 ${creations.length} 款</span>
+            </div>
+            <div class="creation-list">
+              ${creations.slice(0, 6).map((c, ci) => `
+                <div class="creation-row" data-replay-creation="${ci}">
+                  <div>
+                    <span class="creation-name">🧪 ${c.name}</span>
+                    <span class="creation-meta">${c.savedAt} · 点击载入重做</span>
+                  </div>
+                  <span class="creation-score">${c.score} 分</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    document.getElementById('labNameInput').addEventListener('input', (e) => {
+      labDraft.customName = e.target.value;
+    });
+
+    document.getElementById('labRandBtn').addEventListener('click', () => {
+      Sound.play('tap', 0);
+      labDraft = creative.createRandomLabConfig();
+      renderLab();
+    });
+
+    appEl.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = creative.LAB_PRESETS.find((x) => x.id === btn.dataset.preset);
+        if (!p) return;
+        Sound.play('tap', 0);
+        labDraft = {
+          customName: p.name,
+          ingredients: p.ingredients.map((i) => ({ ...i })),
+          steps: p.steps.map((s) => ({ ...s }))
+        };
+        renderLab();
+      });
+    });
+
+    appEl.querySelectorAll('[data-lab-ing]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.labIng;
+        Sound.play('tap', 0);
+        const exists = labDraft.ingredients.findIndex((i) => i.id === id);
+        if (exists >= 0) {
+          labDraft.ingredients.splice(exists, 1);
+        } else {
+          if (labDraft.ingredients.length >= 8) {
+            showToast('桌面最多同时摆 8 种原料，先取消一种再加哦');
+            return;
+          }
+          const meta = creative.getIngredientMeta(id);
+          labDraft.ingredients.push({ id, grams: meta.defaultG });
+        }
+        renderLab();
+      });
+    });
+
+    appEl.querySelectorAll('[data-g-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.gId;
+        const delta = Number(btn.dataset.gDelta);
+        const meta = creative.getIngredientMeta(id);
+        const item = labDraft.ingredients.find((i) => i.id === id);
+        if (!item) return;
+        item.grams = Math.max(meta.minG, Math.min(meta.maxG, item.grams + delta));
+        Sound.play('tap', 40);
+        renderLab();
+      });
+    });
+
+    appEl.querySelectorAll('[data-toggle-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.toggleStep;
+        Sound.play('tap', 0);
+        const idx = labDraft.steps.findIndex((s) => s.key === key);
+        if (idx >= 0) {
+          labDraft.steps.splice(idx, 1);
+        } else {
+          const tpl = creative.getStepTemplate(key);
+          // 插入在最后一步 bake 之前
+          labDraft.steps.splice(labDraft.steps.length - 1, 0, { key, mode: tpl.modes[0].id });
+        }
+        renderLab();
+      });
+    });
+
+    appEl.querySelectorAll('[data-move]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.move);
+        const dir = Number(btn.dataset.dir);
+        const target = idx + dir;
+        if (target <= 0 || target >= labDraft.steps.length - 1) return;
+        Sound.play('tap', 0);
+        const tmp = labDraft.steps[idx];
+        labDraft.steps[idx] = labDraft.steps[target];
+        labDraft.steps[target] = tmp;
+        renderLab();
+      });
+    });
+
+    appEl.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.stepIdx);
+        if (labDraft.steps[idx]) {
+          labDraft.steps[idx].mode = btn.dataset.mode;
+          Sound.play('tap', 0);
+          renderLab();
+        }
+      });
+    });
+
+    appEl.querySelectorAll('[data-replay-creation]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const c = creations[Number(row.dataset.replayCreation)];
+        if (!c || !c.labConfig) return;
+        Sound.play('tap', 0);
+        labDraft = {
+          customName: c.name,
+          ingredients: c.labConfig.ingredients.map((i) => ({ ...i })),
+          steps: c.labConfig.steps.map((s) => ({ ...s }))
+        };
+        renderLab();
+      });
+    });
+
+    document.getElementById('startLabBakeBtn').addEventListener('click', () => {
+      if (labDraft.ingredients.length < 2) {
+        showToast('请至少挑选 2 种原材料再开火研发哦 🥣');
+        return;
+      }
+      Sound.play('tap', 0);
+      Sound.vibrate(14);
+      activeCustomBread = creative.buildCustomRecipe(labDraft);
+      navigate('bake', { breadId: 'custom' });
     });
   }
 

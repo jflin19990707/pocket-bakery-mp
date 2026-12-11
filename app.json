@@ -4,7 +4,8 @@
     "pages/bake/bake",
     "pages/result/result",
     "pages/recipe/recipe",
-    "pages/badges/badges"
+    "pages/badges/badges",
+    "pages/lab/lab"
   ],
   "window": {
     "backgroundTextStyle": "dark",

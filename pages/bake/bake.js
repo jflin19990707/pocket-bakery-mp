@@ -61,7 +61,9 @@ Page({
   },
 
   onLoad(options) {
-    const bread = getBreadById(options.breadId);
+    const app = getApp();
+    const isCustom = options.breadId === 'custom' && app && app.globalData && app.globalData.customBread;
+    const bread = isCustom ? app.globalData.customBread : getBreadById(options.breadId);
     wx.setNavigationBarTitle({ title: `制作 · ${bread.name}` });
 
     this._bread = bread;
@@ -1584,8 +1586,16 @@ Page({
     let failEvent = { isNew: false };
 
     if (result.success) {
-      // 成功即颁发该面包的完美专属勋章（若达标）
-      if (result.perfect || result.score >= 82) {
+      if (this._bread.isCustom) {
+        storage.saveCreation({
+          name: this._bread.name,
+          visualId: this._bread.id,
+          photo: this._bread.photo,
+          score: result.score,
+          labConfig: this._bread.labConfig
+        });
+        badgeEvent = { unlocked: true, isNew: true, badge: this._bread.badge };
+      } else if (result.perfect || result.score >= 82) {
         const res = storage.unlockBadge(this._bread.id, this._bread.badge, result.score);
         badgeEvent = { unlocked: true, isNew: res.isNew, badge: this._bread.badge };
       }
@@ -1611,7 +1621,7 @@ Page({
 
     setTimeout(() => {
       wx.redirectTo({
-        url: `/pages/result/result?breadId=${this._bread.id}`
+        url: `/pages/result/result?breadId=${this._bread.isCustom ? 'custom' : this._bread.id}`
       });
     }, 450);
   }

@@ -7,7 +7,8 @@ const KEYS = {
   FAIL_DEX: 'pb_fail_dex_v1',
   HISTORY: 'pb_history_v1',
   SOUND: 'pb_sound_v1',
-  CHECKLIST: 'pb_checklist_v1'
+  CHECKLIST: 'pb_checklist_v1',
+  CREATIONS: 'pb_creations_v1'
 };
 
 function safeGet(key, fallback) {
@@ -105,6 +106,18 @@ function toggleChecklistItem(breadId, index) {
   return all[breadId];
 }
 
+function getCreations() {
+  return safeGet(KEYS.CREATIONS, []);
+}
+
+function saveCreation(creation) {
+  const list = getCreations();
+  const now = new Date();
+  const dateStr = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  list.unshift({ ...creation, savedAt: dateStr });
+  safeSet(KEYS.CREATIONS, list.slice(0, 20));
+}
+
 function getBakerRank(badgeCount) {
   if (badgeCount >= 20) return { title: '殿堂级烘焙大满贯', icon: '👑', level: 6 };
   if (badgeCount >= 14) return { title: '星级西点总厨', icon: '🏆', level: 5 };
@@ -126,5 +139,7 @@ module.exports = {
   setSoundEnabled,
   getChecklist,
   toggleChecklistItem,
+  getCreations,
+  saveCreation,
   getBakerRank
 };
