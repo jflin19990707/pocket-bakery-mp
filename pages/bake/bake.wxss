@@ -1,39 +1,50 @@
 .bake-page {
   min-height: 100vh;
-  padding: 16rpx 24rpx 48rpx;
+  padding: 12rpx 20rpx 40rpx;
   background: #FFF9F0;
 }
 
-/* 清爽焦点头部卡 */
+/* 极简紧凑顶栏：把屏幕留给超大烘焙操作台 */
 .top-focus {
-  padding: 20rpx 24rpx;
-  margin-bottom: 18rpx;
+  padding: 14rpx 20rpx;
+  margin-bottom: 14rpx;
 }
 
 .progress-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12rpx;
+  gap: 14rpx;
+  margin-bottom: 10rpx;
+}
+
+.head-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex: 1;
+  min-width: 0;
 }
 
 .step-badge {
-  font-size: 22rpx;
+  font-size: 21rpx;
   font-weight: 800;
   color: #A05D24;
   background: #FDF0DB;
-  padding: 4rpx 16rpx;
+  padding: 4rpx 14rpx;
   border-radius: 999rpx;
+  flex-shrink: 0;
 }
 
 .tip-pill {
-  font-size: 22rpx;
+  font-size: 21rpx;
   font-weight: 700;
   color: #547C4E;
   background: #EAF4E7;
   border: 2rpx solid #C7DFC2;
   padding: 4rpx 16rpx;
   border-radius: 999rpx;
+  flex-shrink: 0;
 }
 
 .tip-pill.open {
@@ -43,11 +54,11 @@
 }
 
 .slim-progress {
-  height: 10rpx;
+  height: 8rpx;
   border-radius: 999rpx;
   background: #EFE2CE;
   overflow: hidden;
-  margin-bottom: 14rpx;
+  margin-bottom: 0;
 }
 
 .slim-fill {
@@ -59,25 +70,31 @@
 
 .focus-title {
   display: block;
-  font-size: 32rpx;
+  font-size: 28rpx;
   font-weight: 800;
   color: #4A301F;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .focus-desc {
   display: block;
-  margin-top: 6rpx;
-  font-size: 24rpx;
-  color: #775945;
-  line-height: 1.48;
+  margin-bottom: 8rpx;
+  font-size: 22rpx;
+  color: #6E503B;
+  line-height: 1.45;
 }
 
 .pro-tip {
-  margin-top: 14rpx;
-  padding: 12rpx 16rpx;
-  border-radius: 16rpx;
+  margin-top: 12rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 18rpx;
   background: #FFFBF2;
   border: 2rpx dashed #E2C49A;
+}
+
+.pro-tip-row {
   display: flex;
   align-items: flex-start;
   gap: 10rpx;
@@ -99,11 +116,11 @@
   line-height: 1.48;
 }
 
-/* 沉浸式主操作台 */
+/* 沉浸式主操作台（大幅扩容！） */
 .canvas-shell {
   position: relative;
-  padding: 12rpx;
-  margin-bottom: 18rpx;
+  padding: 10rpx;
+  margin-bottom: 14rpx;
   overflow: hidden;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -120,7 +137,7 @@
 
 .stage-canvas {
   width: 100%;
-  height: 460rpx;
+  height: 620rpx;
   border-radius: 22rpx;
   display: block;
 }
@@ -145,27 +162,27 @@
 .toast-pill.good { background: rgba(84, 133, 76, 0.94); }
 .toast-pill.warn { background: rgba(196, 77, 56, 0.94); }
 
-/* 仪表条 */
+/* 单行精炼仪表条 */
 .meter-card {
-  padding: 16rpx 22rpx;
-  margin-bottom: 18rpx;
+  padding: 12rpx 18rpx;
+  margin-bottom: 14rpx;
 }
 
-.meter-head {
+.meter-inline {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10rpx;
+  gap: 14rpx;
 }
 
-.meter-label { font-size: 24rpx; font-weight: 700; color: #6B4A34; }
-.meter-value { font-size: 24rpx; font-weight: 800; color: #B46322; }
+.meter-label { font-size: 22rpx; font-weight: 800; color: #6B4A34; white-space: nowrap; }
+.meter-value { font-size: 22rpx; font-weight: 800; color: #B46322; white-space: nowrap; }
 .meter-value.good { color: #4A8242; }
 .meter-value.warn { color: #C74435; }
 
 .meter-track {
   position: relative;
-  height: 22rpx;
+  flex: 1;
+  height: 18rpx;
   border-radius: 999rpx;
   background: #EFE2CE;
   overflow: hidden;
@@ -175,7 +192,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  background: rgba(123, 179, 113, 0.34);
+  background: rgba(123, 179, 113, 0.36);
   border-left: 2rpx dashed #5B9252;
   border-right: 2rpx dashed #5B9252;
   z-index: 1;
@@ -192,27 +209,29 @@
 
 .meter-fill.good { background: linear-gradient(90deg, #8EC183 0%, #639A58 100%); }
 .meter-fill.warn { background: linear-gradient(90deg, #E87A64 0%, #C94435 100%); }
-.meter-sub { margin-top: 8rpx; font-size: 21rpx; color: #9A7B63; }
 
-/* 互动面板 */
-.panel { padding: 20rpx 22rpx; margin-bottom: 20rpx; }
-.panel-title { font-size: 24rpx; font-weight: 800; color: #5C3920; margin-bottom: 14rpx; }
+/* 实物备料小碗（3列可视化托盘） */
+.panel { padding: 16rpx 18rpx; margin-bottom: 16rpx; }
+.panel-title { font-size: 22rpx; font-weight: 800; color: #8A6547; margin-bottom: 12rpx; display: flex; align-items: center; justify-content: space-between; }
 
 .ing-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12rpx;
 }
 
 .ing-chip {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14rpx;
-  padding: 12rpx 14rpx;
-  border-radius: 22rpx;
-  background: #FFFDF8;
-  border: 2rpx solid #E8D2B2;
-  box-shadow: 0 4rpx 12rpx rgba(138, 86, 42, 0.06);
+  justify-content: center;
+  gap: 6rpx;
+  padding: 12rpx 8rpx 10rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF0DF 100%);
+  border: 3rpx solid #E5CBA8;
+  box-shadow: 0 6rpx 0 #DFC19A, 0 8rpx 18rpx rgba(138, 86, 42, 0.08);
+  text-align: center;
 }
 
 .ing-chip-hover {
@@ -223,16 +242,18 @@
 .ing-chip.added {
   background: #F4FAF2;
   border-color: #B9D8B3;
-  opacity: 0.78;
+  box-shadow: none;
+  opacity: 0.65;
 }
 
 .ing-thumb-wrap {
   position: relative;
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 16rpx;
+  width: 82rpx;
+  height: 82rpx;
+  border-radius: 50%;
   overflow: hidden;
-  border: 2rpx solid #EFE0C8;
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 4rpx 10rpx rgba(112, 68, 30, 0.16);
   background: #FFFBF3;
   flex-shrink: 0;
   pointer-events: none;
@@ -243,9 +264,9 @@
 .ing-done-mask {
   position: absolute;
   top: 0; right: 0; bottom: 0; left: 0;
-  background: rgba(93, 146, 84, 0.72);
+  background: rgba(93, 146, 84, 0.78);
   color: #FFFFFF;
-  font-size: 30rpx;
+  font-size: 32rpx;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -253,14 +274,119 @@
 }
 
 .ing-meta {
-  flex: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
   pointer-events: none;
 }
 
-.ing-name { font-size: 25rpx; font-weight: 800; color: #4A301F; }
-.ing-amt { font-size: 21rpx; color: #96775E; margin-top: 2rpx; }
+.ing-name { font-size: 21rpx; font-weight: 800; color: #4A301F; }
+.ing-amt { font-size: 19rpx; font-weight: 700; color: #A07855; }
+
+/* 实物工具托盘按钮 */
+.prop-tray {
+  padding: 14rpx 18rpx;
+  margin-bottom: 16rpx;
+  background: linear-gradient(180deg, #FAF0E1 0%, #F2E2CA 100%);
+  border: 3rpx solid #E2C69E;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prop-btn {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 14rpx 28rpx 14rpx 18rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF5E4 100%);
+  border: 4rpx solid #E2B376;
+  box-shadow: 0 8rpx 0 #CFA062, 0 12rpx 24rpx rgba(132, 74, 24, 0.14);
+}
+.prop-btn.done-prop {
+  background: linear-gradient(180deg, #F3FAF1 0%, #E4F3E0 100%);
+  border-color: #9AC592;
+  box-shadow: 0 4rpx 0 #84B37B;
+}
+.prop-visual {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  background: #FFF9EE;
+  border: 3rpx solid #ECD5B2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.prop-visual-img { width: 100%; height: 100%; display: block; }
+.prop-emoji { font-size: 50rpx; line-height: 1; }
+.prop-info { display: flex; flex-direction: column; pointer-events: none; }
+.prop-name { font-size: 26rpx; font-weight: 800; color: #4A301F; }
+.prop-tag {
+  margin-top: 6rpx;
+  align-self: flex-start;
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #B4601E;
+  background: #FCECD4;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+}
+.prop-btn.done-prop .prop-tag {
+  color: #42783B;
+  background: #D6ECD1;
+}
+
+/* 复古旋钮控制条 */
+.dial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14rpx; }
+.dial-pod {
+  padding: 14rpx 16rpx;
+  border-radius: 24rpx;
+  background: #FFFBF3;
+  border: 3rpx solid #EAD5B7;
+}
+.dial-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8rpx; }
+.dial-icon { font-size: 22rpx; font-weight: 800; color: #7C5A40; }
+.dial-val { font-size: 26rpx; font-weight: 800; color: #C25E1D; }
+.dial-val.danger { color: #C94435; }
+.dial-ctrl { display: flex; align-items: center; gap: 8rpx; }
+.dial-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F6E5CB 100%);
+  border: 3rpx solid #DFB986;
+  box-shadow: 0 4rpx 0 #CFA46B;
+  color: #7D4618;
+  font-size: 24rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dial-slider { flex: 1; margin: 0 6rpx; }
+.switch-dock { margin-top: 14rpx; display: flex; justify-content: center; }
+.rocker-btn {
+  padding: 12rpx 28rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F4E6D0 100%);
+  border: 3rpx solid #DFC299;
+  box-shadow: 0 6rpx 0 #CCA87A;
+  color: #6E4A2D;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+.rocker-btn.on {
+  background: linear-gradient(180deg, #E8F5E4 0%, #D1EBC9 100%);
+  border-color: #79AE71;
+  box-shadow: 0 6rpx 0 #62985B;
+  color: #34682E;
+}
 
 .control-row { display: flex; align-items: center; justify-content: space-between; }
 .mt-16 { margin-top: 16rpx; }

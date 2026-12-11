@@ -772,26 +772,44 @@
       }
     }
 
+    function resolveCoreVisual(name) {
+      const n = name || '';
+      if (/黄油/.test(n)) return { img: './assets/images/ingredients/butter.png', emoji: '🧈' };
+      if (/奶酪|芝士/.test(n)) return { img: './assets/images/ingredients/creamcheese.png', emoji: '🧀' };
+      if (/奶油|卡仕达/.test(n)) return { img: './assets/images/ingredients/cream.png', emoji: '🍦' };
+      if (/抹茶/.test(n)) return { img: './assets/images/ingredients/matcha.png', emoji: '🍵' };
+      if (/咖啡/.test(n)) return { img: './assets/images/ingredients/coffee.png', emoji: '☕' };
+      if (/巧克|可可/.test(n)) return { img: './assets/images/ingredients/chocolate.png', emoji: '🍫' };
+      if (/油纸|模具/.test(n)) return { img: '', emoji: '📄' };
+      if (/菠萝|酥皮/.test(n)) return { img: '', emoji: '🍪' };
+      if (/红豆|芋泥/.test(n)) return { img: '', emoji: '🫘' };
+      if (/火腿/.test(n)) return { img: '', emoji: '🥓' };
+      return { img: './assets/images/ingredients/butter.png', emoji: '🧈' };
+    }
+
     function renderStepDOM() {
       const step = bread.steps[stepIndex];
       const m = step.type !== 'bake' ? computeMeter(step) : null;
       const pct = Math.round(((stepIndex + 1) / bread.steps.length) * 100);
       const nextLabels = {
-        mix: '搅拌成团，下一步 →',
-        knead: '面筋到位，下一步 →',
-        whip: '打发到位，下一步 →',
-        fold: '翻拌均匀，下一步 →',
-        ferment: '结束发酵，下一步 →',
-        roll: '擀面完成，下一步 →',
-        shape: '造型完成，下一步 →',
-        topping: '配料完成，准备入炉 →'
+        mix: '下一步 →',
+        knead: '下一步 →',
+        whip: '下一步 →',
+        fold: '下一步 →',
+        ferment: '下一步 →',
+        roll: '下一步 →',
+        shape: '下一步 →',
+        topping: '准备入炉 →'
       };
 
       let panelHTML = '';
       if (step.type === 'mix') {
         panelHTML = `
           <div class="panel card">
-            <div class="panel-title">🥣 按住拖拽食材进陶盆，或轻点倒入（<span id="addedCnt">${state.addedIngredients.length}</span>/${step.ingredients.length}）</div>
+            <div class="panel-title">
+              <span>🥣 拖入或点选食材</span>
+              <span><strong id="addedCnt">${state.addedIngredients.length}</strong>/${step.ingredients.length}</span>
+            </div>
             <div class="ing-grid">
               ${ingredientList.map((ing, i) => `
                 <button class="ing-chip ${ing.added ? 'added' : ''}" data-ing-idx="${i}" type="button">
@@ -812,164 +830,148 @@
         const danger = !!(step.meltTemp && state.temp >= step.meltTemp);
         panelHTML = `
           <div class="panel card">
-            <div class="control-row">
-              <span class="ctrl-label">🌡 发酵箱温度</span>
-              <div class="stepper-btns">
-                <button class="mini-btn" id="fTempMinus" type="button">-</button>
-                <span class="ctrl-num ${danger ? 'danger' : ''}" id="fTempNum">${state.temp}°C</span>
-                <button class="mini-btn" id="fTempPlus" type="button">+</button>
+            <div class="dial-pod" style="margin-bottom:8px;">
+              <div class="dial-top">
+                <span class="dial-icon">🌡 发酵箱</span>
+                <span class="dial-val ${danger ? 'danger' : ''}" id="fTempNum">${state.temp}°C</span>
+              </div>
+              <div class="dial-ctrl">
+                <button class="dial-btn" id="fTempMinus" type="button">−</button>
+                <input class="bakery-range" id="fTempRange" type="range" min="${step.minTemp}" max="${step.maxTemp}" value="${state.temp}" />
+                <button class="dial-btn" id="fTempPlus" type="button">+</button>
               </div>
             </div>
-            <input class="bakery-range" id="fTempRange" type="range" min="${step.minTemp}" max="${step.maxTemp}" value="${state.temp}" />
             <div class="ferment-actions">
-              <button class="btn-primary hold-btn" id="fermentHoldBtn" type="button">⏱ 按住发酵（或轻点）</button>
-              <button class="btn-secondary poke-btn" id="pokeBtn" type="button">👆 戳洞测试</button>
+              <button class="btn-primary hold-btn" id="fermentHoldBtn" type="button">⏱ 长按发酵</button>
+              <button class="btn-secondary poke-btn" id="pokeBtn" type="button">👆 戳洞</button>
             </div>
           </div>
         `;
       } else if (step.type === 'roll' && step.needsButterSlab) {
         panelHTML = `
-          <div class="panel card drag-card ${state.butterAdded ? 'done-card' : ''}" id="butterToolCard">
-            <div class="tool-row">
-              <div class="tool-info">
-                <span class="tool-title">🧈 冰凉片状发酵黄油 (125g)</span>
-                <span class="tool-sub" id="butterSub">${state.butterAdded ? '已稳稳包裹在面团中央，轻柔上下擀开！' : '按住拖到上方操作台，或轻点放入'}</span>
+          <div class="prop-tray">
+            <button class="prop-btn ${state.butterAdded ? 'done-prop' : ''}" id="butterToolCard" type="button">
+              <div class="prop-visual"><img src="./assets/images/ingredients/butter.png" alt="黄油" draggable="false" /></div>
+              <div class="prop-info">
+                <span class="prop-name">片状黄油 125g</span>
+                <span class="prop-tag" id="placeButterBtn">${state.butterAdded ? '✓ 已裹入' : '⬆️ 拖上案板'}</span>
               </div>
-              <button class="btn-secondary small-tool-btn ${state.butterAdded ? 'done-pill' : ''}" id="placeButterBtn" type="button">
-                ${state.butterAdded ? '已放入 ✓' : '拖拽/放入'}
-              </button>
-            </div>
+            </button>
           </div>
         `;
       } else if (step.type === 'shape' && step.needsCore) {
+        const cv = resolveCoreVisual(step.coreName);
         panelHTML = `
-          <div class="panel card drag-card ${state.coreAdded ? 'done-card' : ''}" id="coreToolCard">
-            <div class="tool-row">
-              <div class="tool-info">
-                <span class="tool-title">🧈 ${step.coreName}</span>
-                <span class="tool-sub" id="coreSub">${state.coreAdded ? '已就位！现在开始在画布上整形吧' : '按住拖到上方操作台，或轻点放上配料'}</span>
+          <div class="prop-tray">
+            <button class="prop-btn ${state.coreAdded ? 'done-prop' : ''}" id="coreToolCard" type="button">
+              <div class="prop-visual">${cv.img ? `<img src="${cv.img}" alt="${step.coreName}" draggable="false" />` : `<span class="prop-emoji">${cv.emoji}</span>`}</div>
+              <div class="prop-info">
+                <span class="prop-name">${step.coreName}</span>
+                <span class="prop-tag" id="placeCoreBtn">${state.coreAdded ? '✓ 已就位' : '⬆️ 拖上案板'}</span>
               </div>
-              <button class="btn-secondary small-tool-btn ${state.coreAdded ? 'done-pill' : ''}" id="placeCoreBtn" type="button">
-                ${state.coreAdded ? '已就位 ✓' : '拖拽/放入'}
-              </button>
-            </div>
+            </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'water-salt') {
         panelHTML = `
-          <div class="panel card drag-card ${state.sprayed ? 'done-card' : ''}" id="sprayToolCard">
-            <div class="tool-row">
-              <div class="tool-info">
-                <span class="tool-title">💧 清水喷雾 + 马尔顿海盐</span>
-                <span class="tool-sub" id="spraySub">${state.sprayed ? '已喷雾！轻点上方生海盐卷撒 4–9 粒海盐' : '按住拖到上方喷细水雾，再点画布撒海盐'}</span>
+          <div class="prop-tray">
+            <button class="prop-btn ${state.sprayed ? 'done-prop' : ''}" id="sprayToolCard" type="button">
+              <div class="prop-visual"><span class="prop-emoji">💧</span></div>
+              <div class="prop-info">
+                <span class="prop-name">清水喷雾壶</span>
+                <span class="prop-tag" id="sprayBtn">${state.sprayed ? '✓ 已喷雾 · 点画面撒盐' : '⬆️ 拖上喷水'}</span>
               </div>
-              <button class="btn-secondary small-tool-btn ${state.sprayed ? 'done-pill' : ''}" id="sprayBtn" type="button">
-                ${state.sprayed ? '已喷水 ✓' : '轻喷水雾'}
-              </button>
-            </div>
+            </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'dust-score') {
         panelHTML = `
-          <div class="panel card drag-card ${state.dusted ? 'done-card' : ''}" id="dustToolCard">
-            <div class="tool-row">
-              <div class="tool-info">
-                <span class="tool-title">❄️ 筛面粉 + 割包刀</span>
-                <span class="tool-sub" id="dustSub">${state.dusted ? '雪白粉底完成！沿虚线弧线一刀划开割包' : '按住拖到上方筛雪白面粉，再沿弧线割包'}</span>
+          <div class="prop-tray">
+            <button class="prop-btn ${state.dusted ? 'done-prop' : ''}" id="dustToolCard" type="button">
+              <div class="prop-visual"><img src="./assets/images/ingredients/flour.png" alt="手粉" draggable="false" /></div>
+              <div class="prop-info">
+                <span class="prop-name">雪白手粉筛</span>
+                <span class="prop-tag" id="dustBtn">${state.dusted ? '✓ 已筛粉 · 划开割口' : '⬆️ 拖上筛粉'}</span>
               </div>
-              <button class="btn-secondary small-tool-btn ${state.dusted ? 'done-pill' : ''}" id="dustBtn" type="button">
-                ${state.dusted ? '已筛粉 ✓' : '筛雪白粉'}
-              </button>
-            </div>
+            </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'bagel-boil') {
         panelHTML = `
-          <div class="panel card drag-card ${state.boiled ? 'done-card' : ''}" id="boilToolCard">
-            <div class="tool-row">
-              <div class="tool-info">
-                <span class="tool-title">🫧 90°C 糖水烫煮 + 白芝麻</span>
-                <span class="tool-sub" id="boilSub">${state.boiled ? '烫煮完成表皮发亮！轻点贝果撒白芝麻' : '按住拖到上方烫煮 30 秒，再点贝果撒芝麻'}</span>
+          <div class="prop-tray">
+            <button class="prop-btn ${state.boiled ? 'done-prop' : ''}" id="boilToolCard" type="button">
+              <div class="prop-visual"><span class="prop-emoji">🫧</span></div>
+              <div class="prop-info">
+                <span class="prop-name">90°C 糖水锅</span>
+                <span class="prop-tag" id="boilBtn">${state.boiled ? '✓ 已烫煮 · 点画面撒芝麻' : '⬆️ 拖上烫煮'}</span>
               </div>
-              <button class="btn-secondary small-tool-btn ${state.boiled ? 'done-pill' : ''}" id="boilBtn" type="button">
-                ${state.boiled ? '已烫煮 ✓' : '糖水烫煮'}
-              </button>
-            </div>
+            </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'lye-bath') {
         panelHTML = `
-          <div class="panel card drag-card ${state.boiled ? 'done-card' : ''}" id="lyeToolCard">
-            <div class="tool-row">
-              <div class="tool-info">
-                <span class="tool-title">🧪 4% 冰烘焙碱水浴 + 粗岩盐</span>
-                <span class="tool-sub" id="lyeSub">${state.boiled ? '碱水浴完成！轻点碱水结撒 4–9 粒粗岩盐' : '按住拖到上方浸冰碱水 20 秒，再撒岩盐'}</span>
+          <div class="prop-tray">
+            <button class="prop-btn ${state.boiled ? 'done-prop' : ''}" id="lyeToolCard" type="button">
+              <div class="prop-visual"><span class="prop-emoji">🧪</span></div>
+              <div class="prop-info">
+                <span class="prop-name">4% 冰碱水浴</span>
+                <span class="prop-tag" id="lyeBtn">${state.boiled ? '✓ 已浸碱 · 点画面撒岩盐' : '⬆️ 拖上浸碱'}</span>
               </div>
-              <button class="btn-secondary small-tool-btn ${state.boiled ? 'done-pill' : ''}" id="lyeBtn" type="button">
-                ${state.boiled ? '已浸碱 ✓' : '浸 4% 碱水'}
-              </button>
-            </div>
+            </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'baguette-score') {
         panelHTML = `
-          <div class="panel card drag-card ${state.dusted ? 'done-card' : ''}" id="garlicToolCard">
-            <div class="tool-row">
-              <div class="tool-info">
-                <span class="tool-title">🧄 蒜蓉欧芹黄油 + 斜割口</span>
-                <span class="tool-sub" id="garlicSub">${state.dusted ? '蒜蓉黄油刷好！沿虚线斜划 4 道经典割口' : '按住拖到上方刷蒜蓉黄油，再划法棍割口'}</span>
+          <div class="prop-tray">
+            <button class="prop-btn ${state.dusted ? 'done-prop' : ''}" id="garlicToolCard" type="button">
+              <div class="prop-visual"><span class="prop-emoji">🧄</span></div>
+              <div class="prop-info">
+                <span class="prop-name">蒜蓉欧芹黄油</span>
+                <span class="prop-tag" id="garlicBtn">${state.dusted ? '✓ 已刷油 · 斜划割口' : '⬆️ 拖上刷油'}</span>
               </div>
-              <button class="btn-secondary small-tool-btn ${state.dusted ? 'done-pill' : ''}" id="garlicBtn" type="button">
-                ${state.dusted ? '已刷油 ✓' : '刷蒜蓉油'}
-              </button>
-            </div>
+            </button>
           </div>
         `;
       } else if (step.type === 'bake') {
         const tempStep = step.isChillSet ? 1 : 5;
-        const unit = step.isChillSet ? '小时' : '分钟';
+        const unit = step.isChillSet ? '时' : '分';
         panelHTML = `
           <div class="panel card">
-            <div class="control-row">
-              <span class="ctrl-label">${step.isChillSet ? '❄️ 冷藏柜温度' : step.isFry ? '🍳 恒温油锅温度' : '🔥 上下火温度'}</span>
-              <div class="stepper-btns">
-                <button class="mini-btn" id="oTempMinus" type="button">-${tempStep}</button>
-                <span class="ctrl-num" id="oTempNum">${state.temp}°C</span>
-                <button class="mini-btn" id="oTempPlus" type="button">+${tempStep}</button>
-              </div>
-            </div>
-            <input class="bakery-range" id="oTempRange" type="range" step="${tempStep}" min="${step.minTemp}" max="${step.maxTemp}" value="${state.temp}" />
-
-            <div class="control-row mt-12">
-              <span class="ctrl-label">${step.isChillSet ? '⏰ 冷藏定型时长' : step.isFry ? '⏰ 油炸时间' : '⏰ 烘烤时间'}</span>
-              <div class="stepper-btns">
-                <button class="mini-btn" id="oTimeMinus" type="button">-1</button>
-                <span class="ctrl-num" id="oTimeNum">${state.time} ${unit}</span>
-                <button class="mini-btn" id="oTimePlus" type="button">+1</button>
-              </div>
-            </div>
-            <input class="bakery-range" id="oTimeRange" type="range" step="1" min="${step.minTime}" max="${step.maxTime}" value="${state.time}" />
-
-            ${step.needsSteam ? `
-              <div class="steam-row">
-                <div class="tool-info">
-                  <span class="tool-title">💨 高温石板蒸汽喷雾</span>
-                  <span class="tool-sub">入炉制造蒸汽，烤出薄脆焦壳与漂亮耳朵</span>
+            <div class="dial-grid">
+              <div class="dial-pod">
+                <div class="dial-top">
+                  <span class="dial-icon">${step.isChillSet ? '❄️ 温度' : step.isFry ? '🍳 油温' : '🔥 炉温'}</span>
+                  <span class="dial-val" id="oTempNum">${state.temp}°C</span>
                 </div>
-                <button class="steam-switch ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
-                  ${state.steamOn ? '已开启 💨' : '未开启'}
+                <div class="dial-ctrl">
+                  <button class="dial-btn" id="oTempMinus" type="button">−</button>
+                  <input class="bakery-range" id="oTempRange" type="range" step="${tempStep}" min="${step.minTemp}" max="${step.maxTemp}" value="${state.temp}" />
+                  <button class="dial-btn" id="oTempPlus" type="button">+</button>
+                </div>
+              </div>
+              <div class="dial-pod">
+                <div class="dial-top">
+                  <span class="dial-icon">⏰ 时长</span>
+                  <span class="dial-val" id="oTimeNum">${state.time}${unit}</span>
+                </div>
+                <div class="dial-ctrl">
+                  <button class="dial-btn" id="oTimeMinus" type="button">−</button>
+                  <input class="bakery-range" id="oTimeRange" type="range" step="1" min="${step.minTime}" max="${step.maxTime}" value="${state.time}" />
+                  <button class="dial-btn" id="oTimePlus" type="button">+</button>
+                </div>
+              </div>
+            </div>
+            ${step.needsSteam ? `
+              <div class="switch-dock">
+                <button class="rocker-btn ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
+                  ${state.steamOn ? '💨 蒸汽已开 ✓' : '💨 开启蒸汽'}
                 </button>
               </div>
             ` : ''}
-
             ${step.needsWaterBath ? `
-              <div class="steam-row">
-                <div class="tool-info">
-                  <span class="tool-title">♨️ 水浴烤盘注入温热水</span>
-                  <span class="tool-sub">底部注入 2cm 温水，锁住嫩滑绵密不开裂</span>
-                </div>
-                <button class="steam-switch ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
-                  ${state.steamOn ? '已注水 ♨️' : '未注水'}
+              <div class="switch-dock">
+                <button class="rocker-btn ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
+                  ${state.steamOn ? '♨️ 水浴已注水 ✓' : '♨️ 注入水浴温水'}
                 </button>
               </div>
             ` : ''}
@@ -981,15 +983,19 @@
         <div class="bake-page safe-bottom">
           <div class="top-focus card-cream">
             <div class="progress-head">
-              <span class="step-badge">第 ${stepIndex + 1}/${bread.steps.length} 步 · ${step.shortTitle}</span>
-              <button class="tip-pill ${showTip ? 'open' : ''}" id="tipToggleBtn" type="button">${showTip ? '收起攻略 ▲' : '💡 烘焙攻略'}</button>
+              <div class="head-left">
+                <span class="step-badge">${stepIndex + 1}/${bread.steps.length}</span>
+                <span class="focus-title">${step.title}</span>
+              </div>
+              <button class="tip-pill ${showTip ? 'open' : ''}" id="tipToggleBtn" type="button">${showTip ? '收起' : '💡 攻略'}</button>
             </div>
             <div class="slim-progress"><div class="slim-fill" style="width:${pct}%"></div></div>
-            <span class="focus-title">${step.title}</span>
-            <span class="focus-desc">${step.instruction}</span>
             <div class="pro-tip" id="proTipBox" ${showTip ? '' : 'hidden'}>
-              <span class="tip-badge">👩‍🍳 攻略</span>
-              <span class="tip-text">${step.proTip}</span>
+              <span class="focus-desc">${step.instruction}</span>
+              <div class="pro-tip-row">
+                <span class="tip-badge">👩‍🍳</span>
+                <span class="tip-text">${step.proTip}</span>
+              </div>
             </div>
           </div>
 
@@ -1002,15 +1008,14 @@
 
           ${step.type !== 'bake' ? `
             <div class="meter-card card-cream">
-              <div class="meter-head">
+              <div class="meter-inline">
                 <span class="meter-label">${m.label}</span>
+                <div class="meter-track">
+                  ${m.idealWidth > 0 ? `<div class="ideal-zone" style="left:${m.idealLeft}%;width:${m.idealWidth}%"></div>` : ''}
+                  <div class="meter-fill ${m.tone}" id="meterFill" style="width:${m.percent}%"></div>
+                </div>
                 <span class="meter-value ${m.tone}" id="meterValue">${m.valueText}</span>
               </div>
-              <div class="meter-track">
-                ${m.idealWidth > 0 ? `<div class="ideal-zone" style="left:${m.idealLeft}%;width:${m.idealWidth}%"></div>` : ''}
-                <div class="meter-fill ${m.tone}" id="meterFill" style="width:${m.percent}%"></div>
-              </div>
-              <div class="meter-sub" id="meterHint">${m.hint}</div>
             </div>
           ` : ''}
 
@@ -1019,7 +1024,7 @@
           <div>
             ${step.type !== 'bake'
               ? `<button class="btn-primary next-btn" id="nextStepBtn" type="button">${nextLabels[step.type] || '下一步 →'}</button>`
-              : `<button class="btn-primary next-btn" id="startOvenBtn" type="button">${step.isChillSet ? '❄️ 放进冷藏柜 · 开始定型' : step.isFry ? '🍳 下锅恒温油炸' : '🔥 关上炉门 · 开始烘烤'}</button>`
+              : `<button class="btn-primary next-btn" id="startOvenBtn" type="button">${step.isChillSet ? '❄️ 放入冷藏' : step.isFry ? '🍳 开始油炸' : '🔥 开始烘烤'}</button>`
             }
           </div>
         </div>
@@ -1139,7 +1144,7 @@
         showTip = !showTip;
         Sound.play('tap', 0);
         document.getElementById('proTipBox').hidden = !showTip;
-        ev.currentTarget.textContent = showTip ? '收起攻略 ▲' : '💡 烘焙攻略';
+        ev.currentTarget.textContent = showTip ? '收起' : '💡 攻略';
         ev.currentTarget.classList.toggle('open', showTip);
       });
 
@@ -1224,8 +1229,8 @@
 
       if (step.type === 'roll' && step.needsButterSlab) {
         attachDragToCanvas(document.getElementById('butterToolCard'), {
-          label: '冰片状发酵黄油 (125g)',
-          emoji: '🧈',
+          label: '片状黄油 125g',
+          imgSrc: './assets/images/ingredients/butter.png',
           isDone: () => state.butterAdded,
           onTrigger: (drop) => {
             state.butterAdded = true;
@@ -1233,12 +1238,11 @@
             Sound.vibrate(14);
             const btn = document.getElementById('placeButterBtn');
             const card = document.getElementById('butterToolCard');
-            if (btn) { btn.textContent = '已放入 ✓'; btn.classList.add('done-pill'); }
-            if (card) card.classList.add('done-card');
-            document.getElementById('butterSub').textContent = '已稳稳包裹在面团中央，轻柔上下擀开！';
+            if (btn) btn.textContent = '✓ 已裹入';
+            if (card) card.classList.add('done-prop');
             spawnParticles(drop.x, drop.y, 18, '#F6D365', 3.4);
             spawnFloater(drop.x, Math.max(36, drop.y - 14), '🧈 冰黄油就位!', '#C48418');
-            feedbackText = '🧈 已放上冰片状黄油！请轻柔匀速上下擀开';
+            feedbackText = '🧈 轻柔上下擀开三折';
             statusTone = 'good';
             updateHUD();
           }
@@ -1246,9 +1250,11 @@
       }
 
       if (step.type === 'shape' && step.needsCore) {
+        const cv = resolveCoreVisual(step.coreName);
         attachDragToCanvas(document.getElementById('coreToolCard'), {
           label: step.coreName || '核心配料',
-          emoji: '🧈',
+          imgSrc: cv.img || '',
+          emoji: cv.emoji || '🧈',
           isDone: () => state.coreAdded,
           onTrigger: (drop) => {
             state.coreAdded = true;
@@ -1256,12 +1262,11 @@
             Sound.vibrate(14);
             const btn = document.getElementById('placeCoreBtn');
             const card = document.getElementById('coreToolCard');
-            if (btn) { btn.textContent = '已就位 ✓'; btn.classList.add('done-pill'); }
-            if (card) card.classList.add('done-card');
-            document.getElementById('coreSub').textContent = '已就位！现在开始在画布上整形吧';
+            if (btn) btn.textContent = '✓ 已就位';
+            if (card) card.classList.add('done-prop');
             spawnParticles(drop.x, drop.y, 18, '#F7D36A', 3.4);
             spawnFloater(drop.x, Math.max(36, drop.y - 14), `✨ ${step.coreName}就位!`, '#C48418');
-            feedbackText = '✨ 已就位！按画面提示开始整形吧';
+            feedbackText = '✨ 已就位，滑动整形吧';
             statusTone = 'good';
             updateHUD();
           }
@@ -1270,7 +1275,7 @@
 
       if (step.type === 'topping' && step.mode === 'water-salt') {
         attachDragToCanvas(document.getElementById('sprayToolCard'), {
-          label: '细密清水喷雾',
+          label: '清水喷雾壶',
           emoji: '💧',
           isDone: () => state.sprayed,
           onTrigger: (drop) => {
@@ -1279,12 +1284,11 @@
             Sound.vibrate(10);
             const btn = document.getElementById('sprayBtn');
             const card = document.getElementById('sprayToolCard');
-            if (btn) { btn.textContent = '已喷水 ✓'; btn.classList.add('done-pill'); }
-            if (card) card.classList.add('done-card');
-            document.getElementById('spraySub').textContent = '已喷雾！轻点上方生海盐卷撒 4–9 粒海盐';
+            if (btn) btn.textContent = '✓ 已喷雾 · 点画面撒盐';
+            if (card) card.classList.add('done-prop');
             spawnParticles(drop.x, drop.y, 20, 'rgba(135,206,250,0.88)', 3.8);
             spawnFloater(drop.x, Math.max(36, drop.y - 14), '💧 细密水雾!', '#3B82B6');
-            feedbackText = '💧 水雾喷好啦！轻点面包撒上 4–9 粒海盐';
+            feedbackText = '💧 轻点面包撒 4–9 粒海盐';
             statusTone = 'good';
             updateHUD();
           }
@@ -1294,7 +1298,7 @@
       if (step.type === 'topping' && step.mode === 'dust-score') {
         attachDragToCanvas(document.getElementById('dustToolCard'), {
           label: '雪白手粉筛',
-          emoji: '❄️',
+          imgSrc: './assets/images/ingredients/flour.png',
           isDone: () => state.dusted,
           onTrigger: (drop) => {
             state.dusted = true;
@@ -1302,12 +1306,11 @@
             Sound.vibrate(10);
             const btn = document.getElementById('dustBtn');
             const card = document.getElementById('dustToolCard');
-            if (btn) { btn.textContent = '已筛粉 ✓'; btn.classList.add('done-pill'); }
-            if (card) card.classList.add('done-card');
-            document.getElementById('dustSub').textContent = '雪白粉底完成！沿虚线弧线一刀划开割包';
+            if (btn) btn.textContent = '✓ 已筛粉 · 划开割口';
+            if (card) card.classList.add('done-prop');
             spawnParticles(drop.x, drop.y, 24, '#FFFFFF', 4.2);
             spawnFloater(drop.x, Math.max(36, drop.y - 14), '❄️ 雪白筛粉!', '#8A6238');
-            feedbackText = '❄️ 筛好雪白面粉！请沿弧线一刀划出割包耳朵';
+            feedbackText = '❄️ 沿弧线一刀划出耳朵';
             statusTone = 'good';
             updateHUD();
           }
@@ -1316,7 +1319,7 @@
 
       if (step.type === 'topping' && step.mode === 'bagel-boil') {
         attachDragToCanvas(document.getElementById('boilToolCard'), {
-          label: '90°C 糖水烫煮',
+          label: '90°C 糖水锅',
           emoji: '🫧',
           isDone: () => state.boiled,
           onTrigger: (drop) => {
@@ -1325,12 +1328,11 @@
             Sound.vibrate(18);
             const btn = document.getElementById('boilBtn');
             const card = document.getElementById('boilToolCard');
-            if (btn) { btn.textContent = '已烫煮 ✓'; btn.classList.add('done-pill'); }
-            if (card) card.classList.add('done-card');
-            document.getElementById('boilSub').textContent = '烫煮完成表皮发亮！轻点贝果撒白芝麻';
+            if (btn) btn.textContent = '✓ 已烫煮 · 点画面撒芝麻';
+            if (card) card.classList.add('done-prop');
             spawnParticles(drop.x, drop.y, 22, '#FFF3C4', 3.8);
             spawnFloater(drop.x, Math.max(36, drop.y - 14), '🫧 90°C 烫煮 30s!', '#B8641C');
-            feedbackText = '🫧 糖水烫煮完成！表皮发亮了，点贝果撒白芝麻吧';
+            feedbackText = '🫧 烫煮完成，轻点撒芝麻';
             statusTone = 'good';
             updateHUD();
           }
@@ -1348,12 +1350,11 @@
             Sound.vibrate(18);
             const btn = document.getElementById('lyeBtn');
             const card = document.getElementById('lyeToolCard');
-            if (btn) { btn.textContent = '已浸碱 ✓'; btn.classList.add('done-pill'); }
-            if (card) card.classList.add('done-card');
-            document.getElementById('lyeSub').textContent = '碱水浴完成！轻点碱水结撒 4–9 粒粗岩盐';
+            if (btn) btn.textContent = '✓ 已浸碱 · 点画面撒岩盐';
+            if (card) card.classList.add('done-prop');
             spawnParticles(drop.x, drop.y, 22, '#E5F2FF', 3.8);
             spawnFloater(drop.x, Math.max(36, drop.y - 14), '🧪 4% 冰碱水浴 20s!', '#3C6E9C');
-            feedbackText = '🧪 碱水浸泡到位！轻点碱水结撒 4–9 粒粗岩盐吧';
+            feedbackText = '🧪 碱水浴完成，轻点撒岩盐';
             statusTone = 'good';
             updateHUD();
           }
@@ -1371,12 +1372,11 @@
             Sound.vibrate(10);
             const btn = document.getElementById('garlicBtn');
             const card = document.getElementById('garlicToolCard');
-            if (btn) { btn.textContent = '已刷油 ✓'; btn.classList.add('done-pill'); }
-            if (card) card.classList.add('done-card');
-            document.getElementById('garlicSub').textContent = '蒜蓉黄油刷好！沿虚线斜划 4 道经典割口';
+            if (btn) btn.textContent = '✓ 已刷油 · 斜划割口';
+            if (card) card.classList.add('done-prop');
             spawnParticles(drop.x, drop.y, 18, '#FCE482', 3.2);
             spawnFloater(drop.x, Math.max(36, drop.y - 14), '🧄 蒜蓉欧芹黄油!', '#5B8442');
-            feedbackText = '🧄 蒜蓉黄油刷满！沿斜虚线划出法棍经典割口';
+            feedbackText = '🧄 沿斜虚线划出法棍割口';
             statusTone = 'good';
             updateHUD();
           }
@@ -1389,7 +1389,7 @@
         const oTimeR = document.getElementById('oTimeRange');
         const oTimeN = document.getElementById('oTimeNum');
         const tempStep = step.isChillSet ? 1 : 5;
-        const unit = step.isChillSet ? '小时' : '分钟';
+        const unit = step.isChillSet ? '时' : '分';
         const setOTemp = (v) => {
           if (state.isBaking) return;
           state.temp = Math.max(step.minTemp, Math.min(step.maxTemp, v));
@@ -1401,7 +1401,7 @@
           if (state.isBaking) return;
           state.time = Math.max(step.minTime, Math.min(step.maxTime, v));
           oTimeR.value = state.time;
-          oTimeN.textContent = `${state.time} ${unit}`;
+          oTimeN.textContent = `${state.time}${unit}`;
           Sound.play('tap', 60);
         };
         document.getElementById('oTempMinus').addEventListener('click', () => setOTemp(state.temp - tempStep));
@@ -1419,8 +1419,8 @@
             Sound.play('sprinkle', 0);
             steamBtn.classList.toggle('on', state.steamOn);
             steamBtn.textContent = step.needsWaterBath
-              ? (state.steamOn ? '已注水 ♨️' : '未注水')
-              : (state.steamOn ? '已开启 💨' : '未开启');
+              ? (state.steamOn ? '♨️ 水浴已注水 ✓' : '♨️ 注入水浴温水')
+              : (state.steamOn ? '💨 蒸汽已开 ✓' : '💨 开启蒸汽');
           });
         }
 

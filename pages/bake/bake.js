@@ -34,6 +34,8 @@ Page({
     // 辅助工具状态
     butterAdded: false,
     coreAdded: false,
+    coreImg: '',
+    coreEmoji: '🧈',
     sprayed: false,
     dusted: false,
     boiled: false,
@@ -296,24 +298,39 @@ Page({
     if (step.type === 'mix') {
       patch.ingredientList = step.ingredients.map((ing) => ({ ...ing, added: false }));
       patch.addedCount = 0;
-      patch.nextBtnLabel = '搅拌成团，下一步 →';
+      patch.nextBtnLabel = '下一步 →';
     } else if (step.type === 'knead') {
-      patch.nextBtnLabel = '面筋到位，下一步 →';
+      patch.nextBtnLabel = '下一步 →';
     } else if (step.type === 'whip') {
-      patch.nextBtnLabel = '打发到位，下一步 →';
+      patch.nextBtnLabel = '下一步 →';
     } else if (step.type === 'fold') {
-      patch.nextBtnLabel = '翻拌均匀，下一步 →';
+      patch.nextBtnLabel = '下一步 →';
     } else if (step.type === 'ferment') {
       this._state.temp = step.defaultTemp;
       patch.fermentTemp = step.defaultTemp;
       patch.fermentDanger = !!(step.meltTemp && step.defaultTemp >= step.meltTemp);
-      patch.nextBtnLabel = '结束发酵，下一步 →';
+      patch.nextBtnLabel = '下一步 →';
     } else if (step.type === 'roll') {
-      patch.nextBtnLabel = '擀面完成，下一步 →';
+      patch.nextBtnLabel = '下一步 →';
     } else if (step.type === 'shape') {
-      patch.nextBtnLabel = '造型完成，下一步 →';
+      const n = step.coreName || '';
+      let coreImg = '';
+      let coreEmoji = '🧈';
+      if (/黄油/.test(n)) { coreImg = '/assets/images/ingredients/butter.png'; coreEmoji = '🧈'; }
+      else if (/奶酪|芝士/.test(n)) { coreImg = '/assets/images/ingredients/creamcheese.png'; coreEmoji = '🧀'; }
+      else if (/奶油|卡仕达/.test(n)) { coreImg = '/assets/images/ingredients/cream.png'; coreEmoji = '🍦'; }
+      else if (/抹茶/.test(n)) { coreImg = '/assets/images/ingredients/matcha.png'; coreEmoji = '🍵'; }
+      else if (/咖啡/.test(n)) { coreImg = '/assets/images/ingredients/coffee.png'; coreEmoji = '☕'; }
+      else if (/巧克|可可/.test(n)) { coreImg = '/assets/images/ingredients/chocolate.png'; coreEmoji = '🍫'; }
+      else if (/油纸|模具/.test(n)) { coreEmoji = '📄'; }
+      else if (/菠萝|酥皮/.test(n)) { coreEmoji = '🍪'; }
+      else if (/红豆|芋泥/.test(n)) { coreEmoji = '🫘'; }
+      else if (/火腿/.test(n)) { coreEmoji = '🥓'; }
+      patch.coreImg = coreImg;
+      patch.coreEmoji = coreEmoji;
+      patch.nextBtnLabel = '下一步 →';
     } else if (step.type === 'topping') {
-      patch.nextBtnLabel = '配料完成，准备入炉 →';
+      patch.nextBtnLabel = '准备入炉 →';
     } else if (step.type === 'bake') {
       this._state.temp = step.defaultTemp;
       this._state.time = step.defaultTime;
