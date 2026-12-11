@@ -74,11 +74,25 @@ ${wrapped}
 })(window);
 `;
 
+function copyMissingOrLarger(src, dst) {
+  ensureDir(dst);
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, entry.name);
+    const d = path.join(dst, entry.name);
+    if (entry.isDirectory()) {
+      copyMissingOrLarger(s, d);
+    } else if (!fs.existsSync(d) || fs.statSync(s).size > fs.statSync(d).size) {
+      fs.copyFileSync(s, d);
+    }
+  }
+}
+
 ensureDir(DOCS);
 fs.writeFileSync(path.join(DOCS, 'core.js'), bundle, 'utf8');
 copyDir(path.join(ROOT, 'assets/audio'), path.join(DOCS, 'assets/audio'));
 copyDir(path.join(ROOT, 'assets/images/ingredients'), path.join(DOCS, 'assets/images/ingredients'));
-copyDir(path.join(ROOT, 'assets/images/breads'), path.join(DOCS, 'assets/images/breads'));
+// 保留 docs/ 中无 2MB 包体积限制的高清 1152x720 封面原图，不让小程序压缩版覆盖高清版
+copyMissingOrLarger(path.join(ROOT, 'assets/images/breads'), path.join(DOCS, 'assets/images/breads'));
 // Ensure GitHub Pages serves cleanly without Jekyll interference
 fs.writeFileSync(path.join(DOCS, '.nojekyll'), '', 'utf8');
 

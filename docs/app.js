@@ -10,7 +10,7 @@
   const getAllFailures = failuresMod.getAllFailures;
 
   function photoUrl(bread) {
-    return `./assets/images/breads/${bread.id}.jpg`;
+    return `./assets/images/breads/${bread.id}.jpg?v=2`;
   }
 
   /* ==================== 本地存储 ==================== */
