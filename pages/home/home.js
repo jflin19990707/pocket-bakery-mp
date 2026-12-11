@@ -1,4 +1,4 @@
-const { getAllBreads, getCategories } = require('../../data/breads');
+const { getAllBreads, getCategories, getBreadsByCategory } = require('../../data/breads');
 const storage = require('../../utils/storage');
 const sound = require('../../utils/sound');
 
@@ -33,7 +33,8 @@ Page({
     }));
 
     const cat = this.data.activeCategory || 'all';
-    const filteredBreads = cat === 'all' ? allBreads : allBreads.filter((b) => b.category === cat);
+    const matchedIds = new Set(getBreadsByCategory(cat).map((b) => b.id));
+    const filteredBreads = allBreads.filter((b) => matchedIds.has(b.id));
 
     this.setData({
       categories: getCategories(),
@@ -50,9 +51,8 @@ Page({
   onSelectCategory(e) {
     const cat = e.currentTarget.dataset.id;
     sound.play('tap', 0);
-    const filteredBreads = cat === 'all'
-      ? this.data.allBreads
-      : this.data.allBreads.filter((b) => b.category === cat);
+    const matchedIds = new Set(getBreadsByCategory(cat).map((b) => b.id));
+    const filteredBreads = this.data.allBreads.filter((b) => matchedIds.has(b.id));
     this.setData({ activeCategory: cat, filteredBreads });
   },
 

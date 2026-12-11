@@ -10,7 +10,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const { getAllBreads, getBreadById } = require('../data/breads');
+const { getAllBreads, getBreadById, getCategories, getBreadsByCategory } = require('../data/breads');
 const { getAllFailures } = require('../data/failures');
 const { evaluateBake } = require('../utils/evaluator');
 const renderer = require('../utils/renderer');
@@ -99,6 +99,17 @@ test('8 个离线音效、16 张写实食材图与 26 张实拍面包/蛋糕照�
       }
     });
   });
+});
+
+test('所有首页分类 Tab 均有内容展示且经典蛋糕 Tab 返回全部 6 款蛋糕', () => {
+  const cats = getCategories();
+  assert(cats.length >= 5, 'Expected at least 5 categories');
+  cats.forEach((c) => {
+    const items = getBreadsByCategory(c.id);
+    assert(items.length > 0, `Category "${c.id}" (${c.name}) returned 0 items!`);
+  });
+  assert.strictEqual(getBreadsByCategory('all').length, 26);
+  assert.strictEqual(getBreadsByCategory('cake').length, 6);
 });
 
 console.log('\n2. 烘焙物理与判定引擎测试');

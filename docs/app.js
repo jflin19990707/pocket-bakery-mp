@@ -6,11 +6,12 @@
   const { breads: breadsMod, failures: failuresMod, evaluator, renderer } = window.BakeryCore;
   const getAllBreads = breadsMod.getAllBreads;
   const getBreadById = breadsMod.getBreadById;
+  const getBreadsByCategory = breadsMod.getBreadsByCategory;
   const getCategories = breadsMod.getCategories;
   const getAllFailures = failuresMod.getAllFailures;
 
   function photoUrl(bread) {
-    return `./assets/images/breads/${bread.id}.jpg?v=2`;
+    return `./assets/images/breads/${bread.id}.jpg?v=3`;
   }
 
   /* ==================== 本地存储 ==================== */
@@ -248,7 +249,7 @@
     const failDex = Storage.getFailDex();
     const allBreads = getAllBreads();
     const categories = getCategories();
-    const filtered = activeCategory === 'all' ? allBreads : allBreads.filter((b) => b.category === activeCategory);
+    const filtered = getBreadsByCategory(activeCategory);
     const badgeCount = Object.keys(badges).length;
     const failCount = Object.keys(failDex).length;
     const rank = Storage.getBakerRank(badgeCount);
