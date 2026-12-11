@@ -1,0 +1,3676 @@
+/* Auto-generated from Mini Program shared core via scripts/build_web.js */
+(function (global) {
+  const __defs = {
+  "data/failures.js": function(require, module, exports) {
+/**
+ * 烘焙翻车图鉴与原因映射
+ * 每一种失败都有专属的可爱插画状态、幽默诊断和真实烘焙排错建议
+ */
+const FAILURES = {
+  burnt: {
+    id: 'burnt',
+    title: '炭烤黑煤球',
+    tag: '烤过头啦',
+    emoji: '🔥',
+    color: '#3B2C28',
+    bgColor: '#F3EAE6',
+    artType: 'burnt',
+    summary: '烤箱温度太高或烘烤时间太久，面包在炉子里直接进化成了暗黑炭块！',
+    tip: '家用烤箱普遍存在温差，建议提前用烤箱温度计校准；后半程上色满意后要及时加盖锡纸哦。'
+  },
+  undercooked: {
+    id: 'undercooked',
+    title: '苍白夹生团',
+    tag: '还没烤熟',
+    emoji: '🥶',
+    color: '#B59B78',
+    bgColor: '#FAF4E8',
+    artType: 'undercooked',
+    summary: '火候不够或提前出炉了，表皮苍白无色，切开里面还是黏糊糊的生面团。',
+    tip: '烤箱一定要充分预热至少 15 分钟！判断是否熟透可以看表皮金黄上色，轻敲底部发出空心“咚咚”声。'
+  },
+  burnt_outside_raw_inside: {
+    id: 'burnt_outside_raw_inside',
+    title: '外焦里生包',
+    tag: '猛火翻车',
+    emoji: '🌋',
+    color: '#6A3828',
+    bgColor: '#F8ECE6',
+    artType: 'burnt',
+    summary: '炉温飙得太高又急着出炉，外皮瞬间焦黑，中心却还冰凉夹生。',
+    tip: '别想靠提高温度缩短烘烤时间！稳稳按照配方温度烘焙，热量才能温和地穿透面包中心。'
+  },
+  under_kneaded: {
+    id: 'under_kneaded',
+    title: '实心小砖头',
+    tag: '揉面不足',
+    emoji: '🧱',
+    color: '#9C6B43',
+    bgColor: '#F7EFE4',
+    artType: 'brick',
+    summary: '面筋网络还没建立好就停手了，撑不起酵母产生的气体，烤出来沉甸甸硬邦邦！',
+    tip: '软面包一定要揉到能拉出均匀透光的“手套膜”，破口边缘光滑无锯齿，烤出来才会松软拉丝。'
+  },
+  over_kneaded: {
+    id: 'over_kneaded',
+    title: '断筋干裂包',
+    tag: '揉过头了',
+    emoji: '💥',
+    color: '#A15C3A',
+    bgColor: '#F9EEE7',
+    artType: 'cracked',
+    summary: '揉得太久让面团升温断筋啦！面团失去弹性变得黏糊出油，表面粗糙开裂。',
+    tip: '揉面时要控制面温不超过 26°C，看到光滑薄膜后就见好就收，千万别贪揉！'
+  },
+  under_proofed: {
+    id: 'under_proofed',
+    title: '紧实矮冬瓜',
+    tag: '发酵不足',
+    emoji: '🪨',
+    color: '#8C6239',
+    bgColor: '#F6EFE6',
+    artType: 'dense',
+    summary: '酵母宝宝还没睡醒就被推进烤箱，体积没涨大，切开组织密密实实嚼不动。',
+    tip: '看状态比死记时间更重要！用沾粉的手指轻戳面团，洞口缓慢微缩才算发酵到位哦。'
+  },
+  over_proofed: {
+    id: 'over_proofed',
+    title: '塌陷酸面饼',
+    tag: '发酵过头',
+    emoji: '🫠',
+    color: '#A57E53',
+    bgColor: '#FAF2E6',
+    artType: 'flat',
+    summary: '发酵过头让面筋撑到极限啦，一进烤箱就“噗”地泄气塌成大饼，还带着浓浓酒酸味。',
+    tip: '发酵到 2 倍大就要立刻进入下一步；室温高时可以适当降低水温或移到阴凉处发酵。'
+  },
+  butter_melted: {
+    id: 'butter_melted',
+    title: '流油混酥饼',
+    tag: '开酥融化',
+    emoji: '🧈',
+    color: '#C98A2E',
+    bgColor: '#FDF4E1',
+    artType: 'oily',
+    summary: '开酥破皮或醒发温度太高，娇气的黄油层全融进面团里，烤盘积满油，丝毫没起酥！',
+    tip: '做可颂的核心是“低温”！擀压动作要轻柔均匀，醒发温度严格控制在 24°C–27°C 之间。'
+  },
+  under_rolled: {
+    id: 'under_rolled',
+    title: '歪扭厚面疙瘩',
+    tag: '擀面不到位',
+    emoji: '🌀',
+    color: '#9C734B',
+    bgColor: '#F8F0E5',
+    artType: 'lumpy',
+    summary: '面片擀得太厚不均匀，卷起来变成厚墩墩的面疙瘩，受热也不均。',
+    tip: '擀面时从中心向上下轻柔推开，遇到面团回缩就松弛 5 分钟再擀，不要生拉硬拽。'
+  },
+  poor_shaping: {
+    id: 'poor_shaping',
+    title: '散架造型包',
+    tag: '整形没捏紧',
+    emoji: '🎭',
+    color: '#9E6E46',
+    bgColor: '#F9EFE5',
+    artType: 'lumpy',
+    summary: '收口没卷紧或造型没整到位，进烤箱膨胀后直接“放飞自我”散开变形啦！',
+    tip: '卷起面团时保持轻柔但稳定的张力，最后一步一定要把收口稳稳压在面团正下方。'
+  },
+  no_score_burst: {
+    id: 'no_score_burst',
+    title: '火山侧裂欧包',
+    tag: '割包失误',
+    emoji: '🌋',
+    color: '#8D5430',
+    bgColor: '#F7EBE3',
+    artType: 'burst',
+    summary: '割包太浅或忘记割口，蒸汽在欧包肚子里憋不住，把底部侧面硬生生炸开了一道口子！',
+    tip: '割包刀与面团表面呈 30°–45° 斜角，手腕果断流畅地一刀划开约 1cm 深，就能烤出漂亮耳朵。'
+  },
+  no_steam_dry: {
+    id: 'no_steam_dry',
+    title: '厚壳干硬包',
+    tag: '忘了打蒸汽',
+    emoji: '🪵',
+    color: '#7E5535',
+    bgColor: '#F5ECE4',
+    artType: 'cracked',
+    summary: '没有蒸汽滋润，欧包表皮刚进炉就被烤硬结壳，膨胀受阻、外壳又厚又干。',
+    tip: '家用烤箱可以在底层放一盘预热的鹅卵石/烤盘，入炉瞬间倒入沸水制造充沛蒸汽！'
+  },
+  too_much_topping: {
+    id: 'too_much_topping',
+    title: '重口味刺客包',
+    tag: '配料放太多',
+    emoji: '🧂',
+    color: '#B86A42',
+    bgColor: '#FBEFE8',
+    artType: 'salty',
+    summary: '手一抖配料放猛了！一口下去直接被厚重的咸味/甜腻击中天灵盖。',
+    tip: '海盐、肉桂糖和蛋液都是点睛之笔，薄薄一层点缀最能衬托麦香本身的风味。'
+  },
+  under_mixed: {
+    id: 'under_mixed',
+    title: '干粉结块包',
+    tag: '没拌匀',
+    emoji: '🥣',
+    color: '#A98A68',
+    bgColor: '#F9F3EA',
+    artType: 'lumpy',
+    summary: '材料还没充分水合拌匀就匆忙揉面，烤好的面包里竟然还能吃到小白面粉疙瘩。',
+    tip: '先将液体与干粉充分搅拌至无干粉状态，静置水合 15 分钟再揉面会省力很多！'
+  }
+};
+
+function getFailureById(id) {
+  return FAILURES[id] || FAILURES.burnt;
+}
+
+function getAllFailures() {
+  return Object.keys(FAILURES).map((k) => FAILURES[k]);
+}
+
+module.exports = {
+  FAILURES,
+  getFailureById,
+  getAllFailures
+};
+
+  },
+  "data/breads.js": function(require, module, exports) {
+/**
+ * 麦香小馆 · 4款经典手作面包完整数据
+ * 包含真实烘焙步骤配置、互动参数、判定标准、专属勋章及完整厨房制作指南
+ */
+
+const BREADS = [
+  {
+    id: 'shio-pan',
+    name: '日式海盐面包卷',
+    enName: 'Shio Pan',
+    tagline: '黄油脆底 · 蓬松盐香',
+    difficulty: 2,
+    difficultyText: '新手友好',
+    estTime: '约 3 分钟体验 · 厨房实操 3 小时',
+    yieldText: '6 个（约 70g/个）',
+    accentColor: '#E59A4B',
+    softBg: '#FFF4E2',
+    badge: {
+      id: 'badge_shio_pan',
+      name: '海风黄金卷勋章',
+      subtitle: '黄金脆底 · 盐香大师',
+      ribbonColor: '#E59A4B',
+      rimColor: '#F5C96B'
+    },
+    intro: '外层咔哧酥脆、底部被渗出的有盐黄油煎得金黄焦香，撕开却是云朵般的空心柔嫩组织，点缀几粒马尔顿海盐，一口沦陷。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '称量投料 · 拌匀成团',
+        shortTitle: '和面',
+        instruction: '依次点击下方食材倒入面盆，再用手指在盆内画圈搅拌至无干粉。',
+        proTip: '盐不要直接撒在酵母上，先倒面粉和糖隔开，酵母才更有活力哦！',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '250g', color: '#FAF3E3', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '20g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '干酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'milk', name: '冰牛奶', amount: '165g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'salt', name: '细海盐', amount: '4g', color: '#EBF4F7', type: 'salt' },
+          { id: 'butter', name: '软化黄油', amount: '20g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '手揉面团 · 揉出手套膜',
+        shortTitle: '揉面',
+        instruction: '用手指在案板上反复来回搓揉面团，揉到“光滑手套膜”区间后点击完成。',
+        proTip: '最佳区间 76%–96%：揉太少面筋不够发不起来，超过 100% 会升温断筋！',
+        idealMin: 76,
+        idealMax: 96,
+        overLimit: 103
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '一次发酵 · 28°C 温暖醒发',
+        shortTitle: '发酵',
+        instruction: '将发酵箱调至约 28°C，长按加速发酵，随时点面团做“戳洞测试”！',
+        proTip: '海盐卷一发推荐 26°C–30°C，发酵至 2 倍大、戳洞缓慢微缩最完美。',
+        defaultTemp: 24,
+        minTemp: 18,
+        maxTemp: 42,
+        idealTempMin: 25,
+        idealTempMax: 31,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'roll',
+        type: 'roll',
+        mode: 'teardrop',
+        title: '擀面开片 · 擀出长水滴',
+        shortTitle: '擀面',
+        instruction: '用手指握住擀面杖上下反复来回擀压，把水滴面团擀成长长的倒三角面片！',
+        proTip: '从中间向两头轻柔用力，擀到约 28cm 长、厚薄均匀（75%–98%）即可。',
+        idealMin: 75,
+        idealMax: 98,
+        overLimit: 108
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'shio-roll',
+        title: '裹入黄油 · 捏卷海盐卷',
+        shortTitle: '造型',
+        instruction: '先点击放入冰凉有盐黄油条，再用手指从上往下顺着卷起并轻捏收口！',
+        proTip: '卷的时候两侧稍微包紧黄油，底部收口朝下压稳，烤的时候黄油才会完美滋润底部。',
+        needsCore: true,
+        coreName: '冰有盐黄油棒 (8g)'
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'water-salt',
+        title: '喷雾润皮 · 撒马尔顿海盐',
+        shortTitle: '配料',
+        instruction: '先点喷雾给表皮轻喷水雾，再轻点面团撒上 4–8 粒晶莹粗海盐！',
+        proTip: '喷水能让表皮更脆、也能稳稳粘住海盐；海盐点缀 4–8 粒刚刚好，太多会齁咸哦。',
+        idealMinCount: 4,
+        idealMaxCount: 9,
+        tooManyCount: 13
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '高温脆底 · 入炉烘烤',
+        shortTitle: '烘焙',
+        instruction: '调节上下火温度与烘烤时间，按下“开始烘烤”，静待金黄脆底出炉！',
+        proTip: '海盐卷需要较高炉温让底部煎脆：推荐 200°C 烘烤 15 分钟左右。',
+        defaultTemp: 180,
+        defaultTime: 12,
+        minTemp: 140,
+        maxTemp: 250,
+        minTime: 6,
+        maxTime: 35,
+        idealTempMin: 190,
+        idealTempMax: 210,
+        idealTimeMin: 13,
+        idealTimeMax: 18,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '40 分钟',
+      proofTime: '90 分钟',
+      bakeSpec: '上下火 200°C · 中层 · 15 分钟',
+      ingredients: [
+        { name: '日式高筋面粉', grams: 250, note: '蛋白质含量 12% 以上' },
+        { name: '细砂糖', grams: 20, note: '助力上色与风味' },
+        { name: '耐低糖干酵母', grams: 3, note: '约 1 小勺' },
+        { name: '冰牛奶', grams: 165, note: '夏季用冰奶控制面温' },
+        { name: '细海盐', grams: 4, note: '与酵母分开放置' },
+        { name: '无盐黄油（揉面用）', grams: 20, note: '室温软化' },
+        { name: '有盐黄油（内馅）', grams: 48, note: '切 6 条 8g，冷冻备用' },
+        { name: '马尔顿片状海盐（装饰）', grams: 3, note: '表面撒少许提味' }
+      ],
+      instructions: [
+        {
+          title: '1. 混合水合与揉出手套膜',
+          detail: '除黄油外全部材料拌匀成团，揉至粗膜后加入 20g 软化无盐黄油，继续揉至能拉出透光、破口光滑的手套膜（面温不超过 26°C）。'
+        },
+        {
+          title: '2. 一次发酵与分割松弛',
+          detail: '28°C、湿度 75% 发酵约 60 分钟至 2 倍大（手指沾粉戳洞缓慢微缩）。均分 6 份揉圆，搓成水滴状，盖保鲜膜松弛 20 分钟。'
+        },
+        {
+          title: '3. 擀成长三角并包入冰黄油',
+          detail: '将水滴面团擀成长约 28cm 的倒三角形，宽头放上 1 条 8g 冰冻有盐黄油，轻柔顺势卷起成海盐卷，收口朝下压紧。'
+        },
+        {
+          title: '4. 二次发酵与表面装饰',
+          detail: '32°C 发酵约 40 分钟至 1.8 倍大（不要发过头，否则底部漏油严重）。入炉前表面喷一层细水雾，撒上 5–6 粒片状海盐。'
+        },
+        {
+          title: '5. 高温烘烤煎出黄金脆底',
+          detail: '烤箱提前预热至 200°C，放入中层烤 14–16 分钟，看到黄油在底部滋滋冒泡、表皮呈温暖金棕色即可出炉，趁微温享用最香！'
+        }
+      ],
+      tips: [
+        '包裹用的有盐黄油一定要提前冷冻变硬，这样卷的时候不容易化，二发也不易提前漏出。',
+        '烤盘上建议垫耐高温油纸而非硅胶垫，导热更快，底部“油煎脆壳”效果更好！',
+        '当天吃不完可密封冷冻保存，吃前喷一点水，180°C 复烤 4 分钟立刻恢复刚出炉的酥脆。'
+      ]
+    }
+  },
+
+  {
+    id: 'croissant',
+    name: '法式牛角可颂',
+    enName: 'French Croissant',
+    tagline: '27层酥皮 · 蜂窝奶香',
+    difficulty: 3,
+    difficultyText: '匠心进阶',
+    estTime: '约 4 分钟体验 · 厨房实操 12 小时',
+    yieldText: '6 个经典牛角',
+    accentColor: '#D68438',
+    softBg: '#FDF0DF',
+    badge: {
+      id: 'badge_croissant',
+      name: '金酥晨光勋章',
+      subtitle: '27层开酥 · 蜂窝大师',
+      ribbonColor: '#D68438',
+      rimColor: '#F6C65B'
+    },
+    intro: '面团与冰凉发酵黄油经历层层折叠开酥，在 200°C 炉火中绽放出金黄酥脆的 27 层千层酥壳与轻盈蜂窝内芯。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '低温和面 · 拌匀主面团',
+        shortTitle: '和面',
+        instruction: '依次加入食材，手指画圈轻拌成团，为开酥打好低温基础。',
+        proTip: '做可颂全程追求低温，冰牛奶与冰水能防止面团提前发酵升温。',
+        ingredients: [
+          { id: 'flour', name: 'T55/高筋粉', amount: '250g', color: '#FAF2E1', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '28g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '耐高糖酵母', amount: '4g', color: '#D7B278', type: 'yeast' },
+          { id: 'milk', name: '冰水牛奶液', amount: '135g', color: '#F6FAFD', type: 'liquid' },
+          { id: 'salt', name: '细盐', amount: '5g', color: '#EBF4F7', type: 'salt' },
+          { id: 'butter', name: '软化黄油', amount: '20g', color: '#F8D672', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'smooth',
+        title: '适度揉面 · 光滑粗膜即可',
+        shortTitle: '揉面',
+        instruction: '来回搓揉至面团光滑有弹性即可收手，切记不要过度揉面！',
+        proTip: '可颂后续要反复擀压开酥，现在只需揉到 62%–86% 粗膜，太紧实反而容易回缩断层。',
+        idealMin: 62,
+        idealMax: 86,
+        overLimit: 96
+      },
+      {
+        id: 'roll',
+        type: 'roll',
+        mode: 'laminate',
+        title: '裹油三折 · 低温开酥',
+        shortTitle: '开酥',
+        instruction: '先点击放上冰凉片状发酵黄油，再轻柔匀速上下擀开并完成三折开酥！',
+        proTip: '关键！滑动速度要轻柔均匀，太急太猛会把娇气的黄油层压破造成混酥漏油哦！',
+        idealMin: 76,
+        idealMax: 98,
+        overLimit: 108,
+        needsButterSlab: true
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'croissant-roll',
+        title: '裁切三角 · 卷出法式牛角',
+        shortTitle: '卷形',
+        instruction: '从等腰三角形底边向上顺滑卷起，卷出层层叠叠的优雅牛角造型！',
+        proTip: '底边拉一个小切口再轻卷，牛角会更饱满有层次，最后尾尖压在正下方。',
+        needsCore: false
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'croissant-proof',
+        title: '低温慢醒发 · 严防融油',
+        shortTitle: '醒发',
+        instruction: '严格将温度设在 24°C–27°C！长按醒发，看面团膨胀并出现清晰酥层。',
+        proTip: '黄油熔点约 28°C！温度一旦超过 29°C 就会直接融油混酥，切记宁低勿高！',
+        defaultTemp: 28,
+        minTemp: 18,
+        maxTemp: 38,
+        idealTempMin: 23,
+        idealTempMax: 27,
+        meltTemp: 29,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'egg-wash',
+        title: '薄刷蛋液 · 增添琉璃光泽',
+        shortTitle: '刷液',
+        instruction: '用手指当羊毛刷，在牛角表面来回轻扫，薄薄刷匀一层金黄蛋奶液。',
+        proTip: '刷匀即可（72%–96%），刷太厚会让蛋液流进侧面酥层，粘住层次影响起酥！',
+        idealMin: 72,
+        idealMax: 96,
+        overLimit: 108
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '高温起酥 · 绽放蜂窝',
+        shortTitle: '烘焙',
+        instruction: '设定 200°C 上下火烘烤约 18 分钟，欣赏牛角瞬间膨胀起酥！',
+        proTip: '入炉高温能让黄油水分瞬间汽化顶开 27 层酥皮，推荐 195°C–205°C 烤 17–20 分钟。',
+        defaultTemp: 175,
+        defaultTime: 14,
+        minTemp: 140,
+        maxTemp: 250,
+        minTime: 8,
+        maxTime: 35,
+        idealTempMin: 190,
+        idealTempMax: 210,
+        idealTimeMin: 16,
+        idealTimeMax: 21,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '60 分钟（含冷藏松弛）',
+      proofTime: '2.5 小时（26°C）',
+      bakeSpec: '上下火 200°C · 中层 · 18 分钟',
+      ingredients: [
+        { name: '法国 T55 面粉（或高筋+中筋 1:1）', grams: 250, note: '麦香足且延展性好' },
+        { name: '细砂糖', grams: 28, note: '平衡微咸奶香' },
+        { name: '耐高糖干酵母', grams: 4, note: '提前激活或直接混匀' },
+        { name: '冰水 + 冰牛奶', grams: 135, note: '约 70g 水 + 65g 奶' },
+        { name: '细盐', grams: 5, note: '增强面筋与风味' },
+        { name: '软化黄油（入面团）', grams: 20, note: '增加柔软度' },
+        { name: '片状发酵黄油（裹入开酥）', grams: 125, note: '乳脂含量 ≥ 82%，冷藏至可弯曲不断' },
+        { name: '全蛋液 + 牛奶（表面刷液）', grams: 25, note: '1 蛋黄 + 少许全蛋 + 1 勺牛奶' }
+      ],
+      instructions: [
+        {
+          title: '1. 低温搅拌与隔夜冷藏',
+          detail: '将主面团材料揉成光滑粗膜（切勿揉至完全扩展），压扁成方形包保鲜膜，放冰箱 4°C 冷藏松弛过夜（或冷冻 30 分钟+冷藏 1 小时）。'
+        },
+        {
+          title: '2. 包入片状发酵黄油',
+          detail: '将 125g 发酵黄油敲成 15×15cm 均匀方片，软硬度与面团一致（手指轻压有印但不化）。面团擀成黄油两倍大，把黄油包裹在中间捏紧接缝。'
+        },
+        {
+          title: '3. 三折 × 3 次（27 层开酥）',
+          detail: '顺着接缝方向均匀擀长至约 45cm，像叠被子一样折三折，冷藏松弛 30 分钟；重复此过程共 3 次（3×3×3 = 27 层）。'
+        },
+        {
+          title: '4. 擀平裁切等腰三角形并卷起',
+          detail: '将面团擀至 4mm 厚，裁成底边 9cm、高 24cm 的等腰三角形。底边中央切 1.5cm 小口，双手轻拉着向上卷成牛角，尾尖压在底部。'
+        },
+        {
+          title: '5. 26°C 低温慢醒发与烘烤',
+          detail: '在 25°C–26°C、湿度 75% 环境醒发约 2–2.5 小时，至体积膨大 2.5 倍、轻晃烤盘像布丁一样颤动。薄刷蛋奶液，200°C 烤 18 分钟至琥珀金棕色！'
+        }
+      ],
+      tips: [
+        '如果开酥时感觉黄油开始变软粘案板，立刻停下送回冰箱冷藏 20 分钟，千万别硬擀！',
+        '刷蛋液时尽量只刷表皮正面，避开侧面的千层切口，侧面才能像风琴一样彻底炸开。',
+        '刚出炉的可颂内部仍在定型，耐心晾凉 15 分钟再切开，就能看到完美的蜂窝气孔！'
+      ]
+    }
+  },
+
+  {
+    id: 'cinnamon-roll',
+    name: '焦糖肉桂卷',
+    enName: 'Cinnamon Roll',
+    tagline: '暖香肉桂 · 奶酪糖霜',
+    difficulty: 2,
+    difficultyText: '治愈甜香',
+    estTime: '约 3 分钟体验 · 厨房实操 3 小时',
+    yieldText: '6 个厚切肉桂卷',
+    accentColor: '#B86A3B',
+    softBg: '#FBF0E6',
+    badge: {
+      id: 'badge_cinnamon',
+      name: '暖冬肉桂星勋章',
+      subtitle: '焦糖暖香 · 治愈大师',
+      ribbonColor: '#B86A3B',
+      rimColor: '#F0BD70'
+    },
+    intro: '柔软奶香面片裹满浓郁锡兰肉桂与黑糖黄油，切出饱满螺旋花纹，慢火烘烤出焦糖香气，再淋上丝滑奶油奶酪糖霜。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '蛋奶和面 · 融合香甜',
+        shortTitle: '和面',
+        instruction: '依次投入高筋粉、鸡蛋、牛奶、酵母和黄油，画圈搅拌至均匀柔软。',
+        proTip: '全蛋液与黄油让肉桂卷拥有布里欧修般绵密香甜的口感！',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '260g', color: '#FAF3E3', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '30g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '耐高糖酵母', amount: '4g', color: '#D7B278', type: 'yeast' },
+          { id: 'egg', name: '全蛋液', amount: '50g', color: '#F7C95C', type: 'liquid' },
+          { id: 'milk', name: '温牛奶', amount: '115g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'butter', name: '软化黄油', amount: '30g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '揉出手套膜 · 绵软拉丝',
+        shortTitle: '揉面',
+        instruction: '来回推揉面团，直到面筋进入 76%–96% 柔软手套膜区间。',
+        proTip: '高油高糖甜面团揉膜需要一点耐心，揉到光滑不粘手就是完美状态。',
+        idealMin: 76,
+        idealMax: 96,
+        overLimit: 104
+      },
+      {
+        id: 'roll',
+        type: 'roll',
+        mode: 'rectangle',
+        title: '擀平长方形面片',
+        shortTitle: '擀面',
+        instruction: '用擀面杖来回擀展，把面团擀成厚薄均匀的大长方形！',
+        proTip: '长方形越规整，后面卷出来的每一块肉桂卷就越圆润均匀。',
+        idealMin: 75,
+        idealMax: 98,
+        overLimit: 108
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'cinnamon-spread',
+        title: '抹黄油 · 撒肉桂黑糖',
+        shortTitle: '抹馅',
+        instruction: '手指在面片上来回涂抹，铺满软化黄油与芳香肉桂黑糖粉！',
+        proTip: '铺满 72%–96% 均匀覆盖就够香啦，铺得太厚烘烤时糖浆会溢出烤焦底部哦。',
+        idealMin: 72,
+        idealMax: 96,
+        overLimit: 108
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'spiral-slice',
+        title: '卷成紧实长筒 · 切螺旋段',
+        shortTitle: '切卷',
+        instruction: '先向上滑动卷成长筒，再沿着三条虚线横划切出 4 个螺旋肉桂卷！',
+        proTip: '真实厨房里可以用牙线交叉勒断面团，切面超级圆润完全不扁！',
+        needsCore: false
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '温暖二次发酵 · 胖胖相依',
+        shortTitle: '发酵',
+        instruction: '把发酵箱调至 30°C–35°C，加速发酵至肉桂卷圆润蓬松彼此轻贴！',
+        proTip: '二发到 2 倍大（75%–95%）即可，发酵过度会导致肉桂糖馅流失、螺旋塌陷。',
+        defaultTemp: 26,
+        minTemp: 18,
+        maxTemp: 42,
+        idealTempMin: 29,
+        idealTempMax: 35,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '柔火慢烤 · 出炉淋糖霜',
+        shortTitle: '烘焙',
+        instruction: '肉桂红糖含糖高易上色，设 180°C 烘烤约 22 分钟，出炉自动淋上奶酪糖霜！',
+        proTip: '甜面包忌高温猛烤！175°C–185°C 慢烤 20–24 分钟，中心松软、外沿焦糖微脆。',
+        defaultTemp: 200,
+        defaultTime: 15,
+        minTemp: 140,
+        maxTemp: 240,
+        minTime: 8,
+        maxTime: 35,
+        idealTempMin: 170,
+        idealTempMax: 190,
+        idealTimeMin: 19,
+        idealTimeMax: 25,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '45 分钟',
+      proofTime: '100 分钟',
+      bakeSpec: '上下火 180°C · 中下层 · 22 分钟',
+      ingredients: [
+        { name: '高筋面粉', grams: 260, note: '主体面团' },
+        { name: '细砂糖', grams: 30, note: '主体面团' },
+        { name: '耐高糖干酵母', grams: 4, note: '主体面团' },
+        { name: '全蛋液', grams: 50, note: '约 1 个常温鸡蛋' },
+        { name: '温牛奶', grams: 115, note: '约 30°C 助发酵' },
+        { name: '无盐黄油（面团）', grams: 30, note: '软化后揉入' },
+        { name: '肉桂馅：软化黄油', grams: 35, note: '均匀抹在面片上' },
+        { name: '肉桂馅：红糖/黑糖', grams: 45, note: '自带焦糖香气' },
+        { name: '肉桂馅：锡兰肉桂粉', grams: 8, note: '香气柔和不辛辣' },
+        { name: '糖霜：奶油奶酪 + 糖粉 + 牛奶', grams: 75, note: '50g 奶酪 + 15g 糖粉 + 10g 奶拌匀' }
+      ],
+      instructions: [
+        {
+          title: '1. 揉出柔软手套膜并一发',
+          detail: '后油法将面团揉至手套膜，28°C 发酵 60 分钟至 2 倍大，轻拍排气后盖膜松弛 15 分钟。'
+        },
+        {
+          title: '2. 擀成长方形并涂抹肉桂黑糖馅',
+          detail: '将面团擀成约 35×25cm 的长方形，均匀涂抹 35g 软化黄油，再将红糖与肉桂粉拌匀后铺满，顶部留 1.5cm 空白方便收口。'
+        },
+        {
+          title: '3. 卷成长筒并棉线切段',
+          detail: '从底边向上紧紧卷成圆柱，收口捏牢。用无味牙线或锋利锯齿刀均切成 6 个约 4cm 厚的螺旋卷，间隔摆入烤盘。'
+        },
+        {
+          title: '4. 温暖二次发酵',
+          detail: '33°C、湿度 80% 发酵约 45 分钟，直到肉桂卷膨大到彼此亲密贴合。'
+        },
+        {
+          title: '5. 180°C 烘烤与趁温淋糖霜',
+          detail: '预热 180°C 烤 22 分钟（第 14 分钟上色满意可盖锡纸）。出炉稍凉 5 分钟仍有余温时，淋上顺滑的奶油奶酪糖霜，让糖霜自然融进螺旋缝隙！'
+        }
+      ],
+      tips: [
+        '进烤箱前在肉桂卷缝隙里浇上 2 勺温热的淡奶油，烤出来会超级湿润拉丝（网红秘籍）！',
+        '推荐选用锡兰肉桂粉，香气清甜温暖，比普通桂皮粉更适合做甜点。',
+        '一定要趁面包微温时抹糖霜，半融化的奶酪糖霜渗入肉桂层最让人幸福！'
+      ]
+    }
+  },
+
+  {
+    id: 'country-boule',
+    name: '脆皮乡村欧包',
+    enName: 'Country Boule',
+    tagline: '高水合气孔 · 蒸汽割包耳',
+    difficulty: 3,
+    difficultyText: '欧包匠艺',
+    estTime: '约 4 分钟体验 · 厨房实操 5 小时',
+    yieldText: '1 个圆润大欧包（约 480g）',
+    accentColor: '#9E6134',
+    softBg: '#F6EDE2',
+    badge: {
+      id: 'badge_boule',
+      name: '石炉麦穗勋章',
+      subtitle: '蒸汽割包 · 欧包大师',
+      ribbonColor: '#9E6134',
+      rimColor: '#E5BE76'
+    },
+    intro: '极简的面粉、水与海盐，以多次折叠唤出轻盈大孔洞，筛雪白面粉、果断划出割包弧线，在 230°C 蒸汽炉火中烤出咔嚓酥脆的焦糖耳朵。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '全麦高水合 · 极简拌匀',
+        shortTitle: '水合',
+        instruction: '倒入高筋粉、全麦粉、清水、酵母与海盐，画圈拌匀至无干粉。',
+        proTip: '纯正乡村欧包零油零糖，73% 高含水量是烤出湿润大孔洞的秘密！',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '220g', color: '#FAF3E3', type: 'powder' },
+          { id: 'wholewheat', name: '全麦面粉', amount: '60g', color: '#D7B996', type: 'powder' },
+          { id: 'water', name: '纯净水', amount: '205g', color: '#E8F4FA', type: 'liquid' },
+          { id: 'yeast', name: '鲜酵母/酵种', amount: '4g', color: '#D7B278', type: 'yeast' },
+          { id: 'salt', name: '粗海盐', amount: '5g', color: '#EBF4F7', type: 'salt' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'stretch-fold',
+        title: '四向拉伸折叠 · 柔建筋网',
+        shortTitle: '折叠',
+        instruction: '从面团四周向中心反复拉起折叠，轻柔建立充满空气感的面筋网络！',
+        proTip: '高含水面团无需暴力搓揉，温柔折叠到 75%–96% 富有弹性与气泡即可。',
+        idealMin: 75,
+        idealMax: 96,
+        overLimit: 105
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '温和主发酵 · 积蓄麦香',
+        shortTitle: '发酵',
+        instruction: '调节至 25°C–27°C 温和发酵，观察面团鼓起饱满气泡，戳洞检验！',
+        proTip: '低温慢发酵能赋予欧包迷人的微酸麦香，温度太高反而失了风味层次。',
+        defaultTemp: 28,
+        minTemp: 18,
+        maxTemp: 40,
+        idealTempMin: 23,
+        idealTempMax: 28,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'boule-round',
+        title: '掌心滚圆 · 拉紧表面张力',
+        shortTitle: '滚圆',
+        instruction: '用手指沿着面团外缘画圈收圆，把表面绷紧成光滑挺立的大圆球！',
+        proTip: '表面张力越紧实，入炉后欧包才会向上高高挺立，而不是摊成扁饼。',
+        needsCore: false
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'dust-score',
+        title: '筛雪白面粉 · 割包划耳朵',
+        shortTitle: '割包',
+        instruction: '先点“筛面粉”铺出雪白底色，再用割包刀沿着弧线虚线果断一刀划开！',
+        proTip: '割包为蒸汽留出释放通道，划完整弧线才能在烤箱里翻出漂亮的“小耳朵”！',
+        needsFlourDust: true,
+        needsScore: true
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '230°C 蒸汽高温石板烤',
+        shortTitle: '烘焙',
+        instruction: '调至 230°C 烘烤约 26 分钟，别忘了打开“蒸汽喷雾”按钮！',
+        proTip: '欧包灵魂组合：225°C–235°C 高温 + 入炉蒸汽！没有蒸汽表皮会立刻结死壳哦。',
+        defaultTemp: 190,
+        defaultTime: 18,
+        minTemp: 150,
+        maxTemp: 255,
+        minTime: 10,
+        maxTime: 40,
+        idealTempMin: 220,
+        idealTempMax: 240,
+        idealTimeMin: 23,
+        idealTimeMax: 30,
+        needsSteam: true
+      }
+    ],
+    guide: {
+      prepTime: '35 分钟（含 3 次折叠）',
+      proofTime: '3.5 小时',
+      bakeSpec: '上下火 230°C · 蒸汽石板 · 26 分钟',
+      ingredients: [
+        { name: '法国 T65 / 高筋面粉', grams: 220, note: '支撑筋度' },
+        { name: '石磨全麦面粉', grams: 60, note: '增添坚果般麦香' },
+        { name: '常温饮用水', grams: 205, note: '73% 高含水量' },
+        { name: '低糖干酵母（或天然酵种 55g）', grams: 4, note: '新手用干酵母更稳妥' },
+        { name: '细海盐', grams: 5, note: '水合 30 分钟后加入更佳' },
+        { name: '黑麦粉/高筋粉（筛粉装饰）', grams: 8, note: '割包前表面薄筛' }
+      ],
+      instructions: [
+        {
+          title: '1. 混合水合（Autolyse）',
+          detail: '将高筋粉、全麦粉与水拌匀至无干粉，盖湿布静置水合 30 分钟，再揉入酵母与海盐。'
+        },
+        {
+          title: '2. 间隔折叠 3 次建立筋度',
+          detail: '每隔 30 分钟手上沾水，从面团上下左右四侧向上提拉并折叠至中心，共折叠 3 轮，面团会变得光滑有弹性且布满气泡。'
+        },
+        {
+          title: '3. 室温慢发与整形滚圆',
+          detail: '25°C 发酵至 2 倍大。倒出轻柔折叠收圆，借案板摩擦力向怀里拉动滚圆，收紧表皮张力后放入撒粉的藤篮，室温再发 45 分钟（或冷藏过夜）。'
+        },
+        {
+          title: '4. 筛粉与 45° 斜角割包',
+          detail: '将面团倒扣在烘焙纸上，表面轻筛一层薄面粉。割包刀倾斜 45° 角，手腕稳而快地划出一道深约 1cm 的弧线。'
+        },
+        {
+          title: '5. 230°C 蒸汽高温烘烤',
+          detail: '烤箱提前连同烘焙石板/铸铁锅预热至 230°C（至少 30 分钟）。入炉瞬间向底层热烤盘浇沸水制造蒸汽，230°C 烤 15 分钟，撤去蒸汽再烤 11 分钟至深焦糖色！'
+        }
+      ],
+      tips: [
+        '没有石板？用带盖铸铁锅效果一样绝！前 15 分钟盖盖锁住水汽，后 12 分钟开盖上色。',
+        '欧包出炉后表皮会发出噼啪的“唱歌声”，务必彻底冷却 1 小时再切片，不然内芯会发黏哦。',
+        '抹上一层微咸发酵黄油或蘸橄榄油黑醋，就是最迷人的法式早餐！'
+      ]
+    }
+  }
+];
+
+function getBreadById(id) {
+  return BREADS.find((b) => b.id === id) || BREADS[0];
+}
+
+function getAllBreads() {
+  return BREADS;
+}
+
+module.exports = {
+  BREADS,
+  getBreadById,
+  getAllBreads
+};
+
+  },
+  "utils/evaluator.js": function(require, module, exports) {
+/**
+ * 烘焙物理与质量评估引擎
+ * 根据用户在每个步骤的真实互动数据，精准判断烘焙成功或具体失败原因
+ */
+
+const { getFailureById } = require('../data/failures');
+
+/**
+ * 评估整次面包制作过程
+ * @param {Object} bread 面包配置
+ * @param {Object} metrics 各步骤采集到的真实指标 { mix, knead, ferment, roll, shape, topping, bake }
+ * @returns {Object} 完整诊断结果
+ */
+function evaluateBake(bread, metrics) {
+  const stageReports = [];
+  const fatalIssues = []; // { priority, failureId, reason, stageName }
+  let totalScore = 0;
+  let stageCount = 0;
+
+  bread.steps.forEach((step) => {
+    const m = metrics[step.id] || {};
+    stageCount += 1;
+
+    if (step.type === 'mix') {
+      const stir = m.stirProgress || 0;
+      const saltOnYeast = !!m.saltOnYeast;
+      let score = 100;
+      let status = 'perfect';
+      let note = '食材比例准确，面团充分水合无干粉。';
+
+      if (stir < 75) {
+        score = Math.max(30, Math.round(stir));
+        status = 'fail';
+        note = `搅拌仅完成 ${Math.round(stir)}%，盆底还残留不少干粉疙瘩。`;
+        fatalIssues.push({
+          priority: 55,
+          failureId: 'under_mixed',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (saltOnYeast) {
+        score = 86;
+        status = 'warn';
+        note = '盐直接接触了酵母，略有抑制发酵活力，下次记得用面粉隔开哦。';
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
+    if (step.type === 'knead') {
+      const val = m.progress || 0;
+      let score = 100;
+      let status = 'perfect';
+      let note = step.mode === 'stretch-fold'
+        ? '四向折叠轻柔均匀，面团光滑充满空气感。'
+        : step.mode === 'smooth'
+          ? '揉至光滑粗膜恰到好处，为后续开酥留足了延展空间。'
+          : '揉出晶莹透光的完美手套膜，拉丝松软预定！';
+
+      if (val < step.idealMin) {
+        const gap = step.idealMin - val;
+        score = Math.max(25, Math.round(75 - gap * 1.1));
+        status = 'fail';
+        note = `面筋仅达到 ${Math.round(val)}%（目标 ${step.idealMin}%–${step.idealMax}%），支撑力不足。`;
+        fatalIssues.push({
+          priority: 82,
+          failureId: 'under_kneaded',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (val > step.overLimit) {
+        score = 38;
+        status = 'fail';
+        note = `揉面程度高达 ${Math.round(val)}%，面团升温过度导致断筋出油！`;
+        fatalIssues.push({
+          priority: 84,
+          failureId: 'over_kneaded',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (val > step.idealMax) {
+        score = 84;
+        status = 'warn';
+        note = `略微多揉了一点点（${Math.round(val)}%），还在安全边界内。`;
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
+    if (step.type === 'ferment') {
+      const temp = m.temp !== undefined ? m.temp : step.defaultTemp;
+      const prog = m.progress || 0;
+      let score = 100;
+      let status = 'perfect';
+      let note = `${temp}°C 发酵至 ${Math.round(prog)}%，戳洞微缩饱满有弹性！`;
+
+      if (step.meltTemp && temp >= step.meltTemp) {
+        score = 30;
+        status = 'fail';
+        note = `醒发温度高达 ${temp}°C（高于黄油熔点 ${step.meltTemp}°C），开酥黄油直接融化流油！`;
+        fatalIssues.push({
+          priority: 92,
+          failureId: 'butter_melted',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (prog < step.idealProgressMin) {
+        score = Math.max(30, Math.round(prog));
+        status = 'fail';
+        note = `仅发酵至 ${Math.round(prog)}%，酵母还没充分产气，体积不够蓬松。`;
+        fatalIssues.push({
+          priority: 80,
+          failureId: 'under_proofed',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (prog > step.idealProgressMax + 6) {
+        score = 35;
+        status = 'fail';
+        note = `发酵过度（${Math.round(prog)}%），面筋被撑破泄气，带着微酸酒味。`;
+        fatalIssues.push({
+          priority: 85,
+          failureId: 'over_proofed',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (temp < step.idealTempMin - 3 || temp > step.idealTempMax + 4) {
+        score = 82;
+        status = 'warn';
+        note = `温度设定 ${temp}°C 偏离推荐区间（${step.idealTempMin}°C–${step.idealTempMax}°C），风味略有折扣。`;
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
+    if (step.type === 'roll') {
+      const val = m.progress || 0;
+      const roughRatio = m.roughRatio || 0;
+      const butterAdded = step.needsButterSlab ? !!m.butterAdded : true;
+      let score = 100;
+      let status = 'perfect';
+      let note = step.mode === 'laminate'
+        ? '片状黄油包覆严密，三折开酥轻柔均匀，27 层层次分明！'
+        : '擀面厚薄均匀、延展舒展，造型基础非常漂亮。';
+
+      if (step.mode === 'laminate' && (!butterAdded || roughRatio > 0.38)) {
+        score = 32;
+        status = 'fail';
+        note = !butterAdded
+          ? '忘记裹入片状黄油就开酥了，完全没有千层酥皮！'
+          : '开酥擀压太猛太急，把娇气的黄油层压破造成混酥漏油！';
+        fatalIssues.push({
+          priority: 90,
+          failureId: 'butter_melted',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (val < step.idealMin) {
+        score = Math.max(40, Math.round(val));
+        status = 'fail';
+        note = `面片只擀到 ${Math.round(val)}%，太厚实不均匀。`;
+        fatalIssues.push({
+          priority: 65,
+          failureId: 'under_rolled',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (val > step.overLimit) {
+        score = 52;
+        status = 'warn';
+        note = '擀得略微偏薄，边缘有一点点回缩，下次见好就收哦。';
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
+    if (step.type === 'shape') {
+      const val = m.progress || 0;
+      const coreAdded = step.needsCore ? !!m.coreAdded : true;
+      let score = 100;
+      let status = 'perfect';
+      let note = '手法利落收口紧实，面团轮廓圆润可爱！';
+
+      if (step.needsCore && !coreAdded) {
+        score = 55;
+        status = 'warn';
+        note = '忘了包入有盐黄油棒！虽然能烤熟，但少了海盐卷灵魂的酥脆黄油底。';
+        fatalIssues.push({
+          priority: 60,
+          failureId: 'poor_shaping',
+          reason: '海盐卷忘记包入核心黄油条，少了灵魂风味与造型支撑。',
+          stageName: step.shortTitle
+        });
+      } else if (val < 78) {
+        score = Math.max(38, Math.round(val));
+        status = 'fail';
+        note = `整形仅完成 ${Math.round(val)}%，收口松散，入炉膨胀后会散开变形。`;
+        fatalIssues.push({
+          priority: 72,
+          failureId: 'poor_shaping',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
+    if (step.type === 'topping') {
+      let score = 100;
+      let status = 'perfect';
+      let note = '表面点缀恰到好处，颜值与风味双双在线！';
+
+      if (step.mode === 'water-salt') {
+        const count = m.saltCount || 0;
+        const sprayed = !!m.sprayed;
+        if (count >= step.tooManyCount) {
+          score = 35;
+          status = 'fail';
+          note = `撒了足足 ${count} 粒粗海盐，直接变成海盐刺客，咸到灵魂出窍！`;
+          fatalIssues.push({
+            priority: 78,
+            failureId: 'too_much_topping',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else if (!sprayed || count < step.idealMinCount) {
+          score = 84;
+          status = 'warn';
+          note = !sprayed
+            ? '忘了喷水雾，表皮脆度略打折扣，下次别漏掉哦。'
+            : `海盐只撒了 ${count} 粒，味道偏清淡了一点点。`;
+        } else {
+          note = `轻喷水雾并撒上 ${count} 粒海盐，咸香提味刚刚好！`;
+        }
+      } else if (step.mode === 'egg-wash' || step.mode === 'cinnamon-spread') {
+        const val = m.progress || 0;
+        if (val > step.overLimit) {
+          score = 40;
+          status = 'fail';
+          note = step.mode === 'egg-wash'
+            ? '蛋液刷得太厚积在缝隙里，烘烤时把酥层粘住且局部发焦！'
+            : '肉桂红糖堆得太厚啦，甜度爆表且底部糖浆焦糊！';
+          fatalIssues.push({
+            priority: 76,
+            failureId: 'too_much_topping',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else if (val < step.idealMin) {
+          score = 78;
+          status = 'warn';
+          note = step.mode === 'egg-wash'
+            ? '蛋液刷得不够均匀，表皮光泽稍显斑驳。'
+            : '肉桂红糖抹得偏少，螺旋香甜感略有不足。';
+        }
+      } else if (step.mode === 'dust-score') {
+        const dusted = !!m.dusted;
+        const scoreVal = m.scoreProgress || 0;
+        if (scoreVal < 72) {
+          score = 36;
+          status = 'fail';
+          note = '割包刀口太浅或未完成，烘烤时内部蒸汽无处释放，把面包侧面炸裂！';
+          fatalIssues.push({
+            priority: 88,
+            failureId: 'no_score_burst',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else if (!dusted) {
+          score = 85;
+          status = 'warn';
+          note = '割包耳朵很漂亮，只是忘了筛雪白面粉，纹路对比度稍弱。';
+        } else {
+          note = '雪白粉底配上利落斜切割口，坐等完美欧包耳朵绽放！';
+        }
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
+    if (step.type === 'bake') {
+      const temp = m.temp !== undefined ? m.temp : step.defaultTemp;
+      const time = m.time !== undefined ? m.time : step.defaultTime;
+      const steamOn = !!m.steamOn;
+      let score = 100;
+      let status = 'perfect';
+      let note = `${temp}°C 烘烤 ${time} 分钟${step.needsSteam ? '（含蒸汽）' : ''}，上色金黄酥香完美出炉！`;
+
+      const tempTooHigh = temp > step.idealTempMax;
+      const tempWayTooHigh = temp > step.idealTempMax + 15;
+      const tempTooLow = temp < step.idealTempMin;
+      const timeTooLong = time > step.idealTimeMax;
+      const timeTooShort = time < step.idealTimeMin;
+
+      // 计算综合热负荷偏差
+      const idealMidTemp = (step.idealTempMin + step.idealTempMax) / 2;
+      const idealMidTime = (step.idealTimeMin + step.idealTimeMax) / 2;
+      const heatRatio = (temp / idealMidTemp) * (time / idealMidTime);
+
+      if (tempWayTooHigh && timeTooShort) {
+        score = 28;
+        status = 'fail';
+        note = `设定 ${temp}°C 猛火却只烤了 ${time} 分钟，直接烤成外焦里生！`;
+        fatalIssues.push({
+          priority: 100,
+          failureId: 'burnt_outside_raw_inside',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if ((tempTooHigh && time >= step.idealTimeMin) || (timeTooLong && temp >= step.idealTempMin) || heatRatio > 1.28) {
+        score = 22;
+        status = 'fail';
+        note = `${temp}°C 烤了 ${time} 分钟（推荐 ${step.idealTempMin}–${step.idealTempMax}°C / ${step.idealTimeMin}–${step.idealTimeMax} 分钟），表面焦黑成炭！`;
+        fatalIssues.push({
+          priority: 100,
+          failureId: 'burnt',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (tempTooLow || timeTooShort || heatRatio < 0.78) {
+        score = 32;
+        status = 'fail';
+        note = `${temp}°C 仅烤 ${time} 分钟（推荐 ${step.idealTempMin}–${step.idealTempMax}°C / ${step.idealTimeMin}–${step.idealTimeMax} 分钟），火候不够导致苍白夹生！`;
+        fatalIssues.push({
+          priority: 98,
+          failureId: 'undercooked',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (step.needsSteam && !steamOn) {
+        score = 45;
+        status = 'fail';
+        note = '烤欧包忘记开启蒸汽喷雾，表皮过早结硬壳无法充分膨胀！';
+        fatalIssues.push({
+          priority: 89,
+          failureId: 'no_steam_dry',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+  });
+
+  const avgScore = stageCount > 0 ? Math.round(totalScore / stageCount) : 0;
+
+  // 如果存在致命错误，按优先级选取最主要翻车原因
+  if (fatalIssues.length > 0) {
+    fatalIssues.sort((a, b) => b.priority - a.priority);
+    const primary = fatalIssues[0];
+    const failure = getFailureById(primary.failureId);
+    return {
+      success: false,
+      perfect: false,
+      breadId: bread.id,
+      breadName: bread.name,
+      score: Math.min(68, avgScore),
+      stars: avgScore >= 55 ? 2 : 1,
+      failureId: failure.id,
+      failure,
+      primaryReason: primary.reason,
+      stageReports,
+      headline: `哎呀！烤出了「${failure.title}」`,
+      subline: primary.reason
+    };
+  }
+
+  // 无致命错误：成功出炉！
+  const perfect = avgScore >= 88;
+  return {
+    success: true,
+    perfect,
+    breadId: bread.id,
+    breadName: bread.name,
+    score: avgScore,
+    stars: perfect ? 3 : 2,
+    failureId: null,
+    failure: null,
+    primaryReason: '',
+    stageReports,
+    headline: perfect ? `完美出炉！${bread.name}` : `香喷喷出炉！${bread.name}`,
+    subline: perfect
+      ? '每一个步骤都拿捏得恰到好处，整间小馆都弥漫着幸福麦香！'
+      : '整体非常成功，还有一两个小细节稍加打磨就能冲刺满分哦！'
+  };
+}
+
+module.exports = {
+  evaluateBake
+};
+
+  },
+  "utils/renderer.js": function(require, module, exports) {
+/**
+ * 麦香小馆 · Canvas 2D 写实手作烘焙渲染引擎
+ * 以柔和暖光与真实食材肌理（面粉颗粒、砂糖结晶、酵母粒、黄油块、蛋黄光泽、陶盆釉面、橡木案板与美拉德焦糖烤色）
+ * 呈现兼具真实美食质感与精致可爱氛围的手作烘焙体验。
+ */
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+function lerp(a, b, t) {
+  return a + (b - a) * Math.max(0, Math.min(1, t));
+}
+
+function lerpColor(hexA, hexB, t) {
+  const clamped = Math.max(0, Math.min(1, t));
+  const a = parseInt(hexA.slice(1), 16);
+  const b = parseInt(hexB.slice(1), 16);
+  const r = Math.round(((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * clamped);
+  const g = Math.round(((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * clamped);
+  const bl = Math.round((a & 255) + ((b & 255) - (a & 255)) * clamped);
+  return `rgb(${r},${g},${bl})`;
+}
+
+/** 确定性伪随机数（确保食材颗粒在 60fps 渲染中稳定不闪烁） */
+function seededRand(seed) {
+  const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+/** 绘制柔和的翻车情绪小表情（仅用于喜剧翻车贴纸，避免生面团/真实食材过于低幼） */
+function drawCuteFace(ctx, x, y, scale, mood = 'happy') {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+
+  const ink = mood === 'burnt' ? 'rgba(248, 238, 228, 0.92)' : 'rgba(74, 46, 27, 0.82)';
+
+  if (mood === 'burnt' || mood === 'dizzy') {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.1;
+    ctx.lineCap = 'round';
+    [-11, 11].forEach((ex) => {
+      ctx.beginPath();
+      ctx.moveTo(ex - 3.5, -4);
+      ctx.lineTo(ex + 3.5, 3);
+      ctx.moveTo(ex + 3.5, -4);
+      ctx.lineTo(ex - 3.5, 3);
+      ctx.stroke();
+    });
+    ctx.beginPath();
+    ctx.moveTo(-6, 8);
+    ctx.quadraticCurveTo(-2.5, 5, 0, 8);
+    ctx.quadraticCurveTo(2.5, 11, 6, 8);
+    ctx.stroke();
+  } else if (mood === 'sad') {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.1;
+    ctx.lineCap = 'round';
+    [-11, 11].forEach((ex) => {
+      ctx.beginPath();
+      ctx.moveTo(ex - 3.5, -2.5);
+      ctx.lineTo(ex + 3.5, -2.5);
+      ctx.moveTo(ex, -2.5);
+      ctx.lineTo(ex, 3.5);
+      ctx.stroke();
+    });
+    ctx.beginPath();
+    ctx.arc(0, 10, 4, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.stroke();
+  } else if (mood === 'pucker') {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-14, -4);
+    ctx.lineTo(-8, -0.5);
+    ctx.lineTo(-14, 3);
+    ctx.moveTo(14, -4);
+    ctx.lineTo(8, -0.5);
+    ctx.lineTo(14, 3);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 7, 2.8, 0, Math.PI * 2);
+    ctx.stroke();
+  } else if (mood === 'sleepy') {
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    ctx.arc(-10, -1, 2.5, 0, Math.PI * 2);
+    ctx.arc(10, -1, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.9;
+    ctx.beginPath();
+    ctx.moveTo(-4.5, 6.5);
+    ctx.lineTo(4.5, 6.5);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** 细腻热气 */
+function drawSteam(ctx, cx, cy, scale, t, color = 'rgba(255, 250, 242, 0.65)') {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = 'round';
+  [-22, -2, 18].forEach((ox, idx) => {
+    const phase = (t * 1.35 + idx * 0.85) % 2.2;
+    const alpha = Math.sin((phase / 2.2) * Math.PI) * 0.65;
+    ctx.globalAlpha = Math.max(0, alpha);
+    const dy = -phase * 13;
+    ctx.beginPath();
+    ctx.moveTo(ox, dy);
+    ctx.bezierCurveTo(ox - 5, dy - 9, ox + 6, dy - 18, ox - 1, dy - 28);
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
+/**
+ * 绘制 4 款招牌面包的真实美拉德烘焙质感插画
+ * @param {number} brownness 0=生面团, 1=完美金棕, 1.45=炭黑
+ */
+function drawBreadIcon(ctx, cx, cy, scale, breadId, options = {}) {
+  const {
+    brownness = 1,
+    steam = false,
+    t = 0,
+    frosting = true,
+    showToppings = true
+  } = options;
+
+  function crustTone(rawHex, goldHex, burntHex = '#231A17') {
+    if (brownness <= 1) return lerpColor(rawHex, goldHex, brownness);
+    return lerpColor(goldHex, burntHex, (brownness - 1) * 2.15);
+  }
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  // 真实双层柔光投影（环境光遮蔽 + 桌面漫反射影）
+  ctx.fillStyle = 'rgba(92, 54, 24, 0.16)';
+  ctx.beginPath();
+  ctx.ellipse(2, 36, 62, 13, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(72, 40, 18, 0.12)';
+  ctx.beginPath();
+  ctx.ellipse(0, 32, 46, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (breadId === 'shio-pan') {
+    // 日式海盐卷：真实焦脆黄油底裙边 + 立体层叠卷纹 + 光泽烘烤过渡 + 晶莹片状马尔顿海盐
+    const mainCol = crustTone('#F6E9D0', '#DF9240');
+    const deepCol = crustTone('#D9C39E', '#9C5117');
+    const hiCol = crustTone('#FFF9EC', '#F9CF7A');
+    const seamCol = crustTone('#E2CCA6', '#B3621E');
+
+    // 底部被黄油煎脆的深琥珀色裙边（生面团未烘烤时不显示焦脆裙边）
+    if (brownness > 0.3) {
+      const skirtGrad = ctx.createLinearGradient(0, 12, 0, 34);
+      skirtGrad.addColorStop(0, crustTone('#EAD6B0', '#C66E1D'));
+      skirtGrad.addColorStop(1, crustTone('#D3B98E', '#8F4410'));
+      ctx.fillStyle = skirtGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 21, 55, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 绘制从两侧向中央叠加的 5 个立体面卷
+    const segments = [
+      { x: -42, y: 11, rx: 16, ry: 12, rot: -0.32 },
+      { x: 42, y: 11, rx: 16, ry: 12, rot: 0.32 },
+      { x: -24, y: 4, rx: 23, ry: 20, rot: -0.16 },
+      { x: 24, y: 4, rx: 23, ry: 20, rot: 0.16 },
+      { x: 0, y: -1, rx: 30, ry: 27, rot: 0 }
+    ];
+
+    segments.forEach((seg, idx) => {
+      ctx.save();
+      ctx.translate(seg.x, seg.y);
+      ctx.rotate(seg.rot);
+      const g = ctx.createRadialGradient(-seg.rx * 0.25, -seg.ry * 0.38, 2, 0, 3, seg.rx * 1.2);
+      g.addColorStop(0, hiCol);
+      g.addColorStop(0.55, mainCol);
+      g.addColorStop(1, deepCol);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, seg.rx, seg.ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 细腻卷缝暗影线
+      ctx.strokeStyle = seamCol;
+      ctx.lineWidth = idx === 4 ? 1.8 : 1.4;
+      ctx.stroke();
+
+      // 烘焙油光高光带
+      ctx.fillStyle = `rgba(255, 250, 236, ${brownness > 1.2 ? 0.08 : 0.34})`;
+      ctx.beginPath();
+      ctx.ellipse(-seg.rx * 0.18, -seg.ry * 0.45, seg.rx * 0.42, seg.ry * 0.18, -0.18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // 真实烘焙微焦斑点纹理（仅烘烤上色后出现）
+    if (brownness > 0.32) {
+      for (let i = 0; i < 24; i++) {
+        const a = seededRand(i * 3.1) * Math.PI * 2;
+        const dist = seededRand(i * 7.7) * 42;
+        ctx.fillStyle = `rgba(115, 55, 14, ${(0.06 + seededRand(i) * 0.08) * Math.min(1, brownness)})`;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * dist, Math.sin(a) * dist * 0.45, 0.9 + seededRand(i + 2) * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 晶莹半透明马尔顿片状海盐结晶（撒盐步之前不提前画！）
+    if (showToppings && brownness > 0.25) {
+      const salts = [
+        { x: -12, y: -15, s: 4.1, rot: 0.4 },
+        { x: 4, y: -19, s: 4.6, rot: -0.3 },
+        { x: 16, y: -10, s: 3.6, rot: 0.9 },
+        { x: -24, y: -5, s: 3.2, rot: -0.7 },
+        { x: 24, y: -2, s: 3.0, rot: 0.2 },
+        { x: -2, y: -7, s: 3.3, rot: 0.5 }
+      ];
+      salts.forEach((s) => {
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.rot);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.beginPath();
+        ctx.moveTo(0, -s.s);
+        ctx.lineTo(s.s * 0.85, 0);
+        ctx.lineTo(0, s.s * 0.72);
+        ctx.lineTo(-s.s * 0.85, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = 'rgba(205, 222, 232, 0.5)';
+        ctx.beginPath();
+        ctx.moveTo(0, -s.s);
+        ctx.lineTo(s.s * 0.85, 0);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+  } else if (breadId === 'croissant') {
+    // 法式牛角可颂：27层酥皮层次 + 蛋液琉璃琥珀光泽 + 细碎酥皮屑
+    const mainCol = crustTone('#F7E8C9', '#D57D2A');
+    const deepCol = crustTone('#D8BE93', '#8E3F0D');
+    const hiCol = crustTone('#FFF9EC', '#F9CA6A');
+    const flakeCol = crustTone('#EFE0BE', '#F2B85B');
+
+    // 左弯角与右弯角
+    [-1, 1].forEach((dir) => {
+      ctx.save();
+      ctx.scale(dir, 1);
+      const tipGrad = ctx.createLinearGradient(24, -4, 54, 30);
+      tipGrad.addColorStop(0, mainCol);
+      tipGrad.addColorStop(1, deepCol);
+      ctx.fillStyle = tipGrad;
+      ctx.beginPath();
+      ctx.moveTo(36, 1);
+      ctx.bezierCurveTo(58, 12, 60, 28, 44, 31);
+      ctx.bezierCurveTo(30, 32, 24, 18, 22, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = deepCol;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // 次层弯瓣
+      const midGrad = ctx.createRadialGradient(22, -6, 3, 27, 4, 24);
+      midGrad.addColorStop(0, hiCol);
+      midGrad.addColorStop(0.55, mainCol);
+      midGrad.addColorStop(1, deepCol);
+      ctx.fillStyle = midGrad;
+      ctx.beginPath();
+      ctx.ellipse(26, 3, 21, 18, 0.42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 酥皮分层边线
+      ctx.strokeStyle = flakeCol;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.arc(24, 4, 14, -0.5, 1.3);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // 中央高耸饱满酥脊
+    const centerGrad = ctx.createRadialGradient(-8, -16, 4, 0, 2, 34);
+    centerGrad.addColorStop(0, hiCol);
+    centerGrad.addColorStop(0.52, mainCol);
+    centerGrad.addColorStop(1, deepCol);
+    ctx.fillStyle = centerGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, -3, 27, 29, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // 真实蛋液高光与千层起酥纹
+    ctx.strokeStyle = `rgba(255, 244, 214, ${brownness > 1.2 ? 0.1 : 0.62})`;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(-5, -13, 14, Math.PI * 1.08, Math.PI * 1.62);
+    ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(2, -6, 19, Math.PI * 1.15, Math.PI * 1.52);
+    ctx.stroke();
+
+    // 盘边几粒金黄酥皮碎屑
+    if (brownness > 0.7 && brownness < 1.25) {
+      ctx.fillStyle = flakeCol;
+      [[-42, 33, 2.2], [-34, 36, 1.5], [38, 34, 2.0], [46, 31, 1.4]].forEach(([fx, fy, fr]) => {
+        ctx.beginPath();
+        ctx.ellipse(fx, fy, fr * 1.3, fr * 0.7, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+  } else if (breadId === 'cinnamon-roll') {
+    // 焦糖肉桂卷：温润焦糖面身 + 浓郁肉桂黑糖深层漩涡 + 光泽厚奶酪糖霜流心
+    const mainCol = crustTone('#F5E6CA', '#CC7D3B');
+    const deepCol = crustTone('#D5B990', '#844118');
+    const hiCol = crustTone('#FFF8EB', '#EAA761');
+    const swirlCol = crustTone('#9B643D', '#5B280D');
+
+    // 圆润厚切侧面
+    const bodyGrad = ctx.createLinearGradient(-46, 0, 46, 0);
+    bodyGrad.addColorStop(0, deepCol);
+    bodyGrad.addColorStop(0.28, hiCol);
+    bodyGrad.addColorStop(0.75, mainCol);
+    bodyGrad.addColorStop(1, deepCol);
+    ctx.fillStyle = bodyGrad;
+    roundRectPath(ctx, -45, -20, 90, 50, 22);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // 顶部烘焙椭圆切面
+    const topGrad = ctx.createRadialGradient(-10, -20, 4, 0, -14, 46);
+    topGrad.addColorStop(0, hiCol);
+    topGrad.addColorStop(0.7, mainCol);
+    topGrad.addColorStop(1, deepCol);
+    ctx.fillStyle = topGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, -14, 44, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 浓郁焦糖肉桂黑糖螺旋
+    ctx.strokeStyle = swirlCol;
+    ctx.lineWidth = 4.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let a = 0; a < Math.PI * 4.6; a += 0.14) {
+      const ratio = a / (Math.PI * 4.6);
+      const px = Math.cos(a) * ratio * 35;
+      const py = -14 + Math.sin(a) * ratio * 15.5;
+      if (a === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // 肉桂糖光泽微粒
+    ctx.strokeStyle = 'rgba(218, 146, 80, 0.45)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let a = 0.2; a < Math.PI * 4.3; a += 0.2) {
+      const ratio = a / (Math.PI * 4.6);
+      const px = Math.cos(a) * ratio * 35;
+      const py = -15 + Math.sin(a) * ratio * 15.5;
+      if (a === 0.2) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // 丝滑厚实奶油奶酪糖霜流心
+    if (frosting && brownness > 0.7 && brownness < 1.25) {
+      const iceGrad = ctx.createLinearGradient(0, -32, 0, 18);
+      iceGrad.addColorStop(0, '#FFFFFF');
+      iceGrad.addColorStop(1, '#F7EEDB');
+      ctx.fillStyle = iceGrad;
+      ctx.beginPath();
+      ctx.moveTo(-36, -16);
+      ctx.bezierCurveTo(-18, -32, 18, -32, 36, -16);
+      ctx.bezierCurveTo(40, -6, 30, -2, 26, 11);
+      ctx.bezierCurveTo(23, 19, 14, 17, 13, 4);
+      ctx.bezierCurveTo(10, -4, 3, 0, -1, 13);
+      ctx.bezierCurveTo(-5, 22, -14, 18, -14, 5);
+      ctx.bezierCurveTo(-17, -4, -26, 0, -28, 10);
+      ctx.bezierCurveTo(-34, 15, -42, 4, -36, -16);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(219, 198, 170, 0.7)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // 糖霜湿润反光
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      ctx.ellipse(-10, -22, 14, 3.8, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else {
+    // 脆皮乡村欧包 (country-boule)：自然石炉烤色 + 真实面粉雾 + 霸气焦脆割包耳朵 + 表皮气泡
+    const mainCol = crustTone('#EFE2CC', '#B3622A');
+    const deepCol = crustTone('#CCB696', '#6B300E');
+    const hiCol = crustTone('#FAF3E4', '#DE934E');
+
+    const grad = ctx.createRadialGradient(-14, -18, 6, 0, 2, 56);
+    grad.addColorStop(0, hiCol);
+    grad.addColorStop(0.62, mainCol);
+    grad.addColorStop(1, deepCol);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 52, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    // 真实发酵脆壳微气泡纹理
+    for (let i = 0; i < 32; i++) {
+      const a = seededRand(i * 4.3) * Math.PI * 2;
+      const r = seededRand(i * 9.1) * 44;
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 236, 200, 0.14)' : 'rgba(84, 36, 10, 0.12)';
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * r, 4 + Math.sin(a) * r * 0.6, 1 + seededRand(i + 5) * 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 自然筛粉雾感（细密粉粒而非色块）
+    const flourGrad = ctx.createRadialGradient(-4, -4, 4, 0, 0, 44);
+    flourGrad.addColorStop(0, 'rgba(255, 252, 245, 0.56)');
+    flourGrad.addColorStop(0.65, 'rgba(255, 250, 240, 0.24)');
+    flourGrad.addColorStop(1, 'rgba(255, 250, 240, 0)');
+    ctx.fillStyle = flourGrad;
+    ctx.beginPath();
+    ctx.ellipse(-2, -2, 44, 24, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 割包裂口内部焦糖柔嫩芯
+    const slashGrad = ctx.createLinearGradient(0, -24, 0, -4);
+    slashGrad.addColorStop(0, crustTone('#FFF6E3', '#F5CF8B'));
+    slashGrad.addColorStop(1, crustTone('#EAD6B4', '#D69545'));
+    ctx.fillStyle = slashGrad;
+    ctx.beginPath();
+    ctx.moveTo(-30, -8);
+    ctx.quadraticCurveTo(0, -28, 30, -6);
+    ctx.quadraticCurveTo(0, -4, -30, -8);
+    ctx.closePath();
+    ctx.fill();
+
+    // 翘起的焦脆割包“小耳朵”边沿
+    ctx.strokeStyle = crustTone('#C9AF88', '#5E2608');
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-30, -8);
+    ctx.quadraticCurveTo(0, -29, 30, -6);
+    ctx.stroke();
+
+    // 精致麦穗划纹
+    ctx.strokeStyle = 'rgba(255, 248, 236, 0.72)';
+    ctx.lineWidth = 1.6;
+    [-16, -2, 12].forEach((ox) => {
+      ctx.beginPath();
+      ctx.moveTo(ox - 4, 8);
+      ctx.lineTo(ox + 3, 14);
+      ctx.stroke();
+    });
+  }
+
+  ctx.restore();
+
+  if (steam) {
+    drawSteam(ctx, cx, cy - 36 * scale, scale, t);
+  }
+}
+
+/**
+ * 绘制翻车面包的写实喜剧插画（保留幽默感与高辨识度）
+ */
+function drawFailedBread(ctx, cx, cy, scale, breadId, failureArtType, t = 0) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  if (failureArtType === 'burnt') {
+    drawBreadIcon(ctx, 0, 4, 1, breadId, { brownness: 1.5, frosting: false });
+    drawCuteFace(ctx, 0, 6, 0.82, 'burnt');
+    drawSteam(ctx, 0, -34, 1.05, t, 'rgba(95, 92, 92, 0.58)');
+  } else if (failureArtType === 'undercooked') {
+    const shake = Math.sin(t * 11) * 1.4;
+    drawBreadIcon(ctx, shake, 4, 0.96, breadId, { brownness: 0.06, frosting: false });
+    drawCuteFace(ctx, shake, 6, 0.8, 'sleepy');
+  } else if (failureArtType === 'brick') {
+    ctx.fillStyle = 'rgba(90, 52, 24, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(2, 34, 58, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const g = ctx.createLinearGradient(0, -24, 0, 32);
+    g.addColorStop(0, '#C78A56');
+    g.addColorStop(1, '#8D5226');
+    ctx.fillStyle = g;
+    ctx.strokeStyle = '#6B3A16';
+    ctx.lineWidth = 2;
+    roundRectPath(ctx, -48, -18, 96, 48, 7);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#D69A67';
+    roundRectPath(ctx, -45, -24, 90, 12, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = '#5E3010';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(24, -18);
+    ctx.lineTo(18, -5);
+    ctx.lineTo(26, 4);
+    ctx.stroke();
+    drawCuteFace(ctx, 0, 7, 0.8, 'pucker');
+  } else if (failureArtType === 'flat') {
+    ctx.fillStyle = 'rgba(95, 56, 26, 0.16)';
+    ctx.beginPath();
+    ctx.ellipse(0, 26, 66, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const g = ctx.createRadialGradient(-10, 6, 4, 0, 14, 62);
+    g.addColorStop(0, '#E8B372');
+    g.addColorStop(1, '#A96B32');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(0, 14, 62, 17, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#8C5220';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    drawCuteFace(ctx, 0, 14, 0.74, 'sad');
+  } else if (failureArtType === 'oily') {
+    // 逼真渗出油洼
+    const oilGrad = ctx.createRadialGradient(0, 24, 10, 0, 24, 70);
+    oilGrad.addColorStop(0, 'rgba(242, 188, 42, 0.82)');
+    oilGrad.addColorStop(1, 'rgba(247, 212, 92, 0.35)');
+    ctx.fillStyle = oilGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, 24, 68, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 250, 215, 0.75)';
+    ctx.beginPath();
+    ctx.ellipse(-28, 28, 12, 3.2, 0, 0, Math.PI * 2);
+    ctx.ellipse(30, 21, 9, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const g = ctx.createRadialGradient(-8, 2, 4, 0, 10, 48);
+    g.addColorStop(0, '#DFA052');
+    g.addColorStop(1, '#9E5C20');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(0, 10, 46, 19, 0, 0, Math.PI * 2);
+    ctx.fill();
+    drawCuteFace(ctx, 0, 10, 0.76, 'sad');
+  } else if (failureArtType === 'burst') {
+    drawBreadIcon(ctx, 0, 6, 0.96, 'country-boule', { brownness: 0.95 });
+    ctx.fillStyle = '#F7E7C0';
+    ctx.strokeStyle = '#6E3210';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(26, -6);
+    ctx.lineTo(54, -18);
+    ctx.lineTo(44, 0);
+    ctx.lineTo(58, 12);
+    ctx.lineTo(30, 18);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    drawCuteFace(ctx, -6, 12, 0.8, 'dizzy');
+  } else if (failureArtType === 'salty') {
+    drawBreadIcon(ctx, 0, 6, 0.96, breadId, { brownness: 0.95, frosting: false });
+    for (let i = 0; i < 20; i++) {
+      const a = seededRand(i * 5.2) * Math.PI * 2;
+      const rx = Math.cos(a) * seededRand(i * 2.1) * 34;
+      const ry = -14 + Math.sin(a) * seededRand(i * 3.7) * 14;
+      ctx.fillStyle = breadId === 'cinnamon-roll' ? '#653010' : 'rgba(255,255,255,0.95)';
+      ctx.strokeStyle = 'rgba(180,198,210,0.8)';
+      ctx.lineWidth = 1;
+      roundRectPath(ctx, rx - 4, ry - 4, 8, 8, 1.5);
+      ctx.fill();
+      ctx.stroke();
+    }
+    drawCuteFace(ctx, 0, 8, 0.78, 'pucker');
+  } else if (failureArtType === 'cracked') {
+    drawBreadIcon(ctx, 0, 6, 0.96, breadId, { brownness: 1.05, frosting: false });
+    ctx.strokeStyle = '#532911';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-22, -16);
+    ctx.lineTo(-10, -4);
+    ctx.lineTo(-16, 6);
+    ctx.moveTo(18, -14);
+    ctx.lineTo(10, -2);
+    ctx.stroke();
+    drawCuteFace(ctx, 0, 8, 0.76, 'sad');
+  } else {
+    ctx.fillStyle = 'rgba(95, 56, 26, 0.15)';
+    ctx.beginPath();
+    ctx.ellipse(0, 32, 42, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const g = ctx.createRadialGradient(-8, -6, 4, 0, 6, 44);
+    g.addColorStop(0, '#E3AB68');
+    g.addColorStop(1, '#9E622B');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(-36, 18);
+    ctx.bezierCurveTo(-48, -10, -18, -28, 2, -14);
+    ctx.bezierCurveTo(22, -26, 46, -2, 34, 18);
+    ctx.bezierCurveTo(18, 28, -18, 28, -36, 18);
+    ctx.closePath();
+    ctx.fill();
+    drawCuteFace(ctx, 0, 5, 0.76, 'sad');
+  }
+
+  ctx.restore();
+}
+
+/**
+ * 绘制精致珐琅勋章
+ */
+function drawBadge(ctx, cx, cy, radius, bread, unlocked = true, t = 0) {
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  const ribbonColor = unlocked ? bread.badge.ribbonColor : '#CFC3B4';
+  const rimOuter = unlocked ? '#EAB844' : '#D9CFC2';
+  const rimInner = unlocked ? '#FCE7A2' : '#EFE7DC';
+  const faceBg = unlocked ? '#FFFDF6' : '#F3ECE2';
+
+  // 丝带燕尾
+  ctx.fillStyle = ribbonColor;
+  ctx.strokeStyle = unlocked ? '#864A1B' : '#B5A897';
+  ctx.lineWidth = 1.8;
+  [-1, 1].forEach((dir) => {
+    ctx.save();
+    ctx.scale(dir, 1);
+    ctx.beginPath();
+    ctx.moveTo(radius * 0.45, radius * 0.55);
+    ctx.lineTo(radius * 0.65, radius * 1.28);
+    ctx.lineTo(radius * 0.3, radius * 1.08);
+    ctx.lineTo(radius * 0.08, radius * 1.28);
+    ctx.lineTo(radius * 0.05, radius * 0.65);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // 金色花瓣徽章外框
+  const scallops = 16;
+  ctx.fillStyle = rimOuter;
+  ctx.strokeStyle = unlocked ? '#AF6E18' : '#B6A898';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= scallops * 4; i++) {
+    const a = (i / (scallops * 4)) * Math.PI * 2;
+    const r = radius * (0.94 + 0.07 * Math.sin(a * scallops));
+    const px = Math.cos(a) * r;
+    const py = Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = rimInner;
+  ctx.beginPath();
+  ctx.arc(0, 0, radius * 0.82, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = faceBg;
+  ctx.strokeStyle = unlocked ? '#D49430' : '#C9BEB0';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.arc(0, 0, radius * 0.72, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (unlocked) {
+    drawBreadIcon(ctx, 0, 4, (radius / 58) * 0.6, bread.id, {
+      brownness: 1,
+      steam: false
+    });
+    const pulse = 0.65 + 0.35 * Math.sin(t * 3.5);
+    ctx.fillStyle = `rgba(255, 224, 115, ${pulse})`;
+    drawStar(ctx, -radius * 0.58, -radius * 0.56, 6.5, 2.8);
+    drawStar(ctx, radius * 0.6, -radius * 0.44, 5, 2.2);
+  } else {
+    ctx.fillStyle = '#C2B4A3';
+    ctx.font = `bold ${Math.round(radius * 0.6)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('?', 0, 2);
+  }
+
+  ctx.restore();
+}
+
+function drawStar(ctx, x, y, outerR, innerR) {
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const a = (i * Math.PI) / 4;
+    const px = x + Math.cos(a) * r;
+    const py = y + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+
+/** 真实暖光橡木烘焙台面与枫木大案板 */
+function drawBakeryTable(ctx, w, h, withBoard = true) {
+  // 温暖奶油白橡木台面基底
+  const bgGrad = ctx.createRadialGradient(w * 0.25, h * 0.15, 20, w * 0.5, h * 0.5, w * 0.85);
+  bgGrad.addColorStop(0, '#FBF3E7');
+  bgGrad.addColorStop(0.65, '#F0DFC8');
+  bgGrad.addColorStop(1, '#E2CAA9');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  // 细腻自然木纹线条
+  ctx.strokeStyle = 'rgba(154, 108, 64, 0.08)';
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < 16; i++) {
+    const y = (h / 16) * i + 4;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.bezierCurveTo(
+      w * 0.3,
+      y + (seededRand(i * 2.1) - 0.5) * 8,
+      w * 0.7,
+      y + (seededRand(i * 4.7) - 0.5) * 8,
+      w,
+      y
+    );
+    ctx.stroke();
+  }
+
+  if (withBoard) {
+    const padX = 16;
+    const padY = 14;
+    const bw = w - padX * 2;
+    const bh = h - padY * 2;
+
+    // 真实多层木板投影
+    ctx.fillStyle = 'rgba(105, 62, 26, 0.16)';
+    roundRectPath(ctx, padX + 2, padY + 7, bw, bh, 20);
+    ctx.fill();
+
+    // 温润实木烘焙案板
+    const woodGrad = ctx.createLinearGradient(padX, padY, padX + bw, padY + bh);
+    woodGrad.addColorStop(0, '#F4E2C6');
+    woodGrad.addColorStop(0.5, '#E9CEAA');
+    woodGrad.addColorStop(1, '#DDBB8E');
+    ctx.fillStyle = woodGrad;
+    roundRectPath(ctx, padX, padY, bw, bh, 20);
+    ctx.fill();
+
+    // 案板顶部斜切高光边
+    ctx.strokeStyle = 'rgba(255, 248, 236, 0.7)';
+    ctx.lineWidth = 2;
+    roundRectPath(ctx, padX + 1, padY + 1, bw - 2, bh - 2, 19);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(166, 117, 66, 0.45)';
+    ctx.lineWidth = 1.5;
+    roundRectPath(ctx, padX, padY, bw, bh, 20);
+    ctx.stroke();
+
+    // 案板木纹
+    ctx.strokeStyle = 'rgba(150, 102, 54, 0.11)';
+    ctx.lineWidth = 1.3;
+    for (let i = 0; i < 9; i++) {
+      const ly = padY + 20 + i * ((bh - 40) / 8);
+      ctx.beginPath();
+      ctx.moveTo(padX + 12, ly);
+      ctx.bezierCurveTo(w * 0.32, ly - 4, w * 0.68, ly + 4, padX + bw - 12, ly);
+      ctx.stroke();
+    }
+  }
+}
+
+/** 绘制散落的真实手粉微粒 */
+function drawFlourDustPatch(ctx, cx, cy, rx, ry, seedOffset = 0, opacity = 0.65) {
+  const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, rx);
+  g.addColorStop(0, `rgba(255, 253, 248, ${opacity * 0.72})`);
+  g.addColorStop(0.65, `rgba(255, 252, 245, ${opacity * 0.3})`);
+  g.addColorStop(1, 'rgba(255, 252, 245, 0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  for (let i = 0; i < 42; i++) {
+    const a = seededRand(i * 6.1 + seedOffset) * Math.PI * 2;
+    const d = Math.pow(seededRand(i * 2.9 + seedOffset), 0.7);
+    const px = cx + Math.cos(a) * rx * d;
+    const py = cy + Math.sin(a) * ry * d;
+    ctx.fillStyle = `rgba(255, 253, 248, ${opacity * (0.35 + seededRand(i) * 0.5)})`;
+    ctx.beginPath();
+    ctx.arc(px, py, 0.8 + seededRand(i + 1) * 1.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawParticles(ctx, particles) {
+  if (!particles || !particles.length) return;
+  particles.forEach((p) => {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.color || '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r || 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+}
+
+/**
+ * 绘制烘焙工坊每一步的实时写实互动画面
+ */
+function drawBakeStage(ctx, w, h, bread, step, state, t) {
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2;
+  const cy = h / 2;
+
+  if (step.type === 'mix') {
+    drawMixStage(ctx, w, h, cx, cy, step, state, t);
+  } else if (step.type === 'knead') {
+    drawKneadStage(ctx, w, h, cx, cy, step, state, t);
+  } else if (step.type === 'ferment') {
+    drawFermentStage(ctx, w, h, cx, cy, bread, step, state, t);
+  } else if (step.type === 'roll') {
+    drawRollStage(ctx, w, h, cx, cy, bread, step, state, t);
+  } else if (step.type === 'shape') {
+    drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t);
+  } else if (step.type === 'topping') {
+    drawToppingStage(ctx, w, h, cx, cy, bread, step, state, t);
+  } else if (step.type === 'bake') {
+    drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t);
+  }
+
+  drawParticles(ctx, state.particles);
+}
+
+/**
+ * 在陶瓷大盆内绘制每种真实肌理的食材（粉堆、麸皮全麦粉、砂糖晶粒、干酵母粒、牛奶液面、蛋黄蛋白、黄油切块、片状海盐）
+ */
+function drawRealisticBowlIngredient(ctx, ing, idx, bowlR, stir, t) {
+  const fade = Math.max(0, 1 - stir * 1.35);
+  if (fade <= 0.02) return;
+
+  ctx.save();
+  ctx.globalAlpha = fade;
+
+  if (ing.id === 'flour') {
+    // 细筛高筋面粉小山：柔光锥形阴影 + 细密粉尘颗粒
+    const r = bowlR * 0.62;
+    const g = ctx.createRadialGradient(-r * 0.22, -r * 0.22, 4, 0, 0, r);
+    g.addColorStop(0, '#FFFFFF');
+    g.addColorStop(0.58, '#FAF4E7');
+    g.addColorStop(0.88, '#EDE2CF');
+    g.addColorStop(1, 'rgba(235, 224, 205, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 筛粉自然微粒质感
+    for (let i = 0; i < 68; i++) {
+      const a = seededRand(i * 3.7 + 1) * Math.PI * 2;
+      const d = Math.sqrt(seededRand(i * 8.3 + 2)) * r * 0.92;
+      const px = Math.cos(a) * d;
+      const py = Math.sin(a) * d;
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.85)' : 'rgba(224,210,188,0.55)';
+      ctx.beginPath();
+      ctx.arc(px, py, 0.9 + seededRand(i) * 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (ing.id === 'wholewheat') {
+    // 石磨全麦粉：麦芽暖棕粉堆 + 大量真实坚果色麦麸颗粒
+    const r = bowlR * 0.46;
+    const ox = bowlR * 0.14;
+    const oy = -bowlR * 0.08;
+    const g = ctx.createRadialGradient(ox - 8, oy - 8, 3, ox, oy, r);
+    g.addColorStop(0, '#EFE0C9');
+    g.addColorStop(0.65, '#DFC4A0');
+    g.addColorStop(1, 'rgba(216, 186, 148, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(ox, oy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let i = 0; i < 72; i++) {
+      const a = seededRand(i * 5.1 + 19) * Math.PI * 2;
+      const d = Math.sqrt(seededRand(i * 2.7 + 11)) * r * 0.85;
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(138, 92, 48, 0.72)' : 'rgba(176, 126, 76, 0.65)';
+      ctx.beginPath();
+      ctx.ellipse(
+        ox + Math.cos(a) * d,
+        oy + Math.sin(a) * d,
+        1.5,
+        0.9,
+        seededRand(i) * Math.PI,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    }
+  } else if (ing.id === 'milk' || ing.id === 'water') {
+    // 真实沿碗壁流淌的液态奶池/清水池（带弯月面高光与柔和涟漪）
+    const isMilk = ing.id === 'milk';
+    const r = bowlR * 0.78;
+    const liqGrad = ctx.createRadialGradient(-r * 0.2, r * 0.15, 6, 0, r * 0.25, r);
+    if (isMilk) {
+      liqGrad.addColorStop(0, 'rgba(255, 254, 249, 0.92)');
+      liqGrad.addColorStop(0.7, 'rgba(248, 243, 232, 0.78)');
+      liqGrad.addColorStop(1, 'rgba(232, 224, 210, 0.35)');
+    } else {
+      liqGrad.addColorStop(0, 'rgba(232, 246, 255, 0.62)');
+      liqGrad.addColorStop(0.75, 'rgba(198, 228, 246, 0.42)');
+      liqGrad.addColorStop(1, 'rgba(180, 218, 240, 0.18)');
+    }
+    ctx.fillStyle = liqGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0.05 * Math.PI, 1.15 * Math.PI);
+    ctx.bezierCurveTo(-r * 0.35, -r * 0.1 + Math.sin(t * 2) * 3, r * 0.35, r * 0.22, r * Math.cos(0.05 * Math.PI), r * Math.sin(0.05 * Math.PI));
+    ctx.closePath();
+    ctx.fill();
+
+    // 液面清晰反光弧线
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.84, 0.25 * Math.PI, 0.72 * Math.PI);
+    ctx.stroke();
+  } else if (ing.id === 'sugar') {
+    // 晶莹闪烁的细砂糖堆
+    const ox = -bowlR * 0.26;
+    const oy = -bowlR * 0.18;
+    const r = bowlR * 0.27;
+    const g = ctx.createRadialGradient(ox - 4, oy - 4, 2, ox, oy, r);
+    g.addColorStop(0, '#FFFFFF');
+    g.addColorStop(0.7, 'rgba(252, 250, 246, 0.92)');
+    g.addColorStop(1, 'rgba(240, 234, 224, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(ox, oy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let i = 0; i < 42; i++) {
+      const a = seededRand(i * 4.2 + 31) * Math.PI * 2;
+      const d = Math.sqrt(seededRand(i * 6.9 + 5)) * r * 0.82;
+      const sparkle = 0.55 + 0.45 * Math.sin(t * 4 + i);
+      ctx.fillStyle = `rgba(255, 255, 255, ${sparkle})`;
+      ctx.fillRect(ox + Math.cos(a) * d, oy + Math.sin(a) * d, 1.8, 1.8);
+    }
+  } else if (ing.id === 'yeast') {
+    // 真实干酵母细小柱状颗粒堆
+    const ox = bowlR * 0.28;
+    const oy = -bowlR * 0.22;
+    const r = bowlR * 0.2;
+    ctx.fillStyle = 'rgba(180, 140, 86, 0.22)';
+    ctx.beginPath();
+    ctx.arc(ox + 1, oy + 2, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let i = 0; i < 52; i++) {
+      const a = seededRand(i * 7.1 + 43) * Math.PI * 2;
+      const d = Math.sqrt(seededRand(i * 3.3 + 7)) * r * 0.9;
+      const px = ox + Math.cos(a) * d;
+      const py = oy + Math.sin(a) * d;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(seededRand(i * 9.2) * Math.PI);
+      ctx.fillStyle = i % 3 === 0 ? '#D8B37C' : i % 3 === 1 ? '#C69C60' : '#E2C391';
+      roundRectPath(ctx, -2.1, -1.0, 4.2, 2.0, 0.9);
+      ctx.fill();
+      ctx.restore();
+    }
+  } else if (ing.id === 'salt') {
+    // 半透明菱形海盐结晶
+    const ox = -bowlR * 0.28;
+    const oy = bowlR * 0.24;
+    const r = bowlR * 0.18;
+    for (let i = 0; i < 26; i++) {
+      const a = seededRand(i * 6.4 + 71) * Math.PI * 2;
+      const d = Math.sqrt(seededRand(i * 2.4 + 13)) * r;
+      const px = ox + Math.cos(a) * d;
+      const py = oy + Math.sin(a) * d;
+      const sz = 1.8 + seededRand(i + 9) * 1.6;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(seededRand(i * 5) * Math.PI);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.strokeStyle = 'rgba(176, 200, 214, 0.72)';
+      ctx.lineWidth = 0.8;
+      ctx.fillRect(-sz / 2, -sz / 2, sz, sz);
+      ctx.strokeRect(-sz / 2, -sz / 2, sz, sz);
+      ctx.restore();
+    }
+  } else if (ing.id === 'butter') {
+    // 3 块立体切好的软化淡黄黄油方块（带柔和投影与奶油光泽）
+    const cubes = [
+      { x: bowlR * 0.22, y: bowlR * 0.22, s: 17, rot: 0.24 },
+      { x: bowlR * 0.36, y: bowlR * 0.12, s: 14, rot: -0.35 },
+      { x: bowlR * 0.12, y: bowlR * 0.34, s: 13, rot: 0.65 }
+    ];
+    cubes.forEach((c) => {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      ctx.fillStyle = 'rgba(166, 124, 52, 0.22)';
+      roundRectPath(ctx, -c.s / 2 + 2, -c.s / 2 + 3, c.s, c.s, 3);
+      ctx.fill();
+
+      const bg = ctx.createLinearGradient(-c.s / 2, -c.s / 2, c.s / 2, c.s / 2);
+      bg.addColorStop(0, '#FFF2B2');
+      bg.addColorStop(0.55, '#F8DC7C');
+      bg.addColorStop(1, '#E6BF52');
+      ctx.fillStyle = bg;
+      roundRectPath(ctx, -c.s / 2, -c.s / 2, c.s, c.s, 3);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255, 255, 240, 0.65)';
+      roundRectPath(ctx, -c.s / 2 + 2, -c.s / 2 + 2, c.s * 0.45, c.s * 0.25, 1.5);
+      ctx.fill();
+      ctx.restore();
+    });
+  } else if (ing.id === 'egg') {
+    // 真实磕入的新鲜鸡蛋：半透明光泽蛋清 + 饱满琥珀金蛋黄 + 柔光窗影反光
+    const ox = -bowlR * 0.04;
+    const oy = bowlR * 0.16;
+    ctx.fillStyle = 'rgba(255, 250, 232, 0.52)';
+    ctx.beginPath();
+    ctx.ellipse(ox + 2, oy + 2, 26, 20, 0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 蛋黄微影
+    ctx.fillStyle = 'rgba(186, 108, 22, 0.25)';
+    ctx.beginPath();
+    ctx.arc(ox + 1.5, oy + 2.5, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    const yolkGrad = ctx.createRadialGradient(ox - 4, oy - 5, 2, ox, oy, 15);
+    yolkGrad.addColorStop(0, '#FFDF6B');
+    yolkGrad.addColorStop(0.55, '#F5A623');
+    yolkGrad.addColorStop(1, '#D67612');
+    ctx.fillStyle = yolkGrad;
+    ctx.beginPath();
+    ctx.arc(ox, oy, 13.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 逼真湿润蛋黄高光
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.beginPath();
+    ctx.ellipse(ox - 4.5, oy - 5, 4.2, 2.2, -0.55, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+function drawMixStage(ctx, w, h, cx, cy, step, state, t) {
+  drawBakeryTable(ctx, w, h, false);
+
+  const bowlR = Math.min(w, h) * 0.39;
+
+  // 真实桌面落影（柔和漫反射影）
+  const shadowGrad = ctx.createRadialGradient(cx + 6, cy + 12, bowlR * 0.6, cx + 6, cy + 12, bowlR * 1.15);
+  shadowGrad.addColorStop(0, 'rgba(98, 58, 26, 0.24)');
+  shadowGrad.addColorStop(1, 'rgba(98, 58, 26, 0)');
+  ctx.fillStyle = shadowGrad;
+  ctx.beginPath();
+  ctx.arc(cx + 6, cy + 12, bowlR * 1.15, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 手作粗陶拌面盆外沿（温润奶白釉面 + 细微陶土斑点）
+  const rimGrad = ctx.createLinearGradient(cx - bowlR, cy - bowlR, cx + bowlR, cy + bowlR);
+  rimGrad.addColorStop(0, '#FFFDF9');
+  rimGrad.addColorStop(0.5, '#F2E7D8');
+  rimGrad.addColorStop(1, '#D7C3AA');
+  ctx.fillStyle = rimGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, bowlR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 陶盆唇边复古焦糖细边
+  ctx.strokeStyle = 'rgba(176, 132, 92, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // 陶盆内壁立体凹陷光影（左上窗光 -> 右下柔和内影）
+  const innerR = bowlR * 0.86;
+  const innerGrad = ctx.createRadialGradient(cx + innerR * 0.22, cy + innerR * 0.22, innerR * 0.1, cx, cy, innerR);
+  innerGrad.addColorStop(0, '#FDF8EF');
+  innerGrad.addColorStop(0.68, '#EFE3D1');
+  innerGrad.addColorStop(1, '#D6C2A8');
+  ctx.fillStyle = innerGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 盆沿陶瓷釉面高光
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(cx, cy, bowlR * 0.93, Math.PI * 1.12, Math.PI * 1.48);
+  ctx.stroke();
+
+  const added = state.addedIngredients || [];
+  const stir = Math.min(100, state.stirProgress || 0) / 100;
+
+  // 在盆内裁剪区域中渲染所有食材与水合面团
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR - 2, 0, Math.PI * 2);
+  ctx.clip();
+
+  if (added.length > 0) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(state.stirAngle || 0);
+
+    // 按真实视觉层级排序：底层粉类 -> 液体池 -> 砂糖/海盐/酵母颗粒 -> 黄油切块 & 饱满蛋黄浮于最上层
+    const Z_ORDER = {
+      flour: 1,
+      wholewheat: 2,
+      milk: 3,
+      water: 3,
+      sugar: 4,
+      salt: 5,
+      yeast: 6,
+      butter: 7,
+      egg: 8
+    };
+    const ordered = added.slice().sort((a, b) => (Z_ORDER[a.id] || 5) - (Z_ORDER[b.id] || 5));
+    ordered.forEach((ing, idx) => {
+      drawRealisticBowlIngredient(ctx, ing, idx, innerR, stir, t);
+    });
+
+    // 搅拌水合过程：从絮状湿粉絮逐渐抱团成温润写实面团
+    if (stir > 0.14) {
+      const doughAlpha = Math.min(1, (stir - 0.14) / 0.55);
+      const doughR = lerp(innerR * 0.34, innerR * 0.58, stir);
+      ctx.save();
+      ctx.globalAlpha = doughAlpha;
+
+      // 面团在盆底的柔影
+      ctx.fillStyle = 'rgba(130, 92, 54, 0.18)';
+      ctx.beginPath();
+      ctx.ellipse(4, 6, doughR, doughR * 0.95, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const dg = ctx.createRadialGradient(-doughR * 0.25, -doughR * 0.25, 4, 0, 0, doughR);
+      dg.addColorStop(0, '#FFFBF0');
+      dg.addColorStop(0.65, lerpColor('#F5EAD4', '#F3E3C2', stir));
+      dg.addColorStop(1, '#D7BF96');
+      ctx.fillStyle = dg;
+
+      ctx.beginPath();
+      const bumps = 11;
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        const shaggy = (1 - stir) * 9 * Math.sin(a * bumps) + (1 - stir) * 4 * Math.cos(a * 17);
+        const px = Math.cos(a) * (doughR + shaggy);
+        const py = Math.sin(a) * (doughR + shaggy);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // 面团表面的自然面粉纹理点
+      for (let i = 0; i < 24; i++) {
+        const a = seededRand(i * 5.7) * Math.PI * 2;
+        const d = seededRand(i * 3.1) * doughR * 0.78;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.45)' : 'rgba(196,166,124,0.28)';
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * d, Math.sin(a) * d, 1.3 + seededRand(i) * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  } else {
+    ctx.fillStyle = '#A88C70';
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('点下方食材倒入 ↓', cx, cy + 4);
+  }
+  ctx.restore();
+
+  // 全部食材倒入后，画圈搅拌引导 + 写实硅胶木柄刮刀
+  const allAdded = added.length >= step.ingredients.length;
+  if (allAdded && stir < 0.99) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(198, 114, 48, 0.42)';
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, innerR * 0.64, 0, Math.PI * 1.55);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    const sx = state.pointer ? state.pointer.x : cx + Math.cos(t * 2.4) * innerR * 0.48;
+    const sy = state.pointer ? state.pointer.y : cy + Math.sin(t * 2.4) * innerR * 0.48;
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(-0.55);
+    // 刮刀投影
+    ctx.fillStyle = 'rgba(95, 58, 28, 0.18)';
+    roundRectPath(ctx, -4, -34, 10, 56, 5);
+    ctx.fill();
+    // 榉木手柄
+    const handleG = ctx.createLinearGradient(-5, 0, 5, 0);
+    handleG.addColorStop(0, '#DFB480');
+    handleG.addColorStop(0.5, '#C48D52');
+    handleG.addColorStop(1, '#9E6832');
+    ctx.fillStyle = handleG;
+    roundRectPath(ctx, -4.5, -38, 9, 42, 4.5);
+    ctx.fill();
+    // 奶白硅胶刮刀头
+    ctx.fillStyle = '#FFF9EE';
+    ctx.strokeStyle = '#D9C5A8';
+    ctx.lineWidth = 1.4;
+    roundRectPath(ctx, -11, 1, 22, 19, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawKneadStage(ctx, w, h, cx, cy, step, state, t) {
+  drawBakeryTable(ctx, w, h, true);
+
+  const prog = Math.max(0, state.progress || 0);
+  const norm = Math.min(1, prog / 100);
+  const over = prog > step.overLimit;
+  const sx = 1 + (state.squishX || 0);
+  const sy = 1 + (state.squishY || 0);
+
+  // 真实撒在案板上的细薄手粉云
+  drawFlourDustPatch(ctx, cx, cy + 10, 108, 66, 12, lerp(0.85, 0.42, norm));
+
+  ctx.save();
+  ctx.translate(cx, cy + 4);
+  ctx.scale(sx, sy);
+
+  const rX = lerp(65, 72, norm);
+  const rY = lerp(52, 58, norm);
+
+  // 真实底部环境遮蔽投影
+  ctx.fillStyle = 'rgba(108, 66, 30, 0.2)';
+  ctx.beginPath();
+  ctx.ellipse(3, rY * 0.82, rX * 0.96, 16, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 面团主体：从粗糙干裂絮面 -> 光滑细腻有次表面柔光的手套膜质感 -> 断筋暗沉出油
+  const dg = ctx.createRadialGradient(-rX * 0.28, -rY * 0.35, 6, 0, 6, rX * 1.15);
+  if (over) {
+    dg.addColorStop(0, '#F5E4BE');
+    dg.addColorStop(0.6, '#E2C492');
+    dg.addColorStop(1, '#BC9662');
+  } else {
+    dg.addColorStop(0, '#FFFDF7');
+    dg.addColorStop(0.55, lerpColor('#F3E6CE', '#FAF0DA', norm));
+    dg.addColorStop(1, lerpColor('#D5BE9A', '#DFC69E', norm));
+  }
+  ctx.fillStyle = dg;
+
+  ctx.beginPath();
+  const roughness = over ? 6.5 : lerp(9.5, 0.6, norm);
+  for (let i = 0; i <= 54; i++) {
+    const a = (i / 54) * Math.PI * 2;
+    const bump = Math.sin(a * 7 + t * 0.5) * roughness * 0.6 + Math.cos(a * 13) * roughness * 0.4;
+    const px = Math.cos(a) * (rX + bump);
+    const py = Math.sin(a) * (rY + bump * 0.8);
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = over ? 'rgba(166, 120, 68, 0.6)' : 'rgba(196, 164, 122, 0.55)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  // 未揉匀前的表面褶皱纹理线
+  if (norm < 0.65 && !over) {
+    ctx.strokeStyle = `rgba(182, 150, 108, ${(1 - norm / 0.65) * 0.45})`;
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-26, -8);
+    ctx.quadraticCurveTo(-4, 6, 22, -10);
+    ctx.moveTo(-18, 16);
+    ctx.quadraticCurveTo(4, 24, 28, 10);
+    ctx.stroke();
+  }
+
+  // 进入手套膜黄金区间后的温润丝缎光泽
+  if (prog >= step.idealMin * 0.68 && !over) {
+    const sheenAlpha = lerp(0.18, 0.72, (prog - 45) / 50);
+    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.72, sheenAlpha)})`;
+    ctx.beginPath();
+    ctx.ellipse(-22, -22, 24, 10, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(16, -28, 8, 3.5, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 揉过头：真实表面渗油反光与断筋裂口
+  if (over) {
+    ctx.fillStyle = 'rgba(242, 194, 68, 0.48)';
+    ctx.beginPath();
+    ctx.ellipse(24, 18, 14, 6, 0.25, 0, Math.PI * 2);
+    ctx.ellipse(-28, 16, 11, 5, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(138, 92, 48, 0.65)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(-14, -10);
+    ctx.lineTo(4, 2);
+    ctx.lineTo(18, -6);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+
+  // 清晰优雅的手势指引
+  if (!state.isTouching && prog < step.idealMin) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(196, 108, 42, 0.55)';
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = 'round';
+    const pulse = Math.sin(t * 4) * 7;
+    if (step.mode === 'stretch-fold') {
+      [
+        [cx, cy - 84 + pulse, cx, cy - 56 + pulse],
+        [cx, cy + 88 - pulse, cx, cy + 60 - pulse],
+        [cx - 102 + pulse, cy, cx - 72 + pulse, cy],
+        [cx + 102 - pulse, cy, cx + 72 - pulse, cy]
+      ].forEach(([x1, y1, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      });
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(cx - 54 + pulse, cy + 78);
+      ctx.lineTo(cx + 54 + pulse, cy + 78);
+      ctx.stroke();
+      ctx.fillStyle = '#A85C24';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('← 手指在案板上反复推揉面团 →', cx, cy + 96);
+    }
+    ctx.restore();
+  }
+}
+
+function drawFermentStage(ctx, w, h, cx, cy, bread, step, state, t) {
+  const temp = state.temp !== undefined ? state.temp : step.defaultTemp;
+  const warmth = Math.max(0, Math.min(1, (temp - 18) / 22));
+
+  // 写实发酵箱不锈钢与暖光玻璃背景
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, lerpColor('#F1ECE4', '#FCEAD0', warmth));
+  bg.addColorStop(1, lerpColor('#E4DDD2', '#F5D6AA', warmth));
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // 玻璃门框
+  ctx.strokeStyle = '#C9AE8C';
+  ctx.lineWidth = 3.5;
+  roundRectPath(ctx, 14, 12, w - 28, h - 24, 20);
+  ctx.stroke();
+
+  // 发酵托盘与底光
+  const glow = ctx.createLinearGradient(0, h - 60, 0, h - 12);
+  glow.addColorStop(0, 'rgba(255, 190, 96, 0)');
+  glow.addColorStop(1, `rgba(255, 168, 62, ${0.14 + warmth * 0.25})`);
+  ctx.fillStyle = glow;
+  ctx.fillRect(16, h - 60, w - 32, 46);
+
+  // 陶瓷发酵碟
+  const dishGrad = ctx.createLinearGradient(cx - 98, cy + 40, cx + 98, cy + 68);
+  dishGrad.addColorStop(0, '#FFFDF8');
+  dishGrad.addColorStop(1, '#DDD0BE');
+  ctx.fillStyle = dishGrad;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 54, 98, 20, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#C4B097';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  const prog = state.progress || 0;
+  const scaleGrow = lerp(0.72, 1.32, Math.min(1.25, prog / 90));
+  const overProof = prog > step.idealProgressMax + 6;
+  const melted = step.meltTemp && temp >= step.meltTemp;
+
+  // 若可颂超温，画出渗出的真实融化黄油液
+  if (melted) {
+    const oil = ctx.createRadialGradient(cx, cy + 50, 12, cx, cy + 50, 76);
+    oil.addColorStop(0, 'rgba(245, 194, 46, 0.85)');
+    oil.addColorStop(1, 'rgba(247, 214, 94, 0.3)');
+    ctx.fillStyle = oil;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 50, 76, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 面团呼吸膨胀感 + 真实气孔微透光
+  const breathe = 1 + Math.sin(t * 2.2) * 0.012;
+  ctx.save();
+  ctx.translate(cx, cy + 38);
+  const rx = 56 * scaleGrow * breathe * (overProof ? 1.16 : 1);
+  const ry = 42 * scaleGrow * breathe * (overProof ? 0.66 : 1);
+
+  const dg = ctx.createRadialGradient(-rx * 0.25, -ry * 0.85, 6, 0, -ry * 0.45, rx * 1.15);
+  dg.addColorStop(0, '#FFFDF8');
+  dg.addColorStop(0.6, melted ? '#F7E1A4' : '#FAF0DA');
+  dg.addColorStop(1, '#D7BE96');
+  ctx.fillStyle = dg;
+  ctx.beginPath();
+  ctx.ellipse(0, -ry * 0.52, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(186, 154, 112, 0.55)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  // 发酵成熟后表皮下的细微酵母气泡感
+  if (prog > 40) {
+    const bubAlpha = Math.min(0.45, (prog - 40) / 110);
+    for (let i = 0; i < 12; i++) {
+      const bx = (seededRand(i * 4.1) - 0.5) * rx * 1.25;
+      const by = -ry * 0.55 + (seededRand(i * 8.7) - 0.5) * ry * 0.9;
+      ctx.fillStyle = `rgba(255, 255, 255, ${bubAlpha})`;
+      ctx.beginPath();
+      ctx.arc(bx, by, 2 + seededRand(i) * 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // 真实手指戳洞凹陷阴影
+  if (state.pokeAlpha > 0.02) {
+    const pr = 9 * state.pokeDepth;
+    const pg = ctx.createRadialGradient(0, -ry * 0.82 - 2, 1, 0, -ry * 0.82, pr);
+    pg.addColorStop(0, `rgba(148, 108, 64, ${state.pokeAlpha * 0.72})`);
+    pg.addColorStop(1, 'rgba(196, 162, 118, 0)');
+    ctx.fillStyle = pg;
+    ctx.beginPath();
+    ctx.arc(0, -ry * 0.82, pr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+
+  // 玻璃凝结细密水汽珠
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+  [
+    [34, 42, 3.6], [44, 58, 2.4], [30, 74, 2.8],
+    [w - 38, 40, 4], [w - 50, 62, 2.5], [w - 32, 82, 3]
+  ].forEach(([dx, dy, dr]) => {
+    ctx.beginPath();
+    ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.fillStyle = melted ? '#C43D30' : '#7D4A21';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(`🌡 发酵箱 ${temp}°C${melted ? ' · 黄油正在融化!' : ''}`, 26, 34);
+
+  ctx.fillStyle = '#8A6C56';
+  ctx.font = '12px sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('点面团戳洞检验 👆', w - 26, 34);
+}
+
+function drawRollStage(ctx, w, h, cx, cy, bread, step, state, t) {
+  drawBakeryTable(ctx, w, h, true);
+  drawFlourDustPatch(ctx, cx, cy, 118, 86, 28, 0.55);
+
+  const prog = Math.min(115, state.progress || 0);
+  const norm = Math.min(1, prog / 100);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  const sheetGrad = ctx.createLinearGradient(-80, -80, 80, 80);
+  sheetGrad.addColorStop(0, '#FFFDF7');
+  sheetGrad.addColorStop(0.55, '#F8EDD7');
+  sheetGrad.addColorStop(1, '#E3CCA6');
+
+  if (step.mode === 'teardrop') {
+    const topW = lerp(34, 52, norm);
+    const botY = lerp(38, 90, norm);
+    const topY = lerp(-42, -84, norm);
+
+    // 面片微影
+    ctx.fillStyle = 'rgba(115, 72, 34, 0.16)';
+    ctx.beginPath();
+    ctx.moveTo(-topW + 3, topY + 4);
+    ctx.quadraticCurveTo(3, topY - 10, topW + 3, topY + 4);
+    ctx.quadraticCurveTo(topW * 0.55 + 3, 4, 12, botY + 4);
+    ctx.quadraticCurveTo(3, botY + 12, -8, botY + 4);
+    ctx.quadraticCurveTo(-topW * 0.55 + 3, 4, -topW + 3, topY + 4);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = sheetGrad;
+    ctx.strokeStyle = 'rgba(196, 165, 122, 0.7)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(-topW, topY);
+    ctx.quadraticCurveTo(0, topY - 14, topW, topY);
+    ctx.quadraticCurveTo(topW * 0.55, 0, 10, botY);
+    ctx.quadraticCurveTo(0, botY + 8, -10, botY);
+    ctx.quadraticCurveTo(-topW * 0.55, 0, -topW, topY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (step.mode === 'laminate') {
+    const rw = lerp(94, 124, norm);
+    const rh = lerp(70, 148, norm);
+
+    ctx.fillStyle = 'rgba(115, 72, 34, 0.16)';
+    roundRectPath(ctx, -rw / 2 + 3, -rh / 2 + 4, rw, rh, 10);
+    ctx.fill();
+
+    ctx.fillStyle = sheetGrad;
+    ctx.strokeStyle = 'rgba(194, 160, 114, 0.72)';
+    ctx.lineWidth = 1.6;
+    roundRectPath(ctx, -rw / 2, -rh / 2, rw, rh, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    if (state.butterAdded) {
+      const leaked = (state.roughRatio || 0) > 0.35;
+      const bGrad = ctx.createLinearGradient(-rw * 0.35, -rh * 0.35, rw * 0.35, rh * 0.35);
+      bGrad.addColorStop(0, leaked ? 'rgba(248, 200, 56, 0.85)' : 'rgba(250, 224, 124, 0.58)');
+      bGrad.addColorStop(1, leaked ? 'rgba(232, 168, 28, 0.75)' : 'rgba(242, 204, 88, 0.42)');
+      ctx.fillStyle = bGrad;
+      roundRectPath(ctx, -rw * 0.38, -rh * 0.38, rw * 0.76, rh * 0.76, 6);
+      ctx.fill();
+
+      // 三折开酥折痕引导线
+      ctx.strokeStyle = 'rgba(176, 118, 52, 0.5)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(-rw / 2 + 8, -rh / 6);
+      ctx.lineTo(rw / 2 - 8, -rh / 6);
+      ctx.moveTo(-rw / 2 + 8, rh / 6);
+      ctx.lineTo(rw / 2 - 8, rh / 6);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else {
+      ctx.fillStyle = '#B46928';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('先点下方放上冰片状黄油 🧈', 0, 4);
+    }
+  } else {
+    const rw = lerp(96, 188, norm);
+    const rh = lerp(74, 134, norm);
+    ctx.fillStyle = 'rgba(115, 72, 34, 0.16)';
+    roundRectPath(ctx, -rw / 2 + 3, -rh / 2 + 4, rw, rh, 10);
+    ctx.fill();
+    ctx.fillStyle = sheetGrad;
+    ctx.strokeStyle = 'rgba(194, 160, 114, 0.7)';
+    ctx.lineWidth = 1.6;
+    roundRectPath(ctx, -rw / 2, -rh / 2, rw, rh, 10);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 真实立体榉木擀面杖（带滚动木纹条、柱面压痕阴影与案板落影）
+  const pinY = state.pointer ? Math.max(44, Math.min(h - 44, state.pointer.y)) : cy + Math.sin(t * 2.6) * 28;
+  const pinAngle = state.pinAngle !== undefined ? state.pinAngle : Math.sin(t * 2.6) * 2.2;
+  ctx.save();
+  ctx.translate(cx, pinY);
+
+  // 擀面杖在面片上压出的柔和凹槽阴影
+  const groove = ctx.createLinearGradient(0, -16, 0, 22);
+  groove.addColorStop(0, 'rgba(130, 88, 46, 0)');
+  groove.addColorStop(0.5, 'rgba(116, 74, 34, 0.22)');
+  groove.addColorStop(1, 'rgba(130, 88, 46, 0)');
+  ctx.fillStyle = groove;
+  ctx.fillRect(-74, -14, 148, 34);
+
+  ctx.fillStyle = 'rgba(92, 54, 22, 0.22)';
+  roundRectPath(ctx, -84, 9, 168, 14, 7);
+  ctx.fill();
+
+  const handleGrad = ctx.createLinearGradient(0, -6, 0, 8);
+  handleGrad.addColorStop(0, '#D49A62');
+  handleGrad.addColorStop(0.5, '#AF713A');
+  handleGrad.addColorStop(1, '#7F4A1E');
+  ctx.fillStyle = handleGrad;
+  roundRectPath(ctx, -98, -5, 24, 13, 6);
+  ctx.fill();
+  roundRectPath(ctx, 74, -5, 24, 13, 6);
+  ctx.fill();
+
+  const pinGrad = ctx.createLinearGradient(0, -11, 0, 13);
+  pinGrad.addColorStop(0, '#F7DFBA');
+  pinGrad.addColorStop(0.28, '#E7C18E');
+  pinGrad.addColorStop(0.75, '#C4925B');
+  pinGrad.addColorStop(1, '#9E6D3B');
+  ctx.fillStyle = pinGrad;
+  roundRectPath(ctx, -76, -10, 152, 23, 8);
+  ctx.fill();
+
+  // 随滚动角度真实转动位移的榉木年轮木纹
+  ctx.save();
+  roundRectPath(ctx, -76, -10, 152, 23, 8);
+  ctx.clip();
+  ctx.strokeStyle = 'rgba(126, 76, 32, 0.26)';
+  ctx.lineWidth = 1.6;
+  for (let i = 0; i < 4; i++) {
+    const phase = ((pinAngle * 0.5 + i * 1.57) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    if (phase < Math.PI) {
+      const gy = -9 + Math.sin(phase) * 20;
+      ctx.beginPath();
+      ctx.moveTo(-74, gy);
+      ctx.bezierCurveTo(-24, gy - 1.5, 24, gy + 1.5, 74, gy);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  ctx.fillStyle = 'rgba(255, 252, 244, 0.45)';
+  roundRectPath(ctx, -70, -7, 140, 4, 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * 物理真实感生面团卷筒渲染器：
+ * 随着滚动进度与旋转角度，逐圈叠加生面团阶梯层次、滚动接缝与底部真实压影
+ */
+function drawSteppedRawDoughRoll(ctx, cy, prog, rollAngle, options = {}) {
+  const {
+    maxHalfWidth = 54,
+    minRadius = 11,
+    maxRadius = 24,
+    laminated = false,
+    curve = 0
+  } = options;
+
+  const rad = lerp(minRadius, maxRadius, prog);
+  const layers = Math.max(1, Math.min(4, Math.floor(prog * 3.8) + 1));
+
+  // 卷筒在下方未卷面片/案板上投下的真实接触阴影
+  const shGrad = ctx.createLinearGradient(0, cy + rad * 0.25, 0, cy + rad + 15);
+  shGrad.addColorStop(0, 'rgba(116, 74, 36, 0.28)');
+  shGrad.addColorStop(1, 'rgba(116, 74, 36, 0)');
+  ctx.fillStyle = shGrad;
+  ctx.beginPath();
+  ctx.ellipse(0, cy + rad * 0.85, maxHalfWidth * (0.72 + prog * 0.34), rad * 0.55, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 从外侧最宽初卷 -> 中央最厚新卷逐层绘制立体生面团柱体
+  for (let i = 0; i < layers; i++) {
+    const frac = layers === 1 ? 1 : i / (layers - 1);
+    const halfW = lerp(maxHalfWidth * (0.85 + prog * 0.18), maxHalfWidth * 0.42, frac);
+    const layerR = lerp(rad * 0.68, rad, Math.pow(frac, 0.65));
+    const yOff = curve * (1 - frac) * 10;
+
+    ctx.save();
+    ctx.translate(0, cy + yOff);
+
+    // 真实生面团圆柱顶->底漫反射光影（哑光奶白生面团，绝无烤色与盐粒）
+    const g = ctx.createLinearGradient(0, -layerR, 0, layerR);
+    g.addColorStop(0, '#FFFDF8');
+    g.addColorStop(0.28, laminated ? '#FBF0D6' : '#F9F0DF');
+    g.addColorStop(0.75, laminated ? '#ECD8B0' : '#E9D7BA');
+    g.addColorStop(1, '#CCB38B');
+
+    ctx.fillStyle = g;
+    ctx.strokeStyle = 'rgba(186, 152, 110, 0.65)';
+    ctx.lineWidth = 1.4;
+    roundRectPath(ctx, -halfW, -layerR, halfW * 2, layerR * 2, layerR);
+    ctx.fill();
+    ctx.stroke();
+
+    // 圆柱体滚动接缝线：随着 rollAngle 持续跨过卷筒表面，呈现真实“滚动”而非平移
+    ctx.save();
+    roundRectPath(ctx, -halfW, -layerR, halfW * 2, layerR * 2, layerR);
+    ctx.clip();
+
+    const seamPhase = ((rollAngle + i * 1.1) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    if (seamPhase < Math.PI) {
+      const sy = -layerR * 0.82 + (seamPhase / Math.PI) * (layerR * 1.64);
+      ctx.strokeStyle = `rgba(176, 140, 96, ${Math.sin(seamPhase) * 0.48})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-halfW + 3, sy);
+      ctx.quadraticCurveTo(0, sy + (curve ? -3 : 2.5), halfW - 3, sy);
+      ctx.stroke();
+    }
+
+    // 生面团柔软哑光高光带
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+    ctx.beginPath();
+    ctx.ellipse(-halfW * 0.15, -layerR * 0.45, halfW * 0.65, layerR * 0.22, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 若是法式可颂，侧面隐约可见层叠黄油开酥条纹
+    if (laminated && i === 0) {
+      [-halfW + 5, halfW - 5].forEach((ex) => {
+        ctx.strokeStyle = 'rgba(232, 184, 72, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(ex, 0, layerR * 0.45, 0, Math.PI * 1.6);
+        ctx.stroke();
+      });
+    }
+    ctx.restore();
+    ctx.restore();
+  }
+}
+
+function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
+  drawBakeryTable(ctx, w, h, true);
+  drawFlourDustPatch(ctx, cx, cy, 114, 84, 41, 0.48);
+  const prog = Math.min(100, state.progress || 0) / 100;
+  const rollAngle = state.rollAngle !== undefined ? state.rollAngle : prog * Math.PI * 6;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  const doughGrad = ctx.createLinearGradient(-56, -86, 56, 86);
+  doughGrad.addColorStop(0, '#FFFDF8');
+  doughGrad.addColorStop(0.55, '#F7ECD7');
+  doughGrad.addColorStop(1, '#DFC8A2');
+
+  if (step.mode === 'shio-roll') {
+    const startY = -74;
+    const tipY = 86;
+    const rollY = lerp(startY + 6, 36, prog);
+    const curHalfW = lerp(52, 16, Math.min(1, prog * 0.92));
+
+    // 1. 尚未卷起的倒三角形生面片尾巴（随滚动真实缩短）
+    if (prog < 0.96) {
+      ctx.fillStyle = 'rgba(116, 74, 34, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(-curHalfW + 3, rollY + 4);
+      ctx.lineTo(curHalfW + 3, rollY + 4);
+      ctx.quadraticCurveTo(curHalfW * 0.45 + 3, (rollY + tipY) * 0.52, 9, tipY + 4);
+      ctx.quadraticCurveTo(2, tipY + 9, -7, tipY + 4);
+      ctx.quadraticCurveTo(-curHalfW * 0.45 + 3, (rollY + tipY) * 0.52, -curHalfW + 3, rollY + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = doughGrad;
+      ctx.strokeStyle = 'rgba(190, 158, 116, 0.72)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-curHalfW, rollY);
+      ctx.lineTo(curHalfW, rollY);
+      ctx.quadraticCurveTo(curHalfW * 0.46, (rollY + tipY) * 0.5, 8, tipY);
+      ctx.quadraticCurveTo(0, tipY + 6, -8, tipY);
+      ctx.quadraticCurveTo(-curHalfW * 0.46, (rollY + tipY) * 0.5, -curHalfW, rollY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 未卷面片上细微手粉颗粒
+      for (let i = 0; i < 18; i++) {
+        const py = lerp(rollY + 8, tipY - 8, seededRand(i * 4.3));
+        const wAtY = lerp(curHalfW * 0.75, 6, (py - rollY) / Math.max(10, tipY - rollY));
+        const px = (seededRand(i * 7.1) - 0.5) * 2 * wAtY;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.beginPath();
+        ctx.arc(px, py, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 2. 顶部宽边放上的冰冷有盐黄油棒（在 0~22% 被面皮自然包裹进去）
+    if (state.coreAdded && prog < 0.24) {
+      const tuck = prog / 0.24;
+      const by = rollY - 2;
+      ctx.save();
+      ctx.globalAlpha = 1 - tuck * 0.75;
+      ctx.fillStyle = 'rgba(130, 92, 32, 0.2)';
+      roundRectPath(ctx, -31, by - 5, 64, 15, 3.5);
+      ctx.fill();
+
+      const bg = ctx.createLinearGradient(0, by - 9, 0, by + 7);
+      bg.addColorStop(0, '#FFF7C2');
+      bg.addColorStop(0.5, '#FAE07D');
+      bg.addColorStop(1, '#E2B948');
+      ctx.fillStyle = bg;
+      roundRectPath(ctx, -32, by - 8, 64, 15, 3.5);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(196, 152, 48, 0.65)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 244, 0.7)';
+      roundRectPath(ctx, -28, by - 6, 56, 3.5, 1.5);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 3. 物理真实感生面团卷筒（随手指下拉真实滚动叠加 1->4 层）
+    if (prog > 0.03) {
+      drawSteppedRawDoughRoll(ctx, rollY, prog, rollAngle, {
+        maxHalfWidth: 52,
+        minRadius: 11,
+        maxRadius: 25,
+        laminated: false,
+        curve: 0.2
+      });
+    }
+
+    // 4. 顺向向下滚动的柔和触控引导
+    if (prog < 0.88 && (state.coreAdded || !step.needsCore)) {
+      const ay = Math.min(82, rollY + 34 + Math.sin(t * 4) * 5);
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↓ 按住面卷顺着向下滚动卷紧 ↓', 0, ay + 14);
+    }
+  } else if (step.mode === 'croissant-roll') {
+    const tipY = -88;
+    const baseY = 76;
+    const rollY = lerp(baseY - 6, -12, prog);
+    const curHalfW = lerp(56, 14, Math.min(1, prog * 0.92));
+
+    // 1. 尚未卷起的等腰开酥三角形生面片（底边带真实 1.5cm 切口）
+    if (prog < 0.96) {
+      ctx.fillStyle = 'rgba(116, 74, 34, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(3, tipY + 4);
+      ctx.lineTo(curHalfW + 3, rollY + 4);
+      ctx.lineTo(-curHalfW + 3, rollY + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#FBF0D6';
+      ctx.strokeStyle = 'rgba(194, 158, 108, 0.72)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, tipY);
+      ctx.lineTo(curHalfW, rollY);
+      if (prog < 0.08) {
+        // 真实可颂底边中央 1.5cm 拉开小缺口
+        ctx.lineTo(6, rollY);
+        ctx.lineTo(0, rollY - 12);
+        ctx.lineTo(-6, rollY);
+      }
+      ctx.lineTo(-curHalfW, rollY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 2. 物理真实感生可颂层叠卷筒（向上滚动并轻微弯成牛角弧度）
+    if (prog > 0.03) {
+      drawSteppedRawDoughRoll(ctx, rollY, prog, -rollAngle, {
+        maxHalfWidth: 56,
+        minRadius: 11,
+        maxRadius: 26,
+        laminated: true,
+        curve: prog * 0.95
+      });
+    }
+
+    if (prog < 0.88) {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↑ 从底边向上轻柔滚动卷出牛角 ↑', 0, 88);
+    }
+  } else if (step.mode === 'spiral-slice') {
+    if (prog < 0.55) {
+      const p1 = prog / 0.55;
+      const topEdge = -66;
+      const rollY = lerp(66, -12, p1);
+
+      // 顶部留白收口边 + 颗粒感浓郁肉桂黑糖黄油面片
+      ctx.fillStyle = doughGrad;
+      roundRectPath(ctx, -86, topEdge, 172, Math.max(14, rollY - topEdge), 8);
+      ctx.fill();
+
+      const cinH = Math.max(4, rollY - (topEdge + 12));
+      if (cinH > 6) {
+        const cinGrad = ctx.createLinearGradient(0, topEdge + 12, 0, rollY);
+        cinGrad.addColorStop(0, '#995224');
+        cinGrad.addColorStop(1, '#6E3310');
+        ctx.fillStyle = cinGrad;
+        roundRectPath(ctx, -82, topEdge + 12, 164, cinH, 5);
+        ctx.fill();
+
+        for (let i = 0; i < 36; i++) {
+          const px = -76 + seededRand(i * 4.7) * 152;
+          const py = topEdge + 14 + seededRand(i * 8.1) * Math.max(4, cinH - 4);
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(66, 28, 8, 0.55)' : 'rgba(196, 132, 68, 0.42)';
+          ctx.fillRect(px, py, 2, 2);
+        }
+      }
+
+      // 向上滚动的厚实肉桂面筒（带转动接缝与两端肉桂螺旋断面！）
+      const logR = lerp(12, 24, p1);
+      ctx.fillStyle = 'rgba(105, 62, 26, 0.24)';
+      roundRectPath(ctx, -88, rollY - logR + 5, 176, logR * 2 + 4, logR);
+      ctx.fill();
+
+      const logG = ctx.createLinearGradient(0, rollY - logR, 0, rollY + logR);
+      logG.addColorStop(0, '#FFFDF8');
+      logG.addColorStop(0.35, '#F8EDD7');
+      logG.addColorStop(0.8, '#E4CCA5');
+      logG.addColorStop(1, '#C9AC82');
+      ctx.fillStyle = logG;
+      roundRectPath(ctx, -88, rollY - logR, 176, logR * 2, logR * 0.75);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(182, 146, 102, 0.7)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // 滚动接缝线
+      const sp = ((Math.abs(rollAngle)) % (Math.PI * 2));
+      if (sp < Math.PI) {
+        const sy = rollY - logR * 0.78 + (sp / Math.PI) * (logR * 1.56);
+        ctx.strokeStyle = `rgba(176, 140, 96, ${Math.sin(sp) * 0.5})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-82, sy);
+        ctx.lineTo(82, sy);
+        ctx.stroke();
+      }
+
+      // 左右开放断面的螺旋肉桂纹（收在卷筒内侧更贴合）
+      [-76, 76].forEach((ex) => {
+        ctx.strokeStyle = '#733814';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.arc(ex, rollY, logR * 0.36, 0, Math.PI * 1.65);
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↑ 向上滚动卷成紧实肉桂长筒 ↑', 0, -78);
+    } else {
+      const cuts = state.cutsDone || 0;
+      const slicePositions = [-44, 0, 44];
+      const gap = cuts * 4.5;
+      for (let i = 0; i < 4; i++) {
+        const sx = -66 + i * 44 + (i - 1.5) * gap;
+        ctx.fillStyle = 'rgba(105, 62, 26, 0.16)';
+        roundRectPath(ctx, sx - 19, -24, 40, 56, 12);
+        ctx.fill();
+
+        const sg = ctx.createLinearGradient(sx - 20, -28, sx + 20, 28);
+        sg.addColorStop(0, '#FFFDF6');
+        sg.addColorStop(0.55, '#F6E8CE');
+        sg.addColorStop(1, '#DCC196');
+        ctx.fillStyle = sg;
+        ctx.strokeStyle = 'rgba(176, 140, 96, 0.7)';
+        ctx.lineWidth = 1.5;
+        roundRectPath(ctx, sx - 20, -28, 40, 56, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        // 切面多圈真实肉桂黑糖螺旋
+        ctx.strokeStyle = '#733814';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let a = 0; a < Math.PI * 3.8; a += 0.2) {
+          const rr = (a / (Math.PI * 3.8)) * 13;
+          const px = sx + Math.cos(a) * rr;
+          const py = Math.sin(a) * rr * 1.15;
+          if (a === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      slicePositions.forEach((lx, idx) => {
+        if (idx >= cuts) {
+          ctx.strokeStyle = '#D46028';
+          ctx.lineWidth = 2.2;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.moveTo(lx, -56);
+          ctx.lineTo(lx, 56);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      });
+      if (cuts < 3) {
+        ctx.fillStyle = '#B05B20';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`✂️ 沿虚线上下划切出螺旋卷（${cuts}/3 刀）`, 0, -74);
+      }
+    }
+  } else {
+    // 乡村欧包掌心滚圆：带真实随手转动的褶皱与表皮张力拉紧效果
+    const r = lerp(66, 58, prog);
+    ctx.fillStyle = 'rgba(105, 64, 28, 0.2)';
+    ctx.beginPath();
+    ctx.ellipse(3, r * 0.72, r * 0.94, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.rotate(rollAngle * 0.35);
+    const bg = ctx.createRadialGradient(-r * 0.28, -r * 0.3, 6, 0, 4, r * 1.1);
+    bg.addColorStop(0, '#FFFDF7');
+    bg.addColorStop(0.6, '#F2E3C9');
+    bg.addColorStop(1, '#CEB38B');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    for (let i = 0; i <= 44; i++) {
+      const a = (i / 44) * Math.PI * 2;
+      const wobble = (1 - prog) * 9 * Math.sin(a * 5);
+      const px = Math.cos(a) * (r + wobble);
+      const py = Math.sin(a) * (r * 0.88 + wobble);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(176, 144, 104, 0.6)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // 随滚圆转动并逐渐被收紧抚平的生面团褶皱
+    if (prog < 0.88) {
+      ctx.strokeStyle = `rgba(176, 142, 98, ${(1 - prog) * 0.55})`;
+      ctx.lineWidth = 1.5;
+      for (let k = 0; k < 3; k++) {
+        const ka = k * 2.1;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.62, ka, ka + 0.85);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    // 紧绷表皮高光
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.18 + prog * 0.44})`;
+    ctx.beginPath();
+    ctx.ellipse(-18, -18, 20, 9, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (prog < 0.85) {
+      ctx.strokeStyle = 'rgba(198, 108, 42, 0.55)';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 78, t % (Math.PI * 2), (t % (Math.PI * 2)) + Math.PI * 1.4);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↻ 绕着面团画圈收圆拉紧表皮 ↻', 0, 96);
+    }
+  }
+  ctx.restore();
+}
+
+function drawToppingStage(ctx, w, h, cx, cy, bread, step, state, t) {
+  drawBakeryTable(ctx, w, h, true);
+
+  if (step.mode === 'water-salt') {
+    // 生海盐卷面团（不提前画盐粒和烤脆底，所有海盐均由用户亲手点撒！）
+    drawBreadIcon(ctx, cx, cy + 4, 1.32, 'shio-pan', { brownness: 0.08, showToppings: false });
+
+    // 细腻晶莹水雾珠
+    if (state.sprayed) {
+      [
+        [-40, -12, 3], [-14, -26, 2.5], [18, -20, 3.2], [40, -4, 2.6], [-6, 12, 2.8], [26, 8, 2.4]
+      ].forEach(([dx, dy, dr]) => {
+        ctx.fillStyle = 'rgba(215, 240, 255, 0.72)';
+        ctx.beginPath();
+        ctx.arc(cx + dx, cy + dy, dr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(cx + dx - 0.8, cy + dy - 0.8, dr * 0.35, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // 用户真实点撒的片状马尔顿海盐结晶
+    (state.saltPoints || []).forEach((pt) => {
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.rot || 0.3);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.strokeStyle = 'rgba(182, 204, 218, 0.8)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, -4.5);
+      ctx.lineTo(4.2, 0);
+      ctx.lineTo(0, 3.6);
+      ctx.lineTo(-4.2, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+  } else if (step.mode === 'egg-wash') {
+    const prog = Math.min(120, state.progress || 0);
+    drawBreadIcon(ctx, cx, cy + 4, 1.36, 'croissant', {
+      brownness: lerp(0.1, 0.44, Math.min(1, prog / 100))
+    });
+
+    (state.brushStrokes || []).forEach((pt) => {
+      ctx.fillStyle = 'rgba(248, 198, 56, 0.28)';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 14, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // 真实木柄羊毛刷
+    const bx = state.pointer ? state.pointer.x : cx + Math.sin(t * 2.8) * 44;
+    const by = state.pointer ? state.pointer.y : cy - 18;
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(-0.45);
+    const hg = ctx.createLinearGradient(-5, 0, 5, 0);
+    hg.addColorStop(0, '#DFB37F');
+    hg.addColorStop(1, '#A66F3B');
+    ctx.fillStyle = hg;
+    roundRectPath(ctx, -4.5, -42, 9, 31, 4);
+    ctx.fill();
+    ctx.fillStyle = '#C9CFD4';
+    roundRectPath(ctx, -10, -12, 20, 6, 1.5);
+    ctx.fill();
+    ctx.fillStyle = '#F2E7D3';
+    roundRectPath(ctx, -10, -6, 20, 14, 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(246, 192, 46, 0.85)';
+    roundRectPath(ctx, -10, 2, 20, 6, 2);
+    ctx.fill();
+    ctx.restore();
+  } else if (step.mode === 'cinnamon-spread') {
+    const sg = ctx.createLinearGradient(cx - 96, cy - 64, cx + 96, cy + 64);
+    sg.addColorStop(0, '#FFFDF7');
+    sg.addColorStop(1, '#E6CFA9');
+    ctx.fillStyle = sg;
+    ctx.strokeStyle = 'rgba(192, 160, 118, 0.72)';
+    ctx.lineWidth = 1.6;
+    roundRectPath(ctx, cx - 96, cy - 64, 192, 128, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    // 真实肉桂黑糖黄油涂抹质感
+    (state.brushStrokes || []).forEach((pt, idx) => {
+      const g = ctx.createRadialGradient(pt.x, pt.y, 2, pt.x, pt.y, 20);
+      g.addColorStop(0, 'rgba(136, 68, 26, 0.56)');
+      g.addColorStop(1, 'rgba(164, 92, 40, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 细腻黑糖与肉桂粉颗粒
+      ctx.fillStyle = 'rgba(84, 38, 12, 0.72)';
+      ctx.fillRect(pt.x + (seededRand(idx * 3.1) - 0.5) * 18, pt.y + (seededRand(idx * 5.2) - 0.5) * 18, 2.2, 2.2);
+      ctx.fillStyle = 'rgba(186, 118, 54, 0.68)';
+      ctx.fillRect(pt.x + (seededRand(idx * 7.4) - 0.5) * 16, pt.y + (seededRand(idx * 2.3) - 0.5) * 16, 1.8, 1.8);
+    });
+
+    if ((state.progress || 0) < 30) {
+      ctx.fillStyle = '#9E5528';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('👆 在面片上来回抹匀软化黄油与肉桂黑糖', cx, cy + 84);
+    }
+  } else {
+    // 乡村欧包：细密雪白筛粉 + 真实割包刀划开内芯
+    ctx.save();
+    ctx.translate(cx, cy + 4);
+
+    ctx.fillStyle = 'rgba(105, 64, 28, 0.2)';
+    ctx.beginPath();
+    ctx.ellipse(3, 46, 72, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const bg = ctx.createRadialGradient(-18, -18, 6, 0, 4, 78);
+    bg.addColorStop(0, '#FAF0DC');
+    bg.addColorStop(0.65, '#E9D6B6');
+    bg.addColorStop(1, '#C5A77E');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 74, 54, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(170, 138, 98, 0.65)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    if (state.dusted) {
+      drawFlourDustPatch(ctx, 0, -3, 66, 46, 99, 0.92);
+    }
+
+    ctx.strokeStyle = 'rgba(196, 108, 42, 0.62)';
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([7, 6]);
+    ctx.beginPath();
+    ctx.moveTo(-42, -8);
+    ctx.quadraticCurveTo(0, -34, 42, -8);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const sp = Math.min(1, (state.scoreProgress || 0) / 100);
+    if (sp > 0.04) {
+      const endX = lerp(-42, 42, sp);
+      const ctrlX = lerp(-42, 0, sp);
+      const ctrlY = lerp(-8, -34, sp);
+
+      ctx.strokeStyle = '#B88952';
+      ctx.lineWidth = 9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-42, -8);
+      ctx.quadraticCurveTo(ctrlX, ctrlY, endX, -8);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FFF9EC';
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    if (state.pointer) {
+      ctx.save();
+      ctx.translate(state.pointer.x, state.pointer.y);
+      ctx.rotate(-0.6);
+      ctx.fillStyle = '#A86734';
+      roundRectPath(ctx, 4, -3.5, 36, 7, 3.5);
+      ctx.fill();
+      ctx.fillStyle = '#E6EDF2';
+      ctx.strokeStyle = '#899BA8';
+      ctx.lineWidth = 1.2;
+      roundRectPath(ctx, -14, -6.5, 20, 13, 1.5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+}
+
+function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
+  ctx.fillStyle = '#EFE2D1';
+  ctx.fillRect(0, 0, w, h);
+
+  const ovenW = w - 26;
+  const ovenH = h - 20;
+  const ox = 13;
+  const oy = 10;
+
+  // 复古奶油搪瓷石板烤箱外壳
+  const shellGrad = ctx.createLinearGradient(ox, oy, ox, oy + ovenH);
+  shellGrad.addColorStop(0, '#FFFBF3');
+  shellGrad.addColorStop(1, '#EFE0CC');
+  ctx.fillStyle = shellGrad;
+  ctx.strokeStyle = '#C9A882';
+  ctx.lineWidth = 2.6;
+  roundRectPath(ctx, ox, oy, ovenW, ovenH, 22);
+  ctx.fill();
+  ctx.stroke();
+
+  // 顶部拉丝黄铜面板条
+  ctx.fillStyle = '#E5D3BC';
+  roundRectPath(ctx, ox + 16, oy + 12, ovenW - 32, 26, 9);
+  ctx.fill();
+
+  const temp = state.temp !== undefined ? state.temp : step.defaultTemp;
+  const time = state.time !== undefined ? state.time : step.defaultTime;
+  const baking = !!state.isBaking;
+  const bakeProgress = state.bakeProgress || 0;
+
+  ctx.fillStyle = baking ? '#E6513C' : '#6FA364';
+  ctx.beginPath();
+  ctx.arc(ox + 32, oy + 25, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#573620';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    baking
+      ? `🔥 炉内烘烤 ${temp}°C · ${Math.round(bakeProgress * time)}/${time} 分钟`
+      : `预设 ${temp}°C · ${time} 分钟${state.steamOn ? ' · 💨蒸汽开启' : ''}`,
+    cx + 6,
+    oy + 29
+  );
+
+  // 烤箱耐高温玻璃视窗
+  const winX = ox + 18;
+  const winY = oy + 46;
+  const winW = ovenW - 36;
+  const winH = ovenH - 64;
+  const heatGlow = baking ? 0.5 + 0.14 * Math.sin(t * 4.5) : 0.12;
+  const winGrad = ctx.createLinearGradient(0, winY, 0, winY + winH);
+  winGrad.addColorStop(0, `rgba(255, 134, 58, ${heatGlow})`);
+  winGrad.addColorStop(0.5, '#3E271A');
+  winGrad.addColorStop(1, `rgba(255, 118, 42, ${heatGlow * 0.85})`);
+
+  ctx.fillStyle = winGrad;
+  ctx.strokeStyle = '#62402C';
+  ctx.lineWidth = 3.5;
+  roundRectPath(ctx, winX, winY, winW, winH, 14);
+  ctx.fill();
+  ctx.stroke();
+
+  if (baking) {
+    ctx.strokeStyle = 'rgba(255, 118, 52, 0.9)';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(winX + 18, winY + 13);
+    ctx.lineTo(winX + winW - 18, winY + 13);
+    ctx.stroke();
+  }
+
+  // 烘焙石板/金属烤盘
+  ctx.fillStyle = '#4A3930';
+  roundRectPath(ctx, winX + 16, winY + winH - 24, winW - 32, 9, 3.5);
+  ctx.fill();
+
+  const idealMidTemp = (step.idealTempMin + step.idealTempMax) / 2;
+  const idealMidTime = (step.idealTimeMin + step.idealTimeMax) / 2;
+  const targetBrown = (temp / idealMidTemp) * (time / idealMidTime);
+  const currentBrown = lerp(0.08, Math.min(1.52, targetBrown), bakeProgress);
+  const riseScale = lerp(0.84, 1.14, Math.min(1, bakeProgress * 1.25));
+
+  drawBreadIcon(ctx, cx, winY + winH - 52, riseScale, bread.id, {
+    brownness: currentBrown,
+    steam: baking && state.steamOn,
+    frosting: false,
+    t
+  });
+
+  if (baking && state.steamOn) {
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.18 + 0.07 * Math.sin(t * 3.8)})`;
+    roundRectPath(ctx, winX + 4, winY + 4, winW - 8, winH - 8, 10);
+    ctx.fill();
+  }
+
+  // 玻璃反光条
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(winX + 22, winY + 24);
+  ctx.lineTo(winX + 56, winY + 58);
+  ctx.stroke();
+}
+
+module.exports = {
+  roundRectPath,
+  drawCuteFace,
+  drawBreadIcon,
+  drawFailedBread,
+  drawBadge,
+  drawBakeStage
+};
+
+  }
+  };
+  const __cache = {};
+  function __resolve(from, req) {
+    const base = from.split('/').slice(0, -1);
+    const parts = req.split('/');
+    for (const p of parts) {
+      if (!p || p === '.') continue;
+      if (p === '..') base.pop();
+      else base.push(p);
+    }
+    let key = base.join('/');
+    if (!key.endsWith('.js')) key += '.js';
+    return key;
+  }
+  function __require(id) {
+    if (__cache[id]) return __cache[id].exports;
+    if (!__defs[id]) throw new Error('Module not found: ' + id);
+    const mod = { exports: {} };
+    __cache[id] = mod;
+    __defs[id]((req) => __require(__resolve(id, req)), mod, mod.exports);
+    return mod.exports;
+  }
+  global.BakeryCore = {
+    breads: __require('data/breads.js'),
+    failures: __require('data/failures.js'),
+    evaluator: __require('utils/evaluator.js'),
+    renderer: __require('utils/renderer.js')
+  };
+})(window);

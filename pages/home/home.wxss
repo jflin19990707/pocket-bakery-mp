@@ -165,8 +165,8 @@
 /* 菜单区标题 */
 .section-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 6rpx;
   margin: 8rpx 6rpx 20rpx;
 }
 
@@ -174,12 +174,14 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
+  flex-wrap: nowrap;
 }
 
 .section-title {
   font-size: 34rpx;
   font-weight: 800;
   color: #4A301F;
+  white-space: nowrap;
 }
 
 .section-tag {
@@ -190,6 +192,7 @@
   border: 2rpx solid #C8E0C3;
   border-radius: 999rpx;
   padding: 2rpx 14rpx;
+  white-space: nowrap;
 }
 
 .section-hint {
