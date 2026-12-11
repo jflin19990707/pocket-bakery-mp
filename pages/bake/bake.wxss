@@ -137,9 +137,133 @@
 
 .stage-canvas {
   width: 100%;
-  height: 620rpx;
+  height: 580rpx;
   border-radius: 22rpx;
   display: block;
+}
+.stage-canvas.tall {
+  height: 760rpx;
+}
+
+/* 桌面内置真实食材小碗（左右直接摆在木案板两侧） */
+.table-ing-col {
+  position: absolute;
+  top: 22rpx;
+  bottom: 22rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  z-index: 8;
+  pointer-events: none;
+}
+.table-ing-col.left { left: 18rpx; }
+.table-ing-col.right { right: 18rpx; }
+
+.table-dish {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  transition: transform 0.22s ease, opacity 0.24s ease;
+}
+.table-dish.added {
+  opacity: 0;
+  transform: scale(0.35);
+  pointer-events: none;
+}
+.dish-plate {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  background: #FFFDF7;
+  border: 5rpx solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12rpx 24rpx rgba(96, 54, 18, 0.24);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.dish-plate-img { width: 100%; height: 100%; display: block; }
+.dish-tag {
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 251, 242, 0.94);
+  border: 2rpx solid rgba(216, 186, 146, 0.72);
+  font-size: 18rpx;
+  font-weight: 800;
+  color: #543622;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 桌面角落实物道具（黄油棒/片状黄油/喷壶/粉筛/碱水浴） */
+.table-prop-dock {
+  position: absolute;
+  right: 26rpx;
+  bottom: 28rpx;
+  z-index: 8;
+}
+.table-prop-obj {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  transition: transform 0.22s ease, opacity 0.24s ease;
+}
+.table-prop-obj.done-prop {
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+.table-prop-plate {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 36rpx;
+  background: #FFFBF2;
+  border: 5rpx solid #F0C98E;
+  box-shadow: 0 14rpx 30rpx rgba(102, 56, 16, 0.26), 0 6rpx 0 #D8A96B;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.table-prop-img { width: 100%; height: 100%; display: block; }
+.table-prop-label {
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 250, 240, 0.95);
+  border: 2rpx solid #DFBA84;
+  font-size: 19rpx;
+  font-weight: 800;
+  color: #6B3D18;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 中央落点光圈 */
+.center-drop-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 310rpx;
+  height: 310rpx;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 5rpx dashed rgba(224, 134, 52, 0.85);
+  background: rgba(255, 246, 224, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 7;
+}
+.center-drop-ring.ready {
+  border-color: #55934D;
+  background: rgba(226, 246, 220, 0.36);
 }
 
 .toast-pill {

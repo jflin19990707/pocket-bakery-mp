@@ -802,29 +802,25 @@
         topping: '准备入炉 →'
       };
 
+      let tabletopHTML = '';
       let panelHTML = '';
+      const hasBottomPanel = step.type === 'ferment' || step.type === 'bake';
+
       if (step.type === 'mix') {
-        panelHTML = `
-          <div class="panel card">
-            <div class="panel-title">
-              <span>🥣 拖入或点选食材</span>
-              <span><strong id="addedCnt">${state.addedIngredients.length}</strong>/${step.ingredients.length}</span>
+        const half = Math.ceil(ingredientList.length / 2);
+        const leftList = ingredientList.map((ing, i) => ({ ing, i })).slice(0, half);
+        const rightList = ingredientList.map((ing, i) => ({ ing, i })).slice(half);
+        const renderDish = ({ ing, i }) => `
+          <button class="table-dish ${ing.added ? 'added' : ''}" data-ing-idx="${i}" type="button">
+            <div class="dish-plate">
+              <img src="./assets/images/ingredients/${ing.id}.png" alt="${ing.name}" draggable="false" />
             </div>
-            <div class="ing-grid">
-              ${ingredientList.map((ing, i) => `
-                <button class="ing-chip ${ing.added ? 'added' : ''}" data-ing-idx="${i}" type="button">
-                  <div class="ing-thumb-wrap">
-                    <img class="ing-thumb" src="./assets/images/ingredients/${ing.id}.png" alt="${ing.name}" draggable="false" />
-                    ${ing.added ? '<div class="ing-done-mask">✓</div>' : ''}
-                  </div>
-                  <div class="ing-meta">
-                    <span class="ing-name">${ing.name}</span>
-                    <span class="ing-amt">${ing.amount}</span>
-                  </div>
-                </button>
-              `).join('')}
-            </div>
-          </div>
+            <span class="dish-tag">${ing.name} ${ing.amount}</span>
+          </button>
+        `;
+        tabletopHTML = `
+          <div class="table-ing-col left">${leftList.map(renderDish).join('')}</div>
+          <div class="table-ing-col right">${rightList.map(renderDish).join('')}</div>
         `;
       } else if (step.type === 'ferment') {
         const danger = !!(step.meltTemp && state.temp >= step.meltTemp);
@@ -848,87 +844,66 @@
           </div>
         `;
       } else if (step.type === 'roll' && step.needsButterSlab) {
-        panelHTML = `
-          <div class="prop-tray">
-            <button class="prop-btn ${state.butterAdded ? 'done-prop' : ''}" id="butterToolCard" type="button">
-              <div class="prop-visual"><img src="./assets/images/ingredients/butter.png" alt="黄油" draggable="false" /></div>
-              <div class="prop-info">
-                <span class="prop-name">片状黄油 125g</span>
-                <span class="prop-tag" id="placeButterBtn">${state.butterAdded ? '✓ 已裹入' : '⬆️ 拖上案板'}</span>
-              </div>
+        tabletopHTML = `
+          <div class="table-prop-dock">
+            <button class="table-prop-obj ${state.butterAdded ? 'done-prop' : ''}" id="butterToolCard" type="button">
+              <div class="table-prop-plate"><img src="./assets/images/ingredients/butter.png" alt="片状黄油" draggable="false" /></div>
+              <span class="table-prop-label">↖ 片状黄油 125g</span>
             </button>
           </div>
         `;
       } else if (step.type === 'shape' && step.needsCore) {
         const cv = resolveCoreVisual(step.coreName);
-        panelHTML = `
-          <div class="prop-tray">
-            <button class="prop-btn ${state.coreAdded ? 'done-prop' : ''}" id="coreToolCard" type="button">
-              <div class="prop-visual">${cv.img ? `<img src="${cv.img}" alt="${step.coreName}" draggable="false" />` : `<span class="prop-emoji">${cv.emoji}</span>`}</div>
-              <div class="prop-info">
-                <span class="prop-name">${step.coreName}</span>
-                <span class="prop-tag" id="placeCoreBtn">${state.coreAdded ? '✓ 已就位' : '⬆️ 拖上案板'}</span>
-              </div>
+        tabletopHTML = `
+          <div class="table-prop-dock">
+            <button class="table-prop-obj ${state.coreAdded ? 'done-prop' : ''}" id="coreToolCard" type="button">
+              <div class="table-prop-plate">${cv.img ? `<img src="${cv.img}" alt="${step.coreName}" draggable="false" />` : `<span class="prop-emoji">${cv.emoji}</span>`}</div>
+              <span class="table-prop-label">↖ ${step.coreName}</span>
             </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'water-salt') {
-        panelHTML = `
-          <div class="prop-tray">
-            <button class="prop-btn ${state.sprayed ? 'done-prop' : ''}" id="sprayToolCard" type="button">
-              <div class="prop-visual"><span class="prop-emoji">💧</span></div>
-              <div class="prop-info">
-                <span class="prop-name">清水喷雾壶</span>
-                <span class="prop-tag" id="sprayBtn">${state.sprayed ? '✓ 已喷雾 · 点画面撒盐' : '⬆️ 拖上喷水'}</span>
-              </div>
+        tabletopHTML = `
+          <div class="table-prop-dock">
+            <button class="table-prop-obj ${state.sprayed ? 'done-prop' : ''}" id="sprayToolCard" type="button">
+              <div class="table-prop-plate"><span class="prop-emoji">💧</span></div>
+              <span class="table-prop-label">↖ 清水喷雾</span>
             </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'dust-score') {
-        panelHTML = `
-          <div class="prop-tray">
-            <button class="prop-btn ${state.dusted ? 'done-prop' : ''}" id="dustToolCard" type="button">
-              <div class="prop-visual"><img src="./assets/images/ingredients/flour.png" alt="手粉" draggable="false" /></div>
-              <div class="prop-info">
-                <span class="prop-name">雪白手粉筛</span>
-                <span class="prop-tag" id="dustBtn">${state.dusted ? '✓ 已筛粉 · 划开割口' : '⬆️ 拖上筛粉'}</span>
-              </div>
+        tabletopHTML = `
+          <div class="table-prop-dock">
+            <button class="table-prop-obj ${state.dusted ? 'done-prop' : ''}" id="dustToolCard" type="button">
+              <div class="table-prop-plate"><img src="./assets/images/ingredients/flour.png" alt="手粉" draggable="false" /></div>
+              <span class="table-prop-label">↖ 筛雪白粉</span>
             </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'bagel-boil') {
-        panelHTML = `
-          <div class="prop-tray">
-            <button class="prop-btn ${state.boiled ? 'done-prop' : ''}" id="boilToolCard" type="button">
-              <div class="prop-visual"><span class="prop-emoji">🫧</span></div>
-              <div class="prop-info">
-                <span class="prop-name">90°C 糖水锅</span>
-                <span class="prop-tag" id="boilBtn">${state.boiled ? '✓ 已烫煮 · 点画面撒芝麻' : '⬆️ 拖上烫煮'}</span>
-              </div>
+        tabletopHTML = `
+          <div class="table-prop-dock">
+            <button class="table-prop-obj ${state.boiled ? 'done-prop' : ''}" id="boilToolCard" type="button">
+              <div class="table-prop-plate"><span class="prop-emoji">🫧</span></div>
+              <span class="table-prop-label">↖ 糖水烫煮</span>
             </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'lye-bath') {
-        panelHTML = `
-          <div class="prop-tray">
-            <button class="prop-btn ${state.boiled ? 'done-prop' : ''}" id="lyeToolCard" type="button">
-              <div class="prop-visual"><span class="prop-emoji">🧪</span></div>
-              <div class="prop-info">
-                <span class="prop-name">4% 冰碱水浴</span>
-                <span class="prop-tag" id="lyeBtn">${state.boiled ? '✓ 已浸碱 · 点画面撒岩盐' : '⬆️ 拖上浸碱'}</span>
-              </div>
+        tabletopHTML = `
+          <div class="table-prop-dock">
+            <button class="table-prop-obj ${state.boiled ? 'done-prop' : ''}" id="lyeToolCard" type="button">
+              <div class="table-prop-plate"><span class="prop-emoji">🧪</span></div>
+              <span class="table-prop-label">↖ 4% 冰碱水</span>
             </button>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'baguette-score') {
-        panelHTML = `
-          <div class="prop-tray">
-            <button class="prop-btn ${state.dusted ? 'done-prop' : ''}" id="garlicToolCard" type="button">
-              <div class="prop-visual"><span class="prop-emoji">🧄</span></div>
-              <div class="prop-info">
-                <span class="prop-name">蒜蓉欧芹黄油</span>
-                <span class="prop-tag" id="garlicBtn">${state.dusted ? '✓ 已刷油 · 斜划割口' : '⬆️ 拖上刷油'}</span>
-              </div>
+        tabletopHTML = `
+          <div class="table-prop-dock">
+            <button class="table-prop-obj ${state.dusted ? 'done-prop' : ''}" id="garlicToolCard" type="button">
+              <div class="table-prop-plate"><span class="prop-emoji">🧄</span></div>
+              <span class="table-prop-label">↖ 蒜蓉黄油</span>
             </button>
           </div>
         `;
@@ -1000,8 +975,9 @@
           </div>
 
           <div class="canvas-shell card" id="canvasShell">
-            <canvas id="stageCanvas" class="stage-canvas"></canvas>
-            <div class="drop-overlay" id="dropOverlay" hidden><span class="drop-badge" id="dropBadge">⬆️ 拖到操作台松手放入</span></div>
+            <canvas id="stageCanvas" class="stage-canvas ${hasBottomPanel ? '' : 'tall'}"></canvas>
+            <div class="center-drop-ring" id="dropOverlay" hidden><span class="drop-badge" id="dropBadge">松手放入</span></div>
+            ${tabletopHTML}
             <div class="toast-pill ${statusTone}" id="stageFeedback" ${feedbackText ? '' : 'hidden'}>${feedbackText}</div>
           </div>
           <div class="drag-ghost" id="dragGhost" hidden></div>
@@ -1044,12 +1020,13 @@
 
       const getDropCheck = (cx, cy) => {
         const c = document.getElementById('stageCanvas');
-        if (!c) return { over: false, x: 160, y: 120 };
+        if (!c) return { over: false, x: 160, y: 180 };
         const r = c.getBoundingClientRect();
-        const pad = 22;
-        const over = cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad;
         const x = Math.max(24, Math.min(r.width - 24, cx - r.left));
         const y = Math.max(24, Math.min(r.height - 24, cy - r.top));
+        const centerDist = Math.hypot(x - r.width / 2, y - r.height / 2);
+        const dropRadius = Math.min(r.width, r.height) * 0.44;
+        const over = centerDist <= dropRadius;
         return { over, x, y, w: r.width, h: r.height };
       };
 
@@ -1113,8 +1090,8 @@
           if (shell) shell.classList.toggle('drop-ready', isOver);
           if (badge) {
             badge.textContent = isOver
-              ? `✨ 松手放入「${opts.label}」！`
-              : `⬆️ 拖到上方操作台松手放入`;
+              ? `✨ 松手放入`
+              : `拖入中央`;
           }
         }
       });
@@ -1129,7 +1106,7 @@
           if (check.over) {
             opts.onTrigger({ x: check.x, y: check.y, dragged: true });
           } else {
-            showToast('拖到上方操作台松手放入，或直接轻点哦');
+            showToast('拖到中央松手即可放入，或轻点放入');
           }
         } else {
           opts.onTrigger({ x: (check.w || 320) / 2, y: (check.h || 240) / 2 - 12, dragged: false });

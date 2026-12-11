@@ -1665,7 +1665,10 @@ function drawRealisticBowlIngredient(ctx, ing, idx, bowlR, stir, t) {
 function drawMixStage(ctx, w, h, cx, cy, step, state, t) {
   drawBakeryTable(ctx, w, h, false);
 
-  const bowlR = Math.min(w, h) * 0.39;
+  const addedNow = state.addedIngredients || [];
+  const allAddedNow = addedNow.length >= step.ingredients.length;
+  // 给桌面左右两侧的真实食材小碗留出宽敞摆放空间，全部倒入后大陶盆略微舒展
+  const bowlR = allAddedNow ? Math.min(w * 0.32, h * 0.34) : Math.min(w * 0.265, h * 0.29);
 
   // 真实桌面落影（柔和漫反射影）
   const shadowGrad = ctx.createRadialGradient(cx + 6, cy + 12, bowlR * 0.6, cx + 6, cy + 12, bowlR * 1.15);
@@ -1789,7 +1792,7 @@ function drawMixStage(ctx, w, h, cx, cy, step, state, t) {
     ctx.fillStyle = '#A88C70';
     ctx.font = '12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('拖入下方食材 ↓', cx, cy + 4);
+    ctx.fillText('拖入两侧食材', cx, cy + 4);
   }
   ctx.restore();
 

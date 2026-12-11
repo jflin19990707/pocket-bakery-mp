@@ -23,8 +23,10 @@ Page({
     idealHintText: '',
     nextBtnLabel: '完成这一步，继续 →',
 
-    // 和面
+    // 和面（左右两侧桌面真实食材碗）
     ingredientList: [],
+    leftIngredients: [],
+    rightIngredients: [],
     addedCount: 0,
 
     // 发酵
@@ -296,7 +298,11 @@ Page({
     };
 
     if (step.type === 'mix') {
-      patch.ingredientList = step.ingredients.map((ing) => ({ ...ing, added: false }));
+      const fullList = step.ingredients.map((ing, i) => ({ ...ing, added: false, origIdx: i }));
+      const half = Math.ceil(fullList.length / 2);
+      patch.ingredientList = fullList;
+      patch.leftIngredients = fullList.slice(0, half);
+      patch.rightIngredients = fullList.slice(half);
       patch.addedCount = 0;
       patch.nextBtnLabel = '下一步 →';
     } else if (step.type === 'knead') {
@@ -342,8 +348,37 @@ Page({
 
     this.setData(patch, () => {
       this.syncMeter();
+      this.resizeCanvasIfNeeded();
       this.refreshRect();
     });
+  },
+
+  resizeCanvasIfNeeded() {
+    if (!this._canvas || !this._ctx) return;
+    wx.createSelectorQuery()
+      .select('#stageCanvas')
+      .fields({ size: true, rect: true })
+      .exec((res) => {
+        if (!res || !res[0]) return;
+        const width = res[0].width || this._w || 320;
+        const height = res[0].height || this._h || 340;
+        if (Math.abs(height - this._h) > 4 || Math.abs(width - this._w) > 4) {
+          const dpr = (wx.getWindowInfo ? wx.getWindowInfo().pixelRatio : wx.getSystemInfoSync().pixelRatio) || 2;
+          this._canvas.width = Math.round(width * dpr);
+          this._canvas.height = Math.round(height * dpr);
+          this._ctx.setTransform ? this._ctx.setTransform(dpr, 0, 0, dpr, 0, 0) : this._ctx.scale(dpr, dpr);
+          this._w = width;
+          this._h = height;
+        }
+        this._rect = {
+          left: res[0].left,
+          top: res[0].top,
+          right: res[0].left + width,
+          bottom: res[0].top + height,
+          width,
+          height
+        };
+      });
   },
 
   onToggleTip() {
@@ -722,9 +757,11 @@ Page({
     const now = Date.now();
     if (now - drag.lastRender < 28) return;
     drag.lastRender = now;
-    const r = this._rect || { left: 0, top: 0, right: 320, bottom: 260 };
-    const pad = 22;
-    const over = cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad;
+    const r = this._rect || { left: 0, top: 0, width: this._w || 320, height: this._h || 360 };
+    const relX = cx - r.left;
+    const relY = cy - r.top;
+    const centerDist = Math.hypot(relX - r.width / 2, relY - r.height / 2);
+    const over = centerDist <= Math.min(r.width, r.height) * 0.44;
     this.setData({
       dragActive: true,
       dragOverCanvas: over,
@@ -745,14 +782,16 @@ Page({
     }
     if (!drag || this.isDragKindDone(drag.kind, drag.index)) return;
 
-    const r = this._rect || { left: 0, top: 0, right: this._w || 320, bottom: this._h || 240, width: this._w || 320, height: this._h || 240 };
+    const r = this._rect || { left: 0, top: 0, width: this._w || 320, height: this._h || 360 };
     const cx = touch ? touch.clientX : (r.left + r.width / 2);
     const cy = touch ? touch.clientY : (r.top + r.height / 2);
-    const pad = 22;
-    const over = cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad;
+    const relX = cx - r.left;
+    const relY = cy - r.top;
+    const centerDist = Math.hypot(relX - r.width / 2, relY - r.height / 2);
+    const over = centerDist <= Math.min(r.width, r.height) * 0.44;
 
     if (drag.started && !over) {
-      wx.showToast({ title: '拖到上方操作台松手放入，或直接轻点哦', icon: 'none', duration: 1400 });
+      wx.showToast({ title: '拖到中央松手即可放入，或轻点放入', icon: 'none', duration: 1400 });
       return;
     }
 
@@ -813,8 +852,9 @@ Page({
     this._state.lastIngredientType = ing.type;
     this._state.addedIngredients.push({ ...ing });
 
-    // 使用不可变新数组更新，避免直接修改 this.data 引起渲染不同步
+    // 使用不可变新数组同步更新左右桌面小碗
     const nextList = curList.map((item, i) => (i === idx ? { ...item, added: true } : item));
+    const half = Math.ceil(nextList.length / 2);
 
     sound.play('sprinkle', 60);
     sound.vibrate('light');
@@ -835,6 +875,8 @@ Page({
     this.setData(
       {
         ingredientList: nextList,
+        leftIngredients: nextList.slice(0, half),
+        rightIngredients: nextList.slice(half),
         addedCount: this._state.addedIngredients.length,
         feedbackText,
         statusTone

@@ -1,5 +1,5 @@
 <view class="bake-page safe-bottom">
-  <!-- 极简紧凑顶栏：把屏幕空间留给超大烘焙操作台 -->
+  <!-- 极简紧凑顶栏：把几乎整块屏幕留给烘焙木案板 -->
   <view class="top-focus card-cream">
     <view class="progress-head">
       <view class="head-left">
@@ -22,12 +22,12 @@
     </view>
   </view>
 
-  <!-- 超大主角级 Canvas 2D 烘焙操作台 -->
+  <!-- 超大沉浸式 Canvas 2D 烘焙木案板（真实食材碗与实物道具直接摆在案板上！） -->
   <view class="canvas-shell card {{dragActive ? (dragOverCanvas ? 'drop-ready' : 'drop-active') : (statusTone === 'good' ? 'glow-good' : statusTone === 'warn' ? 'glow-warn' : '')}}">
     <canvas
       type="2d"
       id="stageCanvas"
-      class="stage-canvas"
+      class="stage-canvas {{(currentStep.type !== 'ferment' && currentStep.type !== 'bake') ? 'tall' : ''}}"
       disable-scroll="true"
       bindtouchstart="onCanvasTouchStart"
       catchtouchmove="onCanvasTouchMove"
@@ -35,8 +35,173 @@
       bindtouchcancel="onCanvasTouchEnd"
     ></canvas>
 
-    <view class="drop-overlay {{dragOverCanvas ? 'ready' : ''}}" wx:if="{{dragActive}}">
-      <text class="drop-badge">{{dragOverCanvas ? '✨ 松手放入「' + dragLabel + '」！' : '⬆️ 拖到上方操作台松手放入'}}</text>
+    <!-- 中央落点光圈（拖拽起食材/道具时出现） -->
+    <view class="center-drop-ring {{dragOverCanvas ? 'ready' : ''}}" wx:if="{{dragActive}}">
+      <text class="drop-badge">{{dragOverCanvas ? '✨ 松手放入' : '拖入中央'}}</text>
+    </view>
+
+    <!-- 桌面左侧真实食材小碗 -->
+    <view class="table-ing-col left" wx:if="{{currentStep.type === 'mix'}}">
+      <view
+        class="table-dish {{item.added ? 'added' : ''}}"
+        wx:for="{{leftIngredients}}"
+        wx:key="id"
+        bindtouchstart="onDragItemStart"
+        catchtouchmove="onDragItemMove"
+        bindtouchend="onDragItemEnd"
+        bindtouchcancel="onDragItemCancel"
+        data-kind="ingredient"
+        data-index="{{item.origIdx}}"
+        data-id="{{item.id}}"
+        data-label="{{item.name}} {{item.amount}}"
+        data-img="/assets/images/ingredients/{{item.id}}.png"
+      >
+        <view class="dish-plate">
+          <image class="dish-plate-img" src="/assets/images/ingredients/{{item.id}}.png" mode="aspectFill" />
+        </view>
+        <text class="dish-tag">{{item.name}} {{item.amount}}</text>
+      </view>
+    </view>
+
+    <!-- 桌面右侧真实食材小碗 -->
+    <view class="table-ing-col right" wx:if="{{currentStep.type === 'mix'}}">
+      <view
+        class="table-dish {{item.added ? 'added' : ''}}"
+        wx:for="{{rightIngredients}}"
+        wx:key="id"
+        bindtouchstart="onDragItemStart"
+        catchtouchmove="onDragItemMove"
+        bindtouchend="onDragItemEnd"
+        bindtouchcancel="onDragItemCancel"
+        data-kind="ingredient"
+        data-index="{{item.origIdx}}"
+        data-id="{{item.id}}"
+        data-label="{{item.name}} {{item.amount}}"
+        data-img="/assets/images/ingredients/{{item.id}}.png"
+      >
+        <view class="dish-plate">
+          <image class="dish-plate-img" src="/assets/images/ingredients/{{item.id}}.png" mode="aspectFill" />
+        </view>
+        <text class="dish-tag">{{item.name}} {{item.amount}}</text>
+      </view>
+    </view>
+
+    <!-- 桌面角落实物道具：开酥片状黄油 -->
+    <view class="table-prop-dock" wx:if="{{currentStep.type === 'roll' && currentStep.needsButterSlab}}">
+      <view
+        class="table-prop-obj {{butterAdded ? 'done-prop' : ''}}"
+        bindtouchstart="onDragItemStart"
+        catchtouchmove="onDragItemMove"
+        bindtouchend="onDragItemEnd"
+        bindtouchcancel="onDragItemCancel"
+        data-kind="butter"
+        data-label="片状黄油 125g"
+        data-img="/assets/images/ingredients/butter.png"
+      >
+        <view class="table-prop-plate">
+          <image class="table-prop-img" src="/assets/images/ingredients/butter.png" mode="aspectFill" />
+        </view>
+        <text class="table-prop-label">↖ 片状黄油 125g</text>
+      </view>
+    </view>
+
+    <!-- 桌面角落实物道具：整形核心配料（冰黄油棒/奶酪/红豆/油纸/酥皮等） -->
+    <view class="table-prop-dock" wx:if="{{currentStep.type === 'shape' && currentStep.needsCore}}">
+      <view
+        class="table-prop-obj {{coreAdded ? 'done-prop' : ''}}"
+        bindtouchstart="onDragItemStart"
+        catchtouchmove="onDragItemMove"
+        bindtouchend="onDragItemEnd"
+        bindtouchcancel="onDragItemCancel"
+        data-kind="core"
+        data-label="{{currentStep.coreName}}"
+        data-img="{{coreImg}}"
+        data-emoji="{{coreEmoji}}"
+      >
+        <view class="table-prop-plate">
+          <image class="table-prop-img" wx:if="{{coreImg}}" src="{{coreImg}}" mode="aspectFill" />
+          <text class="prop-emoji" wx:else>{{coreEmoji}}</text>
+        </view>
+        <text class="table-prop-label">↖ {{currentStep.coreName}}</text>
+      </view>
+    </view>
+
+    <!-- 桌面角落实物道具：表面处理工具（喷壶/粉筛/糖水锅/碱水浴/蒜蓉刷） -->
+    <view class="table-prop-dock" wx:if="{{currentStep.type === 'topping' && (currentStep.mode === 'water-salt' || currentStep.mode === 'dust-score' || currentStep.mode === 'bagel-boil' || currentStep.mode === 'baguette-score' || currentStep.mode === 'lye-bath')}}">
+      <view
+        class="table-prop-obj {{sprayed ? 'done-prop' : ''}}"
+        wx:if="{{currentStep.mode === 'water-salt'}}"
+        bindtouchstart="onDragItemStart"
+        catchtouchmove="onDragItemMove"
+        bindtouchend="onDragItemEnd"
+        bindtouchcancel="onDragItemCancel"
+        data-kind="spray"
+        data-label="清水喷雾"
+        data-emoji="💧"
+      >
+        <view class="table-prop-plate"><text class="prop-emoji">💧</text></view>
+        <text class="table-prop-label">↖ 清水喷雾</text>
+      </view>
+
+      <view
+        class="table-prop-obj {{dusted ? 'done-prop' : ''}}"
+        wx:if="{{currentStep.mode === 'dust-score'}}"
+        bindtouchstart="onDragItemStart"
+        catchtouchmove="onDragItemMove"
+        bindtouchend="onDragItemEnd"
+        bindtouchcancel="onDragItemCancel"
+        data-kind="dust"
+        data-label="筛雪白粉"
+        data-img="/assets/images/ingredients/flour.png"
+      >
+        <view class="table-prop-plate"><image class="table-prop-img" src="/assets/images/ingredients/flour.png" mode="aspectFill" /></view>
+        <text class="table-prop-label">↖ 筛雪白粉</text>
+      </view>
+
+      <view
+        class="table-prop-obj {{boiled ? 'done-prop' : ''}}"
+        wx:if="{{currentStep.mode === 'bagel-boil'}}"
+        bindtouchstart="onDragItemStart"
+        catchtouchmove="onDragItemMove"
+        bindtouchend="onDragItemEnd"
+        bindtouchcancel="onDragItemCancel"
+        data-kind="boil"
+        data-label="糖水烫煮"
+        data-emoji="🫧"
+      >
+        <view class="table-prop-plate"><text class="prop-emoji">🫧</text></view>
+        <text class="table-prop-label">↖ 糖水烫煮</text>
+      </view>
+
+      <view
+        class="table-prop-obj {{boiled ? 'done-prop' : ''}}"
+        wx:if="{{currentStep.mode === 'lye-bath'}}"
+        bindtouchstart="onDragItemStart"
+        catchtouchmove="onDragItemMove"
+        bindtouchend="onDragItemEnd"
+        bindtouchcancel="onDragItemCancel"
+        data-kind="lye"
+        data-label="4% 冰碱水"
+        data-emoji="🧪"
+      >
+        <view class="table-prop-plate"><text class="prop-emoji">🧪</text></view>
+        <text class="table-prop-label">↖ 4% 冰碱水</text>
+      </view>
+
+      <view
+        class="table-prop-obj {{dusted ? 'done-prop' : ''}}"
+        wx:if="{{currentStep.mode === 'baguette-score'}}"
+        bindtouchstart="onDragItemStart"
+        catchtouchmove="onDragItemMove"
+        bindtouchend="onDragItemEnd"
+        bindtouchcancel="onDragItemCancel"
+        data-kind="garlic"
+        data-label="蒜蓉黄油"
+        data-emoji="🧄"
+      >
+        <view class="table-prop-plate"><text class="prop-emoji">🧄</text></view>
+        <text class="table-prop-label">↖ 蒜蓉黄油</text>
+      </view>
     </view>
 
     <view class="toast-pill {{statusTone}}" wx:if="{{feedbackText}}">
@@ -68,41 +233,6 @@
         <view class="meter-fill {{statusTone}}" style="width: {{meterPercent}}%;"></view>
       </view>
       <text class="meter-value {{statusTone}}">{{meterValueText}}</text>
-    </view>
-  </view>
-
-  <!-- 实物备料小碗托盘 -->
-  <view class="panel card" wx:if="{{currentStep.type === 'mix'}}">
-    <view class="panel-title">
-      <text>🥣 拖入或点选食材</text>
-      <text>{{addedCount}}/{{currentStep.ingredients.length}}</text>
-    </view>
-    <view class="ing-grid">
-      <view
-        class="ing-chip {{item.added ? 'added' : ''}}"
-        hover-class="ing-chip-hover"
-        hover-stay-time="100"
-        wx:for="{{ingredientList}}"
-        wx:key="id"
-        bindtouchstart="onDragItemStart"
-        catchtouchmove="onDragItemMove"
-        bindtouchend="onDragItemEnd"
-        bindtouchcancel="onDragItemCancel"
-        data-kind="ingredient"
-        data-index="{{index}}"
-        data-id="{{item.id}}"
-        data-label="{{item.name}} {{item.amount}}"
-        data-img="/assets/images/ingredients/{{item.id}}.png"
-      >
-        <view class="ing-thumb-wrap">
-          <image class="ing-thumb" src="/assets/images/ingredients/{{item.id}}.png" mode="aspectFill" />
-          <view class="ing-done-mask" wx:if="{{item.added}}">✓</view>
-        </view>
-        <view class="ing-meta">
-          <text class="ing-name">{{item.name}}</text>
-          <text class="ing-amt">{{item.amount}}</text>
-        </view>
-      </view>
     </view>
   </view>
 
@@ -141,145 +271,6 @@
       </view>
       <view class="btn-secondary poke-btn" bindtap="onPokeTest">
         <text>👆 戳洞</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- 实物托盘：开酥片状黄油 -->
-  <view class="prop-tray" wx:if="{{currentStep.type === 'roll' && currentStep.needsButterSlab}}">
-    <view
-      class="prop-btn {{butterAdded ? 'done-prop' : ''}}"
-      bindtouchstart="onDragItemStart"
-      catchtouchmove="onDragItemMove"
-      bindtouchend="onDragItemEnd"
-      bindtouchcancel="onDragItemCancel"
-      data-kind="butter"
-      data-label="片状黄油 125g"
-      data-img="/assets/images/ingredients/butter.png"
-    >
-      <view class="prop-visual">
-        <image class="prop-visual-img" src="/assets/images/ingredients/butter.png" mode="aspectFill" />
-      </view>
-      <view class="prop-info">
-        <text class="prop-name">片状黄油 125g</text>
-        <text class="prop-tag">{{butterAdded ? '✓ 已裹入' : '⬆️ 拖上案板'}}</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- 实物托盘：整形核心配料（黄油棒/奶酪/红豆/油纸/酥皮等） -->
-  <view class="prop-tray" wx:if="{{currentStep.type === 'shape' && currentStep.needsCore}}">
-    <view
-      class="prop-btn {{coreAdded ? 'done-prop' : ''}}"
-      bindtouchstart="onDragItemStart"
-      catchtouchmove="onDragItemMove"
-      bindtouchend="onDragItemEnd"
-      bindtouchcancel="onDragItemCancel"
-      data-kind="core"
-      data-label="{{currentStep.coreName}}"
-      data-img="{{coreImg}}"
-      data-emoji="{{coreEmoji}}"
-    >
-      <view class="prop-visual">
-        <image class="prop-visual-img" wx:if="{{coreImg}}" src="{{coreImg}}" mode="aspectFill" />
-        <text class="prop-emoji" wx:else>{{coreEmoji}}</text>
-      </view>
-      <view class="prop-info">
-        <text class="prop-name">{{currentStep.coreName}}</text>
-        <text class="prop-tag">{{coreAdded ? '✓ 已就位' : '⬆️ 拖上案板'}}</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- 实物托盘：表面处理工具（喷壶/粉筛/糖水锅/碱水浴/蒜蓉刷） -->
-  <view class="prop-tray" wx:if="{{currentStep.type === 'topping' && (currentStep.mode === 'water-salt' || currentStep.mode === 'dust-score' || currentStep.mode === 'bagel-boil' || currentStep.mode === 'baguette-score' || currentStep.mode === 'lye-bath')}}">
-    <view
-      class="prop-btn {{sprayed ? 'done-prop' : ''}}"
-      wx:if="{{currentStep.mode === 'water-salt'}}"
-      bindtouchstart="onDragItemStart"
-      catchtouchmove="onDragItemMove"
-      bindtouchend="onDragItemEnd"
-      bindtouchcancel="onDragItemCancel"
-      data-kind="spray"
-      data-label="清水喷雾壶"
-      data-emoji="💧"
-    >
-      <view class="prop-visual"><text class="prop-emoji">💧</text></view>
-      <view class="prop-info">
-        <text class="prop-name">清水喷雾壶</text>
-        <text class="prop-tag">{{sprayed ? '✓ 已喷雾 · 点画面撒盐' : '⬆️ 拖上喷水'}}</text>
-      </view>
-    </view>
-
-    <view
-      class="prop-btn {{dusted ? 'done-prop' : ''}}"
-      wx:if="{{currentStep.mode === 'dust-score'}}"
-      bindtouchstart="onDragItemStart"
-      catchtouchmove="onDragItemMove"
-      bindtouchend="onDragItemEnd"
-      bindtouchcancel="onDragItemCancel"
-      data-kind="dust"
-      data-label="雪白手粉筛"
-      data-img="/assets/images/ingredients/flour.png"
-    >
-      <view class="prop-visual"><image class="prop-visual-img" src="/assets/images/ingredients/flour.png" mode="aspectFill" /></view>
-      <view class="prop-info">
-        <text class="prop-name">雪白手粉筛</text>
-        <text class="prop-tag">{{dusted ? '✓ 已筛粉 · 划开割口' : '⬆️ 拖上筛粉'}}</text>
-      </view>
-    </view>
-
-    <view
-      class="prop-btn {{boiled ? 'done-prop' : ''}}"
-      wx:if="{{currentStep.mode === 'bagel-boil'}}"
-      bindtouchstart="onDragItemStart"
-      catchtouchmove="onDragItemMove"
-      bindtouchend="onDragItemEnd"
-      bindtouchcancel="onDragItemCancel"
-      data-kind="boil"
-      data-label="90°C 糖水锅"
-      data-emoji="🫧"
-    >
-      <view class="prop-visual"><text class="prop-emoji">🫧</text></view>
-      <view class="prop-info">
-        <text class="prop-name">90°C 糖水锅</text>
-        <text class="prop-tag">{{boiled ? '✓ 已烫煮 · 点画面撒芝麻' : '⬆️ 拖上烫煮'}}</text>
-      </view>
-    </view>
-
-    <view
-      class="prop-btn {{boiled ? 'done-prop' : ''}}"
-      wx:if="{{currentStep.mode === 'lye-bath'}}"
-      bindtouchstart="onDragItemStart"
-      catchtouchmove="onDragItemMove"
-      bindtouchend="onDragItemEnd"
-      bindtouchcancel="onDragItemCancel"
-      data-kind="lye"
-      data-label="4% 冰碱水浴"
-      data-emoji="🧪"
-    >
-      <view class="prop-visual"><text class="prop-emoji">🧪</text></view>
-      <view class="prop-info">
-        <text class="prop-name">4% 冰碱水浴</text>
-        <text class="prop-tag">{{boiled ? '✓ 已浸碱 · 点画面撒岩盐' : '⬆️ 拖上浸碱'}}</text>
-      </view>
-    </view>
-
-    <view
-      class="prop-btn {{dusted ? 'done-prop' : ''}}"
-      wx:if="{{currentStep.mode === 'baguette-score'}}"
-      bindtouchstart="onDragItemStart"
-      catchtouchmove="onDragItemMove"
-      bindtouchend="onDragItemEnd"
-      bindtouchcancel="onDragItemCancel"
-      data-kind="garlic"
-      data-label="蒜蓉欧芹黄油"
-      data-emoji="🧄"
-    >
-      <view class="prop-visual"><text class="prop-emoji">🧄</text></view>
-      <view class="prop-info">
-        <text class="prop-name">蒜蓉欧芹黄油</text>
-        <text class="prop-tag">{{dusted ? '✓ 已刷油 · 斜划割口' : '⬆️ 拖上刷油'}}</text>
       </view>
     </view>
   </view>

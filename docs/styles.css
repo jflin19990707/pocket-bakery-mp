@@ -486,13 +486,164 @@ html, body {
 
 .stage-canvas {
   width: 100%;
-  height: 348px;
+  height: 332px;
   border-radius: 12px;
   display: block;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   cursor: grab;
+}
+.stage-canvas.tall {
+  height: 432px;
+}
+
+/* 桌面内置真实食材小碗（左右排布在木案板两侧，直接拖入中央陶盆） */
+.table-ing-col {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 4px;
+  z-index: 8;
+  pointer-events: none;
+}
+.table-ing-col.left { left: 10px; }
+.table-ing-col.right { right: 10px; }
+
+.table-dish {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: inherit;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+.table-dish:active { transform: scale(1.06); cursor: grabbing; }
+.table-dish.dragging { opacity: 0.28; transform: scale(0.9); }
+.table-dish.added { opacity: 0; transform: scale(0.35); pointer-events: none; }
+
+.dish-plate {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FAF2E4 100%);
+  border: 2.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 7px 14px rgba(96, 54, 18, 0.24), 0 2px 4px rgba(96, 54, 18, 0.14), inset 0 -2px 6px rgba(176, 128, 76, 0.18);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.dish-plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dish-tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 251, 242, 0.92);
+  border: 1px solid rgba(216, 186, 146, 0.72);
+  box-shadow: 0 2px 5px rgba(96, 54, 18, 0.12);
+  font-size: 10px;
+  font-weight: 800;
+  color: #543622;
+  white-space: nowrap;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+/* 桌面角落实物道具（黄油棒/片状黄油/喷壶/粉筛/碱水浴等，直接放在木案板角上拖入中央） */
+@keyframes propFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.table-prop-dock {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  z-index: 8;
+}
+.table-prop-obj {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: inherit;
+  animation: propFloat 2.4s ease-in-out infinite;
+  transition: transform 0.22s ease, opacity 0.24s ease;
+}
+.table-prop-obj:active { animation: none; transform: scale(1.06); cursor: grabbing; }
+.table-prop-obj.dragging { animation: none; opacity: 0.28; transform: scale(0.9); }
+.table-prop-obj.done-prop { animation: none; opacity: 0; transform: scale(0.4); pointer-events: none; }
+
+.table-prop-plate {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FFF3DF 100%);
+  border: 2.5px solid #F0C98E;
+  box-shadow: 0 8px 18px rgba(102, 56, 16, 0.26), 0 3px 0 #D8A96B;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.table-prop-plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.table-prop-plate .prop-emoji { font-size: 34px; line-height: 1; }
+.table-prop-label {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.95);
+  border: 1px solid #DFBA84;
+  box-shadow: 0 3px 8px rgba(98, 54, 18, 0.16);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #6B3D18;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 中央目标落点光圈（拖起食材/道具时在陶盆/面团中央亮起） */
+.center-drop-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176px;
+  height: 176px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2.5px dashed rgba(224, 134, 52, 0.85);
+  background: rgba(255, 246, 224, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 7;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.center-drop-ring[hidden] { display: none; }
+.center-drop-ring.ready {
+  transform: translate(-50%, -50%) scale(1.06);
+  border-color: #55934D;
+  background: rgba(226, 246, 220, 0.36);
 }
 
 .stage-canvas:active { cursor: grabbing; }
