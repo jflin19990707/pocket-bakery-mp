@@ -136,7 +136,8 @@ function drawBreadIcon(ctx, cx, cy, scale, breadId, options = {}) {
     brownness = 1,
     steam = false,
     t = 0,
-    frosting = true
+    frosting = true,
+    showToppings = true
   } = options;
 
   function crustTone(rawHex, goldHex, burntHex = '#231A17') {
@@ -165,14 +166,16 @@ function drawBreadIcon(ctx, cx, cy, scale, breadId, options = {}) {
     const hiCol = crustTone('#FFF9EC', '#F9CF7A');
     const seamCol = crustTone('#E2CCA6', '#B3621E');
 
-    // 底部被黄油煎脆的深琥珀色裙边
-    const skirtGrad = ctx.createLinearGradient(0, 12, 0, 34);
-    skirtGrad.addColorStop(0, crustTone('#EAD6B0', '#C66E1D'));
-    skirtGrad.addColorStop(1, crustTone('#D3B98E', '#8F4410'));
-    ctx.fillStyle = skirtGrad;
-    ctx.beginPath();
-    ctx.ellipse(0, 21, 55, 14, 0, 0, Math.PI * 2);
-    ctx.fill();
+    // 底部被黄油煎脆的深琥珀色裙边（生面团未烘烤时不显示焦脆裙边）
+    if (brownness > 0.3) {
+      const skirtGrad = ctx.createLinearGradient(0, 12, 0, 34);
+      skirtGrad.addColorStop(0, crustTone('#EAD6B0', '#C66E1D'));
+      skirtGrad.addColorStop(1, crustTone('#D3B98E', '#8F4410'));
+      ctx.fillStyle = skirtGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 21, 55, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     // 绘制从两侧向中央叠加的 5 个立体面卷
     const segments = [
@@ -209,46 +212,50 @@ function drawBreadIcon(ctx, cx, cy, scale, breadId, options = {}) {
       ctx.restore();
     });
 
-    // 真实烘焙微焦斑点纹理
-    for (let i = 0; i < 24; i++) {
-      const a = seededRand(i * 3.1) * Math.PI * 2;
-      const dist = seededRand(i * 7.7) * 42;
-      ctx.fillStyle = `rgba(115, 55, 14, ${0.06 + seededRand(i) * 0.08})`;
-      ctx.beginPath();
-      ctx.arc(Math.cos(a) * dist, Math.sin(a) * dist * 0.45, 0.9 + seededRand(i + 2) * 1.4, 0, Math.PI * 2);
-      ctx.fill();
+    // 真实烘焙微焦斑点纹理（仅烘烤上色后出现）
+    if (brownness > 0.32) {
+      for (let i = 0; i < 24; i++) {
+        const a = seededRand(i * 3.1) * Math.PI * 2;
+        const dist = seededRand(i * 7.7) * 42;
+        ctx.fillStyle = `rgba(115, 55, 14, ${(0.06 + seededRand(i) * 0.08) * Math.min(1, brownness)})`;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * dist, Math.sin(a) * dist * 0.45, 0.9 + seededRand(i + 2) * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
-    // 晶莹半透明马尔顿片状海盐结晶
-    const salts = [
-      { x: -12, y: -15, s: 4.1, rot: 0.4 },
-      { x: 4, y: -19, s: 4.6, rot: -0.3 },
-      { x: 16, y: -10, s: 3.6, rot: 0.9 },
-      { x: -24, y: -5, s: 3.2, rot: -0.7 },
-      { x: 24, y: -2, s: 3.0, rot: 0.2 },
-      { x: -2, y: -7, s: 3.3, rot: 0.5 }
-    ];
-    salts.forEach((s) => {
-      ctx.save();
-      ctx.translate(s.x, s.y);
-      ctx.rotate(s.rot);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.beginPath();
-      ctx.moveTo(0, -s.s);
-      ctx.lineTo(s.s * 0.85, 0);
-      ctx.lineTo(0, s.s * 0.72);
-      ctx.lineTo(-s.s * 0.85, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = 'rgba(205, 222, 232, 0.5)';
-      ctx.beginPath();
-      ctx.moveTo(0, -s.s);
-      ctx.lineTo(s.s * 0.85, 0);
-      ctx.lineTo(0, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    });
+    // 晶莹半透明马尔顿片状海盐结晶（撒盐步之前不提前画！）
+    if (showToppings && brownness > 0.25) {
+      const salts = [
+        { x: -12, y: -15, s: 4.1, rot: 0.4 },
+        { x: 4, y: -19, s: 4.6, rot: -0.3 },
+        { x: 16, y: -10, s: 3.6, rot: 0.9 },
+        { x: -24, y: -5, s: 3.2, rot: -0.7 },
+        { x: 24, y: -2, s: 3.0, rot: 0.2 },
+        { x: -2, y: -7, s: 3.3, rot: 0.5 }
+      ];
+      salts.forEach((s) => {
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.rot);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.beginPath();
+        ctx.moveTo(0, -s.s);
+        ctx.lineTo(s.s * 0.85, 0);
+        ctx.lineTo(0, s.s * 0.72);
+        ctx.lineTo(-s.s * 0.85, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = 'rgba(205, 222, 232, 0.5)';
+        ctx.beginPath();
+        ctx.moveTo(0, -s.s);
+        ctx.lineTo(s.s * 0.85, 0);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+    }
   } else if (breadId === 'croissant') {
     // 法式牛角可颂：27层酥皮层次 + 蛋液琉璃琥珀光泽 + 细碎酥皮屑
     const mainCol = crustTone('#F7E8C9', '#D57D2A');
@@ -1607,12 +1614,22 @@ function drawRollStage(ctx, w, h, cx, cy, bread, step, state, t) {
   }
   ctx.restore();
 
-  // 真实立体榉木擀面杖（带柱面反光与案板落影）
-  const pinY = state.pointer ? Math.max(44, Math.min(h - 44, state.pointer.y)) : cy + Math.sin(t * 3) * 32;
+  // 真实立体榉木擀面杖（带滚动木纹条、柱面压痕阴影与案板落影）
+  const pinY = state.pointer ? Math.max(44, Math.min(h - 44, state.pointer.y)) : cy + Math.sin(t * 2.6) * 28;
+  const pinAngle = state.pinAngle !== undefined ? state.pinAngle : Math.sin(t * 2.6) * 2.2;
   ctx.save();
   ctx.translate(cx, pinY);
+
+  // 擀面杖在面片上压出的柔和凹槽阴影
+  const groove = ctx.createLinearGradient(0, -16, 0, 22);
+  groove.addColorStop(0, 'rgba(130, 88, 46, 0)');
+  groove.addColorStop(0.5, 'rgba(116, 74, 34, 0.22)');
+  groove.addColorStop(1, 'rgba(130, 88, 46, 0)');
+  ctx.fillStyle = groove;
+  ctx.fillRect(-74, -14, 148, 34);
+
   ctx.fillStyle = 'rgba(92, 54, 22, 0.22)';
-  roundRectPath(ctx, -84, 8, 168, 15, 7);
+  roundRectPath(ctx, -84, 9, 168, 14, 7);
   ctx.fill();
 
   const handleGrad = ctx.createLinearGradient(0, -6, 0, 8);
@@ -1633,141 +1650,374 @@ function drawRollStage(ctx, w, h, cx, cy, bread, step, state, t) {
   ctx.fillStyle = pinGrad;
   roundRectPath(ctx, -76, -10, 152, 23, 8);
   ctx.fill();
+
+  // 随滚动角度真实转动位移的榉木年轮木纹
+  ctx.save();
+  roundRectPath(ctx, -76, -10, 152, 23, 8);
+  ctx.clip();
+  ctx.strokeStyle = 'rgba(126, 76, 32, 0.26)';
+  ctx.lineWidth = 1.6;
+  for (let i = 0; i < 4; i++) {
+    const phase = ((pinAngle * 0.5 + i * 1.57) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    if (phase < Math.PI) {
+      const gy = -9 + Math.sin(phase) * 20;
+      ctx.beginPath();
+      ctx.moveTo(-74, gy);
+      ctx.bezierCurveTo(-24, gy - 1.5, 24, gy + 1.5, 74, gy);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+
   ctx.fillStyle = 'rgba(255, 252, 244, 0.45)';
   roundRectPath(ctx, -70, -7, 140, 4, 2);
   ctx.fill();
   ctx.restore();
 }
 
+/**
+ * 物理真实感生面团卷筒渲染器：
+ * 随着滚动进度与旋转角度，逐圈叠加生面团阶梯层次、滚动接缝与底部真实压影
+ */
+function drawSteppedRawDoughRoll(ctx, cy, prog, rollAngle, options = {}) {
+  const {
+    maxHalfWidth = 54,
+    minRadius = 11,
+    maxRadius = 24,
+    laminated = false,
+    curve = 0
+  } = options;
+
+  const rad = lerp(minRadius, maxRadius, prog);
+  const layers = Math.max(1, Math.min(4, Math.floor(prog * 3.8) + 1));
+
+  // 卷筒在下方未卷面片/案板上投下的真实接触阴影
+  const shGrad = ctx.createLinearGradient(0, cy + rad * 0.25, 0, cy + rad + 15);
+  shGrad.addColorStop(0, 'rgba(116, 74, 36, 0.28)');
+  shGrad.addColorStop(1, 'rgba(116, 74, 36, 0)');
+  ctx.fillStyle = shGrad;
+  ctx.beginPath();
+  ctx.ellipse(0, cy + rad * 0.85, maxHalfWidth * (0.72 + prog * 0.34), rad * 0.55, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 从外侧最宽初卷 -> 中央最厚新卷逐层绘制立体生面团柱体
+  for (let i = 0; i < layers; i++) {
+    const frac = layers === 1 ? 1 : i / (layers - 1);
+    const halfW = lerp(maxHalfWidth * (0.85 + prog * 0.18), maxHalfWidth * 0.42, frac);
+    const layerR = lerp(rad * 0.68, rad, Math.pow(frac, 0.65));
+    const yOff = curve * (1 - frac) * 10;
+
+    ctx.save();
+    ctx.translate(0, cy + yOff);
+
+    // 真实生面团圆柱顶->底漫反射光影（哑光奶白生面团，绝无烤色与盐粒）
+    const g = ctx.createLinearGradient(0, -layerR, 0, layerR);
+    g.addColorStop(0, '#FFFDF8');
+    g.addColorStop(0.28, laminated ? '#FBF0D6' : '#F9F0DF');
+    g.addColorStop(0.75, laminated ? '#ECD8B0' : '#E9D7BA');
+    g.addColorStop(1, '#CCB38B');
+
+    ctx.fillStyle = g;
+    ctx.strokeStyle = 'rgba(186, 152, 110, 0.65)';
+    ctx.lineWidth = 1.4;
+    roundRectPath(ctx, -halfW, -layerR, halfW * 2, layerR * 2, layerR);
+    ctx.fill();
+    ctx.stroke();
+
+    // 圆柱体滚动接缝线：随着 rollAngle 持续跨过卷筒表面，呈现真实“滚动”而非平移
+    ctx.save();
+    roundRectPath(ctx, -halfW, -layerR, halfW * 2, layerR * 2, layerR);
+    ctx.clip();
+
+    const seamPhase = ((rollAngle + i * 1.1) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    if (seamPhase < Math.PI) {
+      const sy = -layerR * 0.82 + (seamPhase / Math.PI) * (layerR * 1.64);
+      ctx.strokeStyle = `rgba(176, 140, 96, ${Math.sin(seamPhase) * 0.48})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-halfW + 3, sy);
+      ctx.quadraticCurveTo(0, sy + (curve ? -3 : 2.5), halfW - 3, sy);
+      ctx.stroke();
+    }
+
+    // 生面团柔软哑光高光带
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+    ctx.beginPath();
+    ctx.ellipse(-halfW * 0.15, -layerR * 0.45, halfW * 0.65, layerR * 0.22, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 若是法式可颂，侧面隐约可见层叠黄油开酥条纹
+    if (laminated && i === 0) {
+      [-halfW + 5, halfW - 5].forEach((ex) => {
+        ctx.strokeStyle = 'rgba(232, 184, 72, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(ex, 0, layerR * 0.45, 0, Math.PI * 1.6);
+        ctx.stroke();
+      });
+    }
+    ctx.restore();
+    ctx.restore();
+  }
+}
+
 function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
   drawBakeryTable(ctx, w, h, true);
-  drawFlourDustPatch(ctx, cx, cy, 112, 82, 41, 0.45);
+  drawFlourDustPatch(ctx, cx, cy, 114, 84, 41, 0.48);
   const prog = Math.min(100, state.progress || 0) / 100;
+  const rollAngle = state.rollAngle !== undefined ? state.rollAngle : prog * Math.PI * 6;
 
   ctx.save();
   ctx.translate(cx, cy);
 
-  const doughGrad = ctx.createLinearGradient(-50, -60, 50, 60);
-  doughGrad.addColorStop(0, '#FFFDF7');
-  doughGrad.addColorStop(0.6, '#F7EBD5');
-  doughGrad.addColorStop(1, '#DEC59D');
+  const doughGrad = ctx.createLinearGradient(-56, -86, 56, 86);
+  doughGrad.addColorStop(0, '#FFFDF8');
+  doughGrad.addColorStop(0.55, '#F7ECD7');
+  doughGrad.addColorStop(1, '#DFC8A2');
 
   if (step.mode === 'shio-roll') {
-    const rollY = lerp(-72, 46, prog);
-    ctx.fillStyle = doughGrad;
-    ctx.strokeStyle = 'rgba(192, 160, 118, 0.72)';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(-48 * (1 - prog * 0.45), rollY);
-    ctx.lineTo(48 * (1 - prog * 0.45), rollY);
-    ctx.lineTo(10, 82);
-    ctx.lineTo(-10, 82);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    const startY = -74;
+    const tipY = 86;
+    const rollY = lerp(startY + 6, 36, prog);
+    const curHalfW = lerp(52, 16, Math.min(1, prog * 0.92));
 
-    // 冰冷有盐黄油棒（真实淡黄色长方黄油条）
-    if (state.coreAdded && prog < 0.35) {
-      const bg = ctx.createLinearGradient(0, rollY - 12, 0, rollY + 4);
-      bg.addColorStop(0, '#FFF4B8');
-      bg.addColorStop(1, '#EBC558');
+    // 1. 尚未卷起的倒三角形生面片尾巴（随滚动真实缩短）
+    if (prog < 0.96) {
+      ctx.fillStyle = 'rgba(116, 74, 34, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(-curHalfW + 3, rollY + 4);
+      ctx.lineTo(curHalfW + 3, rollY + 4);
+      ctx.quadraticCurveTo(curHalfW * 0.45 + 3, (rollY + tipY) * 0.52, 9, tipY + 4);
+      ctx.quadraticCurveTo(2, tipY + 9, -7, tipY + 4);
+      ctx.quadraticCurveTo(-curHalfW * 0.45 + 3, (rollY + tipY) * 0.52, -curHalfW + 3, rollY + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = doughGrad;
+      ctx.strokeStyle = 'rgba(190, 158, 116, 0.72)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-curHalfW, rollY);
+      ctx.lineTo(curHalfW, rollY);
+      ctx.quadraticCurveTo(curHalfW * 0.46, (rollY + tipY) * 0.5, 8, tipY);
+      ctx.quadraticCurveTo(0, tipY + 6, -8, tipY);
+      ctx.quadraticCurveTo(-curHalfW * 0.46, (rollY + tipY) * 0.5, -curHalfW, rollY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 未卷面片上细微手粉颗粒
+      for (let i = 0; i < 18; i++) {
+        const py = lerp(rollY + 8, tipY - 8, seededRand(i * 4.3));
+        const wAtY = lerp(curHalfW * 0.75, 6, (py - rollY) / Math.max(10, tipY - rollY));
+        const px = (seededRand(i * 7.1) - 0.5) * 2 * wAtY;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.beginPath();
+        ctx.arc(px, py, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 2. 顶部宽边放上的冰冷有盐黄油棒（在 0~22% 被面皮自然包裹进去）
+    if (state.coreAdded && prog < 0.24) {
+      const tuck = prog / 0.24;
+      const by = rollY - 2;
+      ctx.save();
+      ctx.globalAlpha = 1 - tuck * 0.75;
+      ctx.fillStyle = 'rgba(130, 92, 32, 0.2)';
+      roundRectPath(ctx, -31, by - 5, 64, 15, 3.5);
+      ctx.fill();
+
+      const bg = ctx.createLinearGradient(0, by - 9, 0, by + 7);
+      bg.addColorStop(0, '#FFF7C2');
+      bg.addColorStop(0.5, '#FAE07D');
+      bg.addColorStop(1, '#E2B948');
       ctx.fillStyle = bg;
-      roundRectPath(ctx, -30, rollY - 12, 60, 15, 4);
+      roundRectPath(ctx, -32, by - 8, 64, 15, 3.5);
       ctx.fill();
       ctx.strokeStyle = 'rgba(196, 152, 48, 0.65)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 244, 0.7)';
+      roundRectPath(ctx, -28, by - 6, 56, 3.5, 1.5);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 3. 物理真实感生面团卷筒（随手指下拉真实滚动叠加 1->4 层）
+    if (prog > 0.03) {
+      drawSteppedRawDoughRoll(ctx, rollY, prog, rollAngle, {
+        maxHalfWidth: 52,
+        minRadius: 11,
+        maxRadius: 25,
+        laminated: false,
+        curve: 0.2
+      });
+    }
+
+    // 4. 顺向向下滚动的柔和触控引导
+    if (prog < 0.88 && (state.coreAdded || !step.needsCore)) {
+      const ay = Math.min(82, rollY + 34 + Math.sin(t * 4) * 5);
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↓ 按住面卷顺着向下滚动卷紧 ↓', 0, ay + 14);
+    }
+  } else if (step.mode === 'croissant-roll') {
+    const tipY = -88;
+    const baseY = 76;
+    const rollY = lerp(baseY - 6, -12, prog);
+    const curHalfW = lerp(56, 14, Math.min(1, prog * 0.92));
+
+    // 1. 尚未卷起的等腰开酥三角形生面片（底边带真实 1.5cm 切口）
+    if (prog < 0.96) {
+      ctx.fillStyle = 'rgba(116, 74, 34, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(3, tipY + 4);
+      ctx.lineTo(curHalfW + 3, rollY + 4);
+      ctx.lineTo(-curHalfW + 3, rollY + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#FBF0D6';
+      ctx.strokeStyle = 'rgba(194, 158, 108, 0.72)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, tipY);
+      ctx.lineTo(curHalfW, rollY);
+      if (prog < 0.08) {
+        // 真实可颂底边中央 1.5cm 拉开小缺口
+        ctx.lineTo(6, rollY);
+        ctx.lineTo(0, rollY - 12);
+        ctx.lineTo(-6, rollY);
+      }
+      ctx.lineTo(-curHalfW, rollY);
+      ctx.closePath();
+      ctx.fill();
       ctx.stroke();
     }
 
-    if (prog > 0.05) {
-      drawBreadIcon(ctx, 0, rollY, lerp(0.55, 1.0, prog), 'shio-pan', {
-        brownness: 0.08
+    // 2. 物理真实感生可颂层叠卷筒（向上滚动并轻微弯成牛角弧度）
+    if (prog > 0.03) {
+      drawSteppedRawDoughRoll(ctx, rollY, prog, -rollAngle, {
+        maxHalfWidth: 56,
+        minRadius: 11,
+        maxRadius: 26,
+        laminated: true,
+        curve: prog * 0.95
       });
     }
 
-    if (prog < 0.85 && (state.coreAdded || !step.needsCore)) {
-      const ay = rollY + 28 + Math.sin(t * 4) * 5;
-      ctx.fillStyle = '#B66022';
+    if (prog < 0.88) {
+      ctx.fillStyle = '#B05B20';
       ctx.font = 'bold 12px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('↓ 手指顺着向下卷紧海盐卷 ↓', 0, ay + 24);
-    }
-  } else if (step.mode === 'croissant-roll') {
-    const rollY = lerp(74, -14, prog);
-    ctx.fillStyle = '#FBF0D6';
-    ctx.strokeStyle = 'rgba(194, 158, 108, 0.72)';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(0, -86);
-    ctx.lineTo(56 * (1 - prog * 0.35), rollY);
-    ctx.lineTo(-56 * (1 - prog * 0.35), rollY);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    if (prog > 0.05) {
-      drawBreadIcon(ctx, 0, rollY, lerp(0.52, 0.96, prog), 'croissant', {
-        brownness: 0.1
-      });
-    }
-    if (prog < 0.85) {
-      ctx.fillStyle = '#B66022';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('↑ 从底边向上轻柔卷出牛角 ↑', 0, -96);
+      ctx.fillText('↑ 从底边向上轻柔滚动卷出牛角 ↑', 0, 88);
     }
   } else if (step.mode === 'spiral-slice') {
     if (prog < 0.55) {
       const p1 = prog / 0.55;
-      const topEdge = -64;
-      const rollY = lerp(66, -16, p1);
+      const topEdge = -66;
+      const rollY = lerp(66, -12, p1);
 
-      // 铺满颗粒感肉桂黑糖黄油馅的面片
-      const cinGrad = ctx.createLinearGradient(0, topEdge, 0, rollY);
-      cinGrad.addColorStop(0, '#9A5427');
-      cinGrad.addColorStop(1, '#783B15');
-      ctx.fillStyle = cinGrad;
-      roundRectPath(ctx, -84, topEdge, 168, Math.max(12, rollY - topEdge), 8);
+      // 顶部留白收口边 + 颗粒感浓郁肉桂黑糖黄油面片
+      ctx.fillStyle = doughGrad;
+      roundRectPath(ctx, -86, topEdge, 172, Math.max(14, rollY - topEdge), 8);
       ctx.fill();
-      ctx.strokeStyle = '#DFC49B';
-      ctx.lineWidth = 3;
-      ctx.stroke();
 
-      // 逐渐卷厚的肉桂面筒
-      const logG = ctx.createLinearGradient(0, rollY - 18, 0, rollY + 24);
-      logG.addColorStop(0, '#FFF9EC');
-      logG.addColorStop(1, '#DFC49A');
+      const cinH = Math.max(4, rollY - (topEdge + 12));
+      if (cinH > 6) {
+        const cinGrad = ctx.createLinearGradient(0, topEdge + 12, 0, rollY);
+        cinGrad.addColorStop(0, '#995224');
+        cinGrad.addColorStop(1, '#6E3310');
+        ctx.fillStyle = cinGrad;
+        roundRectPath(ctx, -82, topEdge + 12, 164, cinH, 5);
+        ctx.fill();
+
+        for (let i = 0; i < 36; i++) {
+          const px = -76 + seededRand(i * 4.7) * 152;
+          const py = topEdge + 14 + seededRand(i * 8.1) * Math.max(4, cinH - 4);
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(66, 28, 8, 0.55)' : 'rgba(196, 132, 68, 0.42)';
+          ctx.fillRect(px, py, 2, 2);
+        }
+      }
+
+      // 向上滚动的厚实肉桂面筒（带转动接缝与两端肉桂螺旋断面！）
+      const logR = lerp(12, 24, p1);
+      ctx.fillStyle = 'rgba(105, 62, 26, 0.24)';
+      roundRectPath(ctx, -88, rollY - logR + 5, 176, logR * 2 + 4, logR);
+      ctx.fill();
+
+      const logG = ctx.createLinearGradient(0, rollY - logR, 0, rollY + logR);
+      logG.addColorStop(0, '#FFFDF8');
+      logG.addColorStop(0.35, '#F8EDD7');
+      logG.addColorStop(0.8, '#E4CCA5');
+      logG.addColorStop(1, '#C9AC82');
       ctx.fillStyle = logG;
-      roundRectPath(ctx, -88, rollY - 18, 176, lerp(24, 42, p1), 16);
+      roundRectPath(ctx, -88, rollY - logR, 176, logR * 2, logR * 0.75);
       ctx.fill();
       ctx.strokeStyle = 'rgba(182, 146, 102, 0.7)';
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.4;
       ctx.stroke();
 
-      ctx.fillStyle = '#B66022';
+      // 滚动接缝线
+      const sp = ((Math.abs(rollAngle)) % (Math.PI * 2));
+      if (sp < Math.PI) {
+        const sy = rollY - logR * 0.78 + (sp / Math.PI) * (logR * 1.56);
+        ctx.strokeStyle = `rgba(176, 140, 96, ${Math.sin(sp) * 0.5})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-82, sy);
+        ctx.lineTo(82, sy);
+        ctx.stroke();
+      }
+
+      // 左右开放断面的螺旋肉桂纹（收在卷筒内侧更贴合）
+      [-76, 76].forEach((ex) => {
+        ctx.strokeStyle = '#733814';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.arc(ex, rollY, logR * 0.36, 0, Math.PI * 1.65);
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = '#B05B20';
       ctx.font = 'bold 12px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('↑ 向上卷成紧实肉桂长筒 ↑', 0, -78);
+      ctx.fillText('↑ 向上滚动卷成紧实肉桂长筒 ↑', 0, -78);
     } else {
       const cuts = state.cutsDone || 0;
       const slicePositions = [-44, 0, 44];
-      const gap = cuts * 4;
+      const gap = cuts * 4.5;
       for (let i = 0; i < 4; i++) {
         const sx = -66 + i * 44 + (i - 1.5) * gap;
+        ctx.fillStyle = 'rgba(105, 62, 26, 0.16)';
+        roundRectPath(ctx, sx - 19, -24, 40, 56, 12);
+        ctx.fill();
+
         const sg = ctx.createLinearGradient(sx - 20, -28, sx + 20, 28);
-        sg.addColorStop(0, '#FFFBF0');
-        sg.addColorStop(1, '#E2C89F');
+        sg.addColorStop(0, '#FFFDF6');
+        sg.addColorStop(0.55, '#F6E8CE');
+        sg.addColorStop(1, '#DCC196');
         ctx.fillStyle = sg;
         ctx.strokeStyle = 'rgba(176, 140, 96, 0.7)';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.5;
         roundRectPath(ctx, sx - 20, -28, 40, 56, 12);
         ctx.fill();
         ctx.stroke();
 
-        // 切面肉桂螺旋
+        // 切面多圈真实肉桂黑糖螺旋
         ctx.strokeStyle = '#733814';
-        ctx.lineWidth = 2.8;
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.arc(sx, 0, 10, 0, Math.PI * 1.75);
+        for (let a = 0; a < Math.PI * 3.8; a += 0.2) {
+          const rr = (a / (Math.PI * 3.8)) * 13;
+          const px = sx + Math.cos(a) * rr;
+          const py = Math.sin(a) * rr * 1.15;
+          if (a === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
         ctx.stroke();
       }
       slicePositions.forEach((lx, idx) => {
@@ -1783,20 +2033,22 @@ function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
         }
       });
       if (cuts < 3) {
-        ctx.fillStyle = '#B66022';
+        ctx.fillStyle = '#B05B20';
         ctx.font = 'bold 12px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`✂️ 沿虚线上下划切（${cuts}/3 刀）`, 0, -74);
+        ctx.fillText(`✂️ 沿虚线上下划切出螺旋卷（${cuts}/3 刀）`, 0, -74);
       }
     }
   } else {
-    // 乡村欧包掌心滚圆：紧致面团张力高光
-    const r = lerp(65, 58, prog);
-    ctx.fillStyle = 'rgba(105, 64, 28, 0.18)';
+    // 乡村欧包掌心滚圆：带真实随手转动的褶皱与表皮张力拉紧效果
+    const r = lerp(66, 58, prog);
+    ctx.fillStyle = 'rgba(105, 64, 28, 0.2)';
     ctx.beginPath();
     ctx.ellipse(3, r * 0.72, r * 0.94, 16, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    ctx.save();
+    ctx.rotate(rollAngle * 0.35);
     const bg = ctx.createRadialGradient(-r * 0.28, -r * 0.3, 6, 0, 4, r * 1.1);
     bg.addColorStop(0, '#FFFDF7');
     bg.addColorStop(0.6, '#F2E3C9');
@@ -1817,8 +2069,21 @@ function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
+    // 随滚圆转动并逐渐被收紧抚平的生面团褶皱
+    if (prog < 0.88) {
+      ctx.strokeStyle = `rgba(176, 142, 98, ${(1 - prog) * 0.55})`;
+      ctx.lineWidth = 1.5;
+      for (let k = 0; k < 3; k++) {
+        const ka = k * 2.1;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.62, ka, ka + 0.85);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+
     // 紧绷表皮高光
-    ctx.fillStyle = `rgba(255, 255, 255, ${0.18 + prog * 0.42})`;
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.18 + prog * 0.44})`;
     ctx.beginPath();
     ctx.ellipse(-18, -18, 20, 9, -0.35, 0, Math.PI * 2);
     ctx.fill();
@@ -1831,7 +2096,7 @@ function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
       ctx.arc(0, 0, 78, t % (Math.PI * 2), (t % (Math.PI * 2)) + Math.PI * 1.4);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = '#B66022';
+      ctx.fillStyle = '#B05B20';
       ctx.font = 'bold 12px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('↻ 绕着面团画圈收圆拉紧表皮 ↻', 0, 96);
@@ -1844,7 +2109,8 @@ function drawToppingStage(ctx, w, h, cx, cy, bread, step, state, t) {
   drawBakeryTable(ctx, w, h, true);
 
   if (step.mode === 'water-salt') {
-    drawBreadIcon(ctx, cx, cy + 4, 1.32, 'shio-pan', { brownness: 0.12 });
+    // 生海盐卷面团（不提前画盐粒和烤脆底，所有海盐均由用户亲手点撒！）
+    drawBreadIcon(ctx, cx, cy + 4, 1.32, 'shio-pan', { brownness: 0.08, showToppings: false });
 
     // 细腻晶莹水雾珠
     if (state.sprayed) {

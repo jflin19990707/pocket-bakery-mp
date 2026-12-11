@@ -97,6 +97,8 @@ Page({
       pokeAlpha: 0,
       pokeDepth: 0,
       butterAdded: false,
+      pinAngle: 0,
+      rollAngle: 0,
       roughStrokes: 0,
       totalStrokes: 0,
       roughRatio: 0,
@@ -772,6 +774,7 @@ Page({
       }
       const effDist = Math.abs(dy) * 0.85 + Math.abs(dx) * 0.4;
       this._state.progress = Math.min(116, this._state.progress + effDist * 0.09);
+      this._state.pinAngle = (this._state.pinAngle || 0) + dy * 0.11;
 
       // 可颂开酥检测速度：太快太猛压破黄油层！
       if (step.mode === 'laminate') {
@@ -796,20 +799,33 @@ Page({
       }
 
       if (step.mode === 'shio-roll') {
-        // 向下卷动
-        const gain = dy > 0 ? dy * 0.24 : dist * 0.05;
-        this._state.progress = Math.min(100, this._state.progress + gain);
-        sound.play('roll', 200);
+        // 向下滚动卷紧（物理角度随手指下滑真实转动）
+        const gain = dy > 0 ? dy * 0.34 : 0;
+        if (gain > 0) {
+          this._state.progress = Math.min(100, this._state.progress + gain);
+          this._state.rollAngle = (this._state.rollAngle || 0) + dy * 0.11;
+          if (Math.random() < 0.25) this.spawnParticles(pt.x, pt.y, 2, '#FFFDF7', 1.6);
+          sound.play('roll', 180);
+          if (Math.random() < 0.1) sound.vibrate('light');
+        }
       } else if (step.mode === 'croissant-roll') {
-        // 向上卷动
-        const gain = dy < 0 ? -dy * 0.24 : dist * 0.05;
-        this._state.progress = Math.min(100, this._state.progress + gain);
-        sound.play('roll', 200);
+        // 向上滚动卷出法式牛角
+        const gain = dy < 0 ? -dy * 0.34 : 0;
+        if (gain > 0) {
+          this._state.progress = Math.min(100, this._state.progress + gain);
+          this._state.rollAngle = (this._state.rollAngle || 0) + (-dy) * 0.11;
+          if (Math.random() < 0.25) this.spawnParticles(pt.x, pt.y, 2, '#FFFDF7', 1.6);
+          sound.play('roll', 180);
+          if (Math.random() < 0.1) sound.vibrate('light');
+        }
       } else if (step.mode === 'spiral-slice') {
         if (this._state.progress < 55) {
-          const gain = dy < 0 ? -dy * 0.22 : dist * 0.06;
-          this._state.progress = Math.min(55, this._state.progress + gain);
-          sound.play('roll', 200);
+          const gain = dy < 0 ? -dy * 0.28 : 0;
+          if (gain > 0) {
+            this._state.progress = Math.min(55, this._state.progress + gain);
+            this._state.rollAngle = (this._state.rollAngle || 0) + (-dy) * 0.11;
+            sound.play('roll', 180);
+          }
         } else if (Math.abs(dy) > 4 && this._state.cutsDone < 3) {
           // 划切螺旋卷
           this._state.sliceAccum = (this._state.sliceAccum || 0) + Math.abs(dy);
@@ -823,8 +839,10 @@ Page({
           }
         }
       } else {
-        // 欧包画圈收圆
+        // 欧包画圈收圆（面团随手指画圈真实转动收紧）
         this._state.progress = Math.min(100, this._state.progress + dist * 0.12);
+        this._state.rollAngle = (this._state.rollAngle || 0) + dist * 0.055;
+        if (Math.random() < 0.22) this.spawnParticles(pt.x, pt.y, 2, '#FFFDF7', 1.5);
         sound.play('squish', 220);
       }
       this.syncMeter();
