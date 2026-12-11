@@ -22,7 +22,7 @@
 
   <!-- 全收集皇冠横幅 -->
   <view class="crown-card card" wx:if="{{badgeCount >= badgeSlots.length}}">
-    <text class="crown-title">👑 麦香小馆 · 金牌烘焙大师达成！</text>
+    <text class="crown-title">👑 小美面包坊 · 金牌烘焙大师达成！</text>
     <text class="crown-sub">你已完美点亮全部 {{badgeSlots.length}} 款招牌面包与蛋糕的珐琅勋章，太厉害啦！</text>
   </view>
 
@@ -95,6 +95,6 @@
     </view>
   </view>
   <view class="empty-hist card-dashed" wx:else>
-    <text>还没有出炉记录呢，快去麦香小馆烤出第一炉面包吧 🥐</text>
+    <text>还没有出炉记录呢，快去小美面包坊烤出第一炉面包吧 🥐</text>
   </view>
 </view>

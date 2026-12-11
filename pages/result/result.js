@@ -24,7 +24,7 @@ Page({
         score: 98,
         stars: 3,
         headline: `完美出炉！${bread.name}`,
-        subline: '整间麦香小馆都飘满了刚出炉的幸福香气！',
+        subline: '整间小美面包坊都飘满了刚出炉的幸福香气！',
         stageReports: bread.steps.map((s) => ({
           id: s.id,
           name: s.shortTitle,

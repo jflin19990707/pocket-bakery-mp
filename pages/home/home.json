@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "麦香小馆",
+  "navigationBarTitleText": "小美面包坊",
   "usingComponents": {
     "bread-art": "/components/bread-art/bread-art"
   }

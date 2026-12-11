@@ -594,7 +594,7 @@ function evaluateBake(bread, metrics) {
     stageReports,
     headline: perfect ? `完美出炉！${bread.name}` : `香喷喷出炉！${bread.name}`,
     subline: perfect
-      ? '每一个步骤都拿捏得恰到好处，整间小馆都弥漫着幸福麦香！'
+      ? '每一个步骤都拿捏得恰到好处，整间小美面包坊都弥漫着幸福麦香！'
       : '整体非常成功，还有一两个小细节稍加打磨就能冲刺满分哦！'
   };
 }

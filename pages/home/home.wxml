@@ -11,7 +11,7 @@
     <view class="hero-top">
       <view class="shop-brand">
         <view class="shop-badge">🥐 手作烘焙体验馆</view>
-        <text class="shop-title">麦香小馆</text>
+        <text class="shop-title">小美面包坊</text>
         <text class="shop-sub">20 款人气面包 + 6 款经典蛋糕 · 权威配方全流程亲手体验</text>
       </view>
       <view class="sound-btn" bindtap="onToggleSound">

@@ -101,7 +101,7 @@
 
   <!-- 主厨避坑小贴士 -->
   <view class="tips-card card-dashed">
-    <text class="tips-title">💡 麦香小馆 · 主厨私房贴士</text>
+    <text class="tips-title">💡 小美面包坊 · 主厨私房贴士</text>
     <view class="tips-list">
       <view class="tip-row" wx:for="{{bread.guide.tips}}" wx:key="*this">
         <text class="tip-bullet">✦</text>

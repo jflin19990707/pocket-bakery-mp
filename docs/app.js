@@ -1,5 +1,5 @@
 /**
- * 麦香小馆 · 1:1 手机端 H5 应用引擎
+ * 小美面包坊 · 1:1 手机端 H5 应用引擎
  * 支持 8 款主流面包真实实拍图、清爽杂志感排版、沉浸式光效/拖尾/浮字操作台
  */
 (function () {
@@ -264,7 +264,7 @@
           <div class="hero-top">
             <div class="shop-brand">
               <span class="shop-badge">🥐 手作烘焙体验馆</span>
-              <span class="shop-title">麦香小馆</span>
+              <span class="shop-title">小美面包坊</span>
               <span class="shop-sub">20 款人气面包 + 6 款经典蛋糕 · 权威配方亲手揉烤</span>
             </div>
             <button class="sound-btn" id="toggleSoundBtn" type="button">
@@ -1659,7 +1659,7 @@
       score: 98,
       stars: 3,
       headline: `完美出炉！${bread.name}`,
-      subline: '整间麦香小馆都飘满了刚出炉的幸福香气！',
+      subline: '整间小美面包坊都飘满了刚出炉的幸福香气！',
       stageReports: bread.steps.map((s) => ({ id: s.id, name: s.shortTitle, score: 98, status: 'perfect', note: '火候与手法拿捏得恰到好处！' })),
       badgeEvent: { unlocked: true, isNew: false, badge: bread.badge }
     };
@@ -1784,8 +1784,8 @@
       Sound.play('tap', 0);
       const url = window.location.href.split('#')[0];
       const text = result.success
-        ? `🥐 我在「麦香小馆」以 ${result.score} 分完美烤出了【${bread.name}】，解锁了「${bread.badge.name}」！你也来亲手揉面烤面包吧：${url}`
-        : `🤣 我在「麦香小馆」做【${bread.name}】翻车了，烤出了「${result.failure.title}」（${result.score} 分）！快来看看你能烤成什么样：${url}`;
+        ? `🥐 我在「小美面包坊」以 ${result.score} 分完美烤出了【${bread.name}】，解锁了「${bread.badge.name}」！你也来亲手揉面烤面包吧：${url}`
+        : `🤣 我在「小美面包坊」做【${bread.name}】翻车了，烤出了「${result.failure.title}」（${result.score} 分）！快来看看你能烤成什么样：${url}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast('✨ 战绩文案已复制，快去微信粘贴分享！')).catch(() => showToast('请直接复制浏览器地址分享给好友'));
       } else {
@@ -1879,7 +1879,7 @@
         </div>
 
         <div class="tips-card card-dashed">
-          <span class="tips-title">💡 麦香小馆 · 主厨私房贴士</span>
+          <span class="tips-title">💡 小美面包坊 · 主厨私房贴士</span>
           ${bread.guide.tips.map((tip) => `<div class="tip-row"><span class="tip-bullet">✦</span><span>${tip}</span></div>`).join('')}
         </div>
 
@@ -1945,7 +1945,7 @@
 
         ${badgeCount >= breads.length ? `
           <div class="crown-card card">
-            <span class="crown-title">👑 麦香小馆 · 金牌面包大满贯达成！</span>
+            <span class="crown-title">👑 小美面包坊 · 金牌面包大满贯达成！</span>
             <span class="crown-sub">你已完美点亮全部 ${breads.length} 款招牌面包的珐琅勋章，太厉害啦！</span>
           </div>
         ` : ''}
@@ -2006,7 +2006,7 @@
               </div>
             `).join('')}
           </div>
-        ` : '<div class="empty-hist card-dashed">还没有出炉记录呢，快去麦香小馆烤出第一炉面包吧 🥐</div>'}
+        ` : '<div class="empty-hist card-dashed">还没有出炉记录呢，快去小美面包坊烤出第一炉面包吧 🥐</div>'}
       </div>
     `;
 

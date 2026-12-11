@@ -257,7 +257,7 @@ module.exports = {
   },
   "data/breads_extra.js": function(require, module, exports) {
 /**
- * 麦香小馆 · 课程选修进阶 12 款主流面包配方
+ * 小美面包坊 · 课程选修进阶 12 款主流面包配方
  * 覆盖：软面包、硬欧包、软欧包、调理面包、多拿滋、盐面包、贝果、碱水包全品类
  * 所有配方配比、温控与工艺均参考权威烘焙标准并标注来源
  */
@@ -1808,7 +1808,7 @@ module.exports = {
   },
   "data/cakes.js": function(require, module, exports) {
 /**
- * 麦香小馆 · 6款经典人气蛋糕完整配方与互动数据
+ * 小美面包坊 · 6款经典人气蛋糕完整配方与互动数据
  * 所有配比、温度与工艺均严格查证自权威烘焙食谱并标明参考来源
  */
 
@@ -2455,7 +2455,7 @@ module.exports = {
   },
   "data/breads.js": function(require, module, exports) {
 /**
- * 麦香小馆 · 全 26 款经典手作面包（20款）+ 经典人气蛋糕（6款）统一数据入口
+ * 小美面包坊 · 全 26 款经典手作面包（20款）+ 经典人气蛋糕（6款）统一数据入口
  * 全部配方配比、温度与工艺均经真实权威食谱校验并标注参考来源
  */
 const { EXTRA_BREADS } = require('./breads_extra');
@@ -4241,7 +4241,7 @@ function evaluateBake(bread, metrics) {
     stageReports,
     headline: perfect ? `完美出炉！${bread.name}` : `香喷喷出炉！${bread.name}`,
     subline: perfect
-      ? '每一个步骤都拿捏得恰到好处，整间小馆都弥漫着幸福麦香！'
+      ? '每一个步骤都拿捏得恰到好处，整间小美面包坊都弥漫着幸福麦香！'
       : '整体非常成功，还有一两个小细节稍加打磨就能冲刺满分哦！'
   };
 }
@@ -4253,7 +4253,7 @@ module.exports = {
   },
   "utils/renderer.js": function(require, module, exports) {
 /**
- * 麦香小馆 · Canvas 2D 写实手作烘焙渲染引擎
+ * 小美面包坊 · Canvas 2D 写实手作烘焙渲染引擎
  * 以柔和暖光与真实食材肌理（面粉颗粒、砂糖结晶、酵母粒、黄油块、蛋黄光泽、陶盆釉面、橡木案板与美拉德焦糖烤色）
  * 呈现兼具真实美食质感与精致可爱氛围的手作烘焙体验。
  */
