@@ -84,10 +84,13 @@
     <view class="ing-grid">
       <view
         class="ing-chip {{item.added ? 'added' : ''}}"
+        hover-class="ing-chip-hover"
+        hover-stay-time="100"
         wx:for="{{ingredientList}}"
         wx:key="id"
-        bindtap="onAddIngredient"
+        catchtap="onAddIngredient"
         data-index="{{index}}"
+        data-id="{{item.id}}"
       >
         <view class="ing-thumb-wrap">
           <image

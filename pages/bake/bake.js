@@ -54,13 +54,15 @@ Page({
     this._fermentHoldTimer = null;
     this._bakeTimer = null;
 
-    this.setData({ bread }, () => {
-      this.enterStep(0);
-    });
+    this.enterStep(0, { bread });
   },
 
   onReady() {
     this.initCanvas();
+  },
+
+  onPageScroll() {
+    this.refreshRect();
   },
 
   onUnload() {
@@ -222,13 +224,14 @@ Page({
     if (arr.length > 90) arr.splice(0, arr.length - 90);
   },
 
-  enterStep(idx) {
+  enterStep(idx, extraPatch = {}) {
     this.clearTimers();
     const step = this._bread.steps[idx];
     this._currentStep = step;
     this._state = this.createEmptyStageState();
 
     const patch = {
+      ...extraPatch,
       stepIndex: idx,
       currentStep: step,
       feedbackText: '',
@@ -461,28 +464,29 @@ Page({
   /* ================= 食材投料与辅助按钮 ================= */
 
   onAddIngredient(e) {
-    const idx = e.currentTarget.dataset.index;
-    const list = this.data.ingredientList;
-    if (!list[idx] || list[idx].added) return;
+    const ds = (e && e.currentTarget && e.currentTarget.dataset) || {};
+    const curList = this.data.ingredientList || [];
+    let idx = ds.index !== undefined ? Number(ds.index) : -1;
+    if ((idx < 0 || !curList[idx]) && ds.id) {
+      idx = curList.findIndex((item) => item.id === ds.id);
+    }
+    if (idx < 0 || !curList[idx] || curList[idx].added) return;
 
-    const ing = list[idx];
+    const ing = curList[idx];
+    let feedbackText = `倒入了 ${ing.name} ${ing.amount}`;
+    let statusTone = 'normal';
     // 检查真实烘焙细节：盐不要紧接着直接撒在酵母上
     if (ing.type === 'salt' && this._state.lastIngredientType === 'yeast') {
       this._state.saltOnYeast = true;
-      this.setData({
-        feedbackText: '💡 哎呀！盐直接压在酵母上了，下次中间隔开粉类更好哦',
-        statusTone: 'warn'
-      });
-    } else {
-      this.setData({
-        feedbackText: `倒入了 ${ing.name} ${ing.amount}`,
-        statusTone: 'normal'
-      });
+      feedbackText = '💡 哎呀！盐直接压在酵母上了，下次中间隔开粉类更好哦';
+      statusTone = 'warn';
     }
 
     this._state.lastIngredientType = ing.type;
-    this._state.addedIngredients.push(ing);
-    list[idx].added = true;
+    this._state.addedIngredients.push({ ...ing });
+
+    // 使用不可变新数组更新，避免直接修改 this.data 引起渲染不同步
+    const nextList = curList.map((item, i) => (i === idx ? { ...item, added: true } : item));
 
     sound.play('sprinkle', 60);
     sound.vibrate('light');
@@ -497,12 +501,17 @@ Page({
       this.spawnParticles(this._w / 2, this._h / 2 - 12, 18, particleColor, 3.4);
     }
 
-    this.setData({
-      ingredientList: list,
-      addedCount: this._state.addedIngredients.length
-    }, () => {
-      this.syncMeter();
-    });
+    this.setData(
+      {
+        ingredientList: nextList,
+        addedCount: this._state.addedIngredients.length,
+        feedbackText,
+        statusTone
+      },
+      () => {
+        this.syncMeter();
+      }
+    );
   },
 
   onAdjustFermentTemp(e) {

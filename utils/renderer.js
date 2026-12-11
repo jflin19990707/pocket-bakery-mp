@@ -1218,9 +1218,9 @@ function drawMixStage(ctx, w, h, cx, cy, step, state, t) {
     ctx.restore();
   } else {
     ctx.fillStyle = '#A88C70';
-    ctx.font = '13px sans-serif';
+    ctx.font = '12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('依次点击下方食材倒入陶盆 ↓', cx, cy + 4);
+    ctx.fillText('点下方食材倒入 ↓', cx, cy + 4);
   }
   ctx.restore();
 
