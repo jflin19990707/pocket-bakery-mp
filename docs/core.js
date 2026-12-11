@@ -171,6 +171,72 @@ const FAILURES = {
     artType: 'cracked',
     summary: '贝果进烤箱前忘了在微沸糖水里烫面！表皮失去淀粉糊化光泽，烤成干巴巴的普通面包圈。',
     tip: '贝果弹韧发亮的灵魂就在入炉前 90°C 糖水里两面各煮 30 秒，千万别偷懒跳过这一步哦！'
+  },
+  meringue_deflated: {
+    id: 'meringue_deflated',
+    title: '消泡塌腰发糕',
+    tag: '打发不足/消泡',
+    emoji: '🥞',
+    color: '#B5894C',
+    bgColor: '#FAF2E4',
+    artType: 'flat',
+    summary: '蛋白霜没打发到位或翻拌时画圈搅拌消泡，蛋糕进炉长不高、出炉瞬间塌成实心鸡蛋饼！',
+    tip: '打蛋盆必须无油无水！翻拌时用刮刀像写“J”字一样从底部抄起轻柔翻拌，切忌画圈搅打。'
+  },
+  meringue_overwhipped: {
+    id: 'meringue_overwhipped',
+    title: '棉絮粗糙裂糕',
+    tag: '蛋白打过头',
+    emoji: '☁️',
+    color: '#A97848',
+    bgColor: '#F9EFE4',
+    artType: 'cracked',
+    summary: '蛋白打发过度变成粗糙干燥的棉花渣，很难与蛋黄糊拌匀，烤出来满是大气孔且干涩掉渣。',
+    tip: '轻乳酪与棉花蛋糕只需打到“湿性大弯钩”，戚风打到“小尖角”就要立刻停手哦！'
+  },
+  no_water_bath_crack: {
+    id: 'no_water_bath_crack',
+    title: '东非大裂谷蛋糕',
+    tag: '忘了水浴烤',
+    emoji: '🌋',
+    color: '#9E5C2E',
+    bgColor: '#F8ECE3',
+    artType: 'burst',
+    summary: '轻乳酪/棉花蛋糕忘了在烤盘注入温水做水浴烘烤！干热炉温让娇嫩表皮直接炸开大裂口。',
+    tip: '水浴法（烤盘注入 1.5cm 深温水）能恒定底部温度并增加水汽，烤出婴儿肌般零裂纹表面！'
+  },
+  lye_skipped_pale: {
+    id: 'lye_skipped_pale',
+    title: '惨白假碱水结',
+    tag: '忘了泡碱水',
+    emoji: '🥨',
+    color: '#B89E7C',
+    bgColor: '#FAF4EA',
+    artType: 'undercooked',
+    summary: '做德国碱水结忘了浸入 4% 烘焙碱水！没有美拉德强碱反应，烤出来苍白无光也没碱香味。',
+    tip: '佩戴手套用 4% 食品级氢氧化钠冷碱水浸泡生胚 20 秒，才能烤出正宗枣红亮皮与独特碱香！'
+  },
+  oil_wrong_temp: {
+    id: 'oil_wrong_temp',
+    title: '吸油黑壳甜甜圈',
+    tag: '油温失控',
+    emoji: '🍩',
+    color: '#5C3B28',
+    bgColor: '#F5EAE4',
+    artType: 'burnt',
+    summary: '油炸多拿滋油温偏离 165–170°C！要么低温吸饱油脂腻到发慌，要么高温外皮焦黑中心夹生。',
+    tip: '用探针温度计稳定控制在 165°C–170°C 中小火，每面炸 90–120 秒就能炸出标志性漂亮白腰线！'
+  },
+  soggy_tiramisu: {
+    id: 'soggy_tiramisu',
+    title: '咖啡泥浆汤糕',
+    tag: '饼干泡太久',
+    emoji: '☕',
+    color: '#6E4730',
+    bgColor: '#F4EBE5',
+    artType: 'oily',
+    summary: '手指饼干在浓缩咖啡液里泡得太久啦！吸饱水分直接烂成一摊软泥，完全切不出漂亮层次。',
+    tip: '意式手指饼干吸水极快，在冷咖啡酒液里两面“秒蘸（各约 1 秒）”立刻拿起刚刚好！'
   }
 };
 
@@ -189,24 +255,2226 @@ module.exports = {
 };
 
   },
-  "data/breads.js": function(require, module, exports) {
+  "data/breads_extra.js": function(require, module, exports) {
 /**
- * 麦香小馆 · 8款热门主流手作面包完整数据
- * 涵盖酥香黄油、松软甜包、欧式脆壳三大分类，完整复刻真实工艺、专属勋章与家庭厨房制作指南
+ * 麦香小馆 · 课程选修进阶 12 款主流面包配方
+ * 覆盖：软面包、硬欧包、软欧包、调理面包、多拿滋、盐面包、贝果、碱水包全品类
+ * 所有配方配比、温控与工艺均参考权威烘焙标准并标注来源
  */
 
-const CATEGORIES = [
-  { id: 'all', name: '全部 8 款' },
-  { id: 'butter', name: '酥香黄油' },
-  { id: 'sweet', name: '松软甜包' },
-  { id: 'artisan', name: '欧式脆壳' }
+const EXTRA_BREADS = [
+  {
+    id: 'rotiboy-coffee',
+    itemType: 'bread',
+    category: 'sweet',
+    photo: '/assets/images/breads/rotiboy-coffee.jpg',
+    name: 'Rotiboy 咖啡烤包',
+    enName: 'Mexican Coffee Bun',
+    tagline: '酥脆咖啡草帽皮 · 爆汁咸黄油芯',
+    source: '参考马来西亚经典 Rotiboy 墨西哥咖啡酥皮面包商业配方（6个标准折算）',
+    difficulty: 2,
+    difficultyText: '香气霸屏',
+    estTime: '约 3 分钟体验',
+    yieldText: '6 个饱满草帽烤包（65g/个）',
+    accentColor: '#7D4E2D',
+    softBg: '#F8EFE6',
+    badge: {
+      id: 'badge_rotiboy',
+      name: '香醇草帽勋章',
+      subtitle: '咖啡脆壳 · 烤包大师',
+      ribbonColor: '#7D4E2D',
+      rimColor: '#E5BC74'
+    },
+    intro: '圆胖甜面团里藏着一块冰冻有盐黄油，顶部螺旋挤满浓缩咖啡墨西哥酱，烤出酥脆草帽裙边满屋飘香。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '甜面团和面 · 拌匀成团',
+        shortTitle: '和面',
+        instruction: '依次投入高筋粉、砂糖、酵母、全蛋液、牛奶与黄油拌匀。',
+        proTip: '甜面团油糖含量较高，务必选用耐高糖干酵母才发得快！',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '250g', color: '#FAF3E3', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '35g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '耐高糖酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'egg', name: '全蛋液', amount: '30g', color: '#F7C95C', type: 'liquid' },
+          { id: 'milk', name: '冰牛奶', amount: '135g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'butter', name: '软化黄油', amount: '30g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '揉出手套膜 · 松软拉丝',
+        shortTitle: '揉面',
+        instruction: '反复推揉面团至 76%–96% 柔软透光手套膜。',
+        proTip: '揉出细腻手套膜才能锁住内芯融化的有盐黄油不外漏！',
+        idealMin: 76,
+        idealMax: 96,
+        overLimit: 104
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '28°C 温暖一次发酵',
+        shortTitle: '发酵',
+        instruction: '调至 28°C 发酵至 2 倍大，戳洞测试缓慢微缩。',
+        proTip: '一发充分后包黄油才不易把面皮撑破。',
+        defaultTemp: 25,
+        minTemp: 18,
+        maxTemp: 42,
+        idealTempMin: 26,
+        idealTempMax: 30,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'boule-round',
+        title: '包入冰咸黄油 · 收口滚圆',
+        shortTitle: '包馅',
+        instruction: '先点下方放入 10g 冰冻有盐黄油块，再画圈收紧滚圆！',
+        proTip: '底部收口一定要捏死朝下压稳，否则烤的时候黄油会从底缝全流光！',
+        needsCore: true,
+        coreName: '冰冻有盐黄油块 (10g)'
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'coffee-pipe',
+        title: '螺旋挤满墨西哥咖啡酱',
+        shortTitle: '挤咖啡酱',
+        instruction: '用手指在圆面团顶部画螺旋圈，均匀挤上墨西哥咖啡酥皮酱！',
+        proTip: '挤到顶部 2/3 面积（72%–96%）刚刚好，入炉受热会自动流淌包满全身形成脆裙边！',
+        idealMin: 72,
+        idealMax: 96,
+        overLimit: 108
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '180°C 烘烤 · 形成咖啡脆裙',
+        shortTitle: '烘焙',
+        instruction: '设定 180°C 烘烤约 14 分钟，咖啡皮融化变脆即可出炉！',
+        proTip: '推荐 175°C–185°C 烤 12–16 分钟，烤过头咖啡酱会发苦哦。',
+        defaultTemp: 200,
+        defaultTime: 10,
+        minTemp: 140,
+        maxTemp: 235,
+        minTime: 7,
+        maxTime: 28,
+        idealTempMin: 175,
+        idealTempMax: 188,
+        idealTimeMin: 12,
+        idealTimeMax: 16,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '45 分钟',
+      proofTime: '95 分钟',
+      bakeSpec: '上下火 180°C · 中层 · 14 分钟',
+      ingredients: [
+        { name: '面团：高筋面粉', grams: 250, note: '每个分割 65g 共 6 个' },
+        { name: '面团：细砂糖 + 盐 + 耐高糖酵母', grams: 41, note: '35g 糖 + 3g 盐 + 3g 酵母' },
+        { name: '面团：全蛋液 + 冰牛奶', grams: 165, note: '30g 蛋液 + 135g 奶' },
+        { name: '面团：无盐黄油 + 内馅冷冻有盐黄油', grams: 90, note: '30g 揉面 + 6块×10g 冻硬包馅' },
+        { name: '咖啡酱：软化无盐黄油 + 糖粉', grams: 90, note: '50g 黄油 + 40g 糖粉拌顺滑' },
+        { name: '咖啡酱：常温全蛋液 + 低筋面粉', grams: 90, note: '40g 蛋液分次拌入 + 50g 低粉' },
+        { name: '咖啡酱：速溶黑咖啡粉 + 热水', grams: 9, note: '4g 咖啡粉用 5g 热水化开成浓缩液' }
+      ],
+      instructions: [
+        { title: '1. 揉出手套膜并一发', detail: '后油法揉至手套膜，28°C 发酵 60 分钟至 2 倍大。' },
+        { title: '2. 制作墨西哥咖啡酥皮酱', detail: '50g 软化黄油加 40g 糖粉拌匀，分次拌入 40g 常温蛋液防油水分离，加入浓缩咖啡液与过筛 50g 低粉拌匀装入裱花袋。' },
+        { title: '3. 包入冷冻有盐黄油并二发', detail: '面团分割 6 份松弛后拍扁，包入 10g 冻硬有盐黄油块收口捏死朝下，32°C 发酵 35 分钟至 1.8 倍大。' },
+        { title: '4. 螺旋挤酱与 180°C 烘烤', detail: '从中心向外螺旋挤约 22g 咖啡酱覆盖顶部 2/3，入预热 180°C 烤箱烤 14 分钟至酥皮定型脆香！' }
+      ],
+      tips: [
+        '咖啡酱挤 2/3 即可，挤满全身烘烤时会全部流到烤盘上粘底浪费。',
+        '趁热吃外脆里软还能咬到咸香黄油洞，放凉后复烤 2 分钟立刻满血复活！'
+      ]
+    }
+  },
+
+  {
+    id: 'vienna-cream',
+    itemType: 'bread',
+    category: 'butter',
+    photo: '/assets/images/breads/vienna-cream.jpg',
+    name: '维也纳冰心奶油面包',
+    enName: 'Vienna Milk Cream Bread',
+    tagline: '密纹软法外皮 · 冰爽炼乳黄油芯',
+    source: '参考日式/法式维也纳软法面包（Pain Viennois）与冰心炼乳黄油霜配方',
+    difficulty: 2,
+    difficultyText: '奶香浓郁',
+    estTime: '约 3 分钟体验',
+    yieldText: '5 根维也纳软法（90g/根）',
+    accentColor: '#D98E44',
+    softBg: '#FFF4E4',
+    badge: {
+      id: 'badge_vienna',
+      name: '冰心奶霜勋章',
+      subtitle: '密纹软法 · 维也纳大师',
+      ribbonColor: '#D98E44',
+      rimColor: '#F6CC76'
+    },
+    intro: '法式牛奶软法表面划出细密麦穗斜纹，烤至薄脆金黄后切开，挤入丝滑冰凉的炼乳发酵黄油霜，冷藏吃像冰淇淋！',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '牛奶软法 · 拌匀主面团',
+        shortTitle: '和面',
+        instruction: '依次投入高筋粉、砂糖、干酵母、冰全脂牛奶、细盐与黄油拌匀。',
+        proTip: '纯牛奶和面让维也纳面包拥有比法棍更柔软细腻的奶香组织。',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '250g', color: '#FAF3E3', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '18g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '干酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'milk', name: '冰全脂牛奶', amount: '155g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'salt', name: '细海盐', amount: '3g', color: '#EBF4F7', type: 'salt' },
+          { id: 'butter', name: '无盐黄油', amount: '25g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '揉至细腻薄膜 · 入口化渣',
+        shortTitle: '揉面',
+        instruction: '反复推揉至 75%–95% 细腻薄膜区间。',
+        proTip: '维也纳面包介于软包与法棍之间，筋度到位切面才会细腻化口。',
+        idealMin: 75,
+        idealMax: 95,
+        overLimit: 104
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '28°C 温暖一次发酵',
+        shortTitle: '发酵',
+        instruction: '调至 28°C 发酵至 2 倍大，戳洞检验不回缩。',
+        proTip: '一发不要超过 30°C，保留清雅奶香不发酸。',
+        defaultTemp: 25,
+        minTemp: 18,
+        maxTemp: 40,
+        idealTempMin: 25,
+        idealTempMax: 30,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'baguette-roll',
+        title: '擀卷搓条 · 整出 18cm 橄榄棒',
+        shortTitle: '搓条',
+        instruction: '左右轻柔搓展，整出饱满匀称的维也纳橄榄长条！',
+        proTip: '收口捏紧压在正下方，烘烤才不会爆底。',
+        needsCore: false
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'baguette-score',
+        title: '刷全蛋液 · 划经典维也纳密纹',
+        shortTitle: '划纹',
+        instruction: '先点下方薄刷蛋液，再沿虚线连续划出标志性维也纳斜刀纹！',
+        proTip: '割纹浅而密（约 5mm 深）才能在烤时绽放出精致的波浪肋纹！',
+        needsGarlicButter: false
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '195°C 烘烤 · 出炉挤冰心奶油',
+        shortTitle: '烘焙',
+        instruction: '设定 195°C 烘烤 14 分钟，晾凉后即可夹满冰心炼乳黄油霜！',
+        proTip: '推荐 190°C–200°C 烤 12–16 分钟至表皮薄脆金黄。',
+        defaultTemp: 175,
+        defaultTime: 10,
+        minTemp: 150,
+        maxTemp: 235,
+        minTime: 8,
+        maxTime: 26,
+        idealTempMin: 188,
+        idealTempMax: 205,
+        idealTimeMin: 12,
+        idealTimeMax: 17,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '45 分钟',
+      proofTime: '90 分钟',
+      bakeSpec: '上下火 195°C · 中层 · 14 分钟',
+      ingredients: [
+        { name: '面团：高筋面粉', grams: 250, note: '可替换 30g 低筋粉更化口' },
+        { name: '面团：细砂糖 + 盐 + 干酵母', grams: 24, note: '18g 糖 + 3g 盐 + 3g 酵母' },
+        { name: '面团：冰全脂牛奶', grams: 155, note: '奶香柔和' },
+        { name: '面团：软化无盐黄油', grams: 25, note: '后油法揉入' },
+        { name: '冰心夹馅：发酵无盐黄油', grams: 120, note: '室温软化打发至蓬松发白' },
+        { name: '冰心夹馅：炼乳 + 细砂糖 + 1g 海盐', grams: 70, note: '35g 炼乳 + 34g 糖 + 1g 盐解腻' }
+      ],
+      instructions: [
+        { title: '1. 揉面与一次发酵', detail: '后油法揉至扩展细腻薄膜，28°C 发酵 55 分钟至 2 倍大。' },
+        { title: '2. 整形橄榄长条与二发', detail: '均分 5 份松弛后擀成长方形卷紧，搓成约 18cm 匀称长条，32°C 二发 35 分钟。' },
+        { title: '3. 刷蛋液密集斜割与 195°C 烘烤', detail: '薄刷蛋液，用锋利刀片密集斜割 6–7 道浅纹，195°C 烤 13–15 分钟至金黄。' },
+        { title: '4. 搅打炼乳黄油霜并挤馅冷藏', detail: '软化黄油加糖粉、炼乳与少许海盐高速打发至羽毛般轻盈，面包彻底凉透后侧面切口挤入厚厚奶油霜，冷藏 30 分钟享冰心口感！' }
+      ],
+      tips: [
+        '面包务必彻底凉透再挤奶油霜，否则余温会把黄油直接融化！',
+        '用细砂糖代替部分糖粉进奶油霜，咬下去会有奇妙的沙沙糖粒脆感（经典炼乳夹心秘籍）！'
+      ]
+    }
+  },
+
+  {
+    id: 'nut-energy-stick',
+    itemType: 'bread',
+    category: 'artisan',
+    photo: '/assets/images/breads/nut-energy-stick.jpg',
+    name: '全麦坚果能量棒',
+    enName: 'Nut & Cranberry Stick',
+    tagline: '高纤全麦硬欧 · 核桃蔓越莓满载',
+    source: '参考德式/法式高纤全麦杂粮坚果硬欧面包标准配比',
+    difficulty: 2,
+    difficultyText: '低糖饱腹',
+    estTime: '约 3 分钟体验',
+    yieldText: '6 根香脆全麦坚果棒',
+    accentColor: '#8B5A2E',
+    softBg: '#F6EDE2',
+    badge: {
+      id: 'badge_nut_stick',
+      name: '元气坚果勋章',
+      subtitle: '高纤全麦 · 能量硬欧大师',
+      ribbonColor: '#8B5A2E',
+      rimColor: '#DFB670'
+    },
+    intro: '30% 石磨全麦低油低糖硬欧面团，裹满烤香核桃、杏仁、南瓜籽与酸甜蔓越莓干，越嚼麦香与坚果香越浓！',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '全麦高纤 · 水合拌匀',
+        shortTitle: '水合',
+        instruction: '倒入高筋粉、全麦粉、清水、酵母与细盐画圈拌匀。',
+        proTip: '全麦粉麸皮吸水性强，含水量控制在 72% 左右才不会烤得干硬。',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '175g', color: '#FAF3E3', type: 'powder' },
+          { id: 'wholewheat', name: '石磨全麦粉', amount: '75g', color: '#D7B996', type: 'powder' },
+          { id: 'water', name: '常温清水', amount: '180g', color: '#E8F4FA', type: 'liquid' },
+          { id: 'yeast', name: '低糖酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'salt', name: '粗海盐', amount: '4.5g', color: '#EBF4F7', type: 'salt' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'stretch-fold',
+        title: '轻柔折叠 · 裹入烤香坚果',
+        shortTitle: '折叠',
+        instruction: '四向拉起折叠面团至 74%–95%，温和建立筋度不割断麸皮。',
+        proTip: '真实操作中在最后一次折叠时加入烤熟核桃、南瓜籽与泡软蔓越莓。',
+        idealMin: 74,
+        idealMax: 95,
+        overLimit: 104
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '26°C 温和主发酵',
+        shortTitle: '发酵',
+        instruction: '调至 25°C–27°C 发酵至 2 倍大，激发全麦坚果甘甜。',
+        proTip: '全麦面团发酵速度比白面快一点，看到 2 倍大就及时进入整形。',
+        defaultTemp: 28,
+        minTemp: 18,
+        maxTemp: 38,
+        idealTempMin: 23,
+        idealTempMax: 28,
+        idealProgressMin: 74,
+        idealProgressMax: 95
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'baguette-roll',
+        title: '卷紧搓条 · 裹满核桃果干',
+        shortTitle: '搓棒',
+        instruction: '左右来回搓展成结实修长的全麦坚果能量棒！',
+        proTip: '果干坚果尽量裹进面团内部，露在表皮太多烘烤时容易烤焦发苦。',
+        needsCore: false
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '220°C 蒸汽脆烤 · 焦香四溢',
+        shortTitle: '烘焙',
+        instruction: '设定 220°C 烘烤约 18 分钟，开启“蒸汽喷雾”烤出脆薄麦壳！',
+        proTip: '推荐 215°C–225°C + 入炉蒸汽烤 16–21 分钟。',
+        defaultTemp: 190,
+        defaultTime: 14,
+        minTemp: 150,
+        maxTemp: 250,
+        minTime: 10,
+        maxTime: 32,
+        idealTempMin: 210,
+        idealTempMax: 230,
+        idealTimeMin: 16,
+        idealTimeMax: 22,
+        needsSteam: true
+      }
+    ],
+    guide: {
+      prepTime: '35 分钟',
+      proofTime: '95 分钟',
+      bakeSpec: '上下火 220°C · 蒸汽 · 18 分钟',
+      ingredients: [
+        { name: '高筋面粉 + 石磨全麦粉', grams: 250, note: '175g 高粉 + 75g 全麦粉' },
+        { name: '常温饮用水', grams: 180, note: '72% 高水合湿润有嚼劲' },
+        { name: '蜂蜜（或红糖）+ 细海盐 + 干酵母', grams: 18, note: '10g 蜂蜜 + 4.5g 盐 + 3g 酵母' },
+        { name: '综合烤香坚果（核桃/杏仁/南瓜籽）', grams: 70, note: '150°C 烤 6 分钟掰碎' },
+        { name: '蔓越莓干/葡萄干', grams: 45, note: '温水泡软挤干水分防吸干面团' }
+      ],
+      instructions: [
+        { title: '1. 全麦水合与折叠拌入果仁', detail: '粉水拌匀水合 20 分钟后加盐与酵母揉至光滑，再温柔折叠裹入烤香坚果碎与沥干蔓越莓。' },
+        { title: '2. 26°C 一发与分割搓棒', detail: '发至 2 倍大后均分 6 份，轻拍排气卷紧搓成约 18cm 长棒状（亦可扭转一圈）。' },
+        { title: '3. 二次醒发与 220°C 蒸汽烘烤', detail: '30°C 醒发 35 分钟，表面斜划 3 刀，入炉打蒸汽 220°C 烤 18 分钟至金棕脆香！' }
+      ],
+      tips: [
+        '果干下锅前务必温水浸泡 10 分钟并厨房纸吸干，烤完酸甜多汁不焦苦。',
+        '零油少糖，冷冻保存早晨复烤 3 分钟就是超棒的健身早餐！'
+      ]
+    }
+  },
+
+  {
+    id: 'matcha-taro-euro',
+    itemType: 'bread',
+    category: 'artisan',
+    photo: '/assets/images/breads/matcha-taro-euro.jpg',
+    name: '宇治抹茶芋泥软欧',
+    enName: 'Uji Matcha Taro Euro',
+    tagline: '宇治微苦茶香 · 粉糯荔浦芋泥',
+    source: '参考日式烘焙馆宇治抹茶软欧与低糖荔浦芋泥馅标准配方',
+    difficulty: 2,
+    difficultyText: '茶香爆馅',
+    estTime: '约 3 分钟体验',
+    yieldText: '4 个饱满抹茶芋泥软欧',
+    accentColor: '#5B8439',
+    softBg: '#EEF5E8',
+    badge: {
+      id: 'badge_matcha_taro',
+      name: '翠影芋泥勋章',
+      subtitle: '宇治抹茶 · 软欧大师',
+      ribbonColor: '#5B8439',
+      rimColor: '#C5DE9A'
+    },
+    intro: '翠绿宇治五十铃抹茶软欧面团包裹厚实绵密的荔浦芋泥，表面筛雪白面粉割出树叶纹，茶香清苦与芋泥奶甜绝配。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '宇治抹茶和面 · 保留翠绿',
+        shortTitle: '和面',
+        instruction: '依次加入高筋粉、宇治抹茶粉、细砂糖、酵母、冰牛奶与黄油拌匀。',
+        proTip: '抹茶粉先和面粉干拌均匀再加液体，色泽均匀无结块！',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '240g', color: '#FAF3E3', type: 'powder' },
+          { id: 'matcha', name: '宇治抹茶粉', amount: '10g', color: '#6F9B3D', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '25g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '耐高糖酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'milk', name: '冰牛奶', amount: '170g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'butter', name: '无盐黄油', amount: '18g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '揉出细腻翠绿膜',
+        shortTitle: '揉面',
+        instruction: '推揉抹茶面团至 75%–95% 细腻薄膜区间。',
+        proTip: '控温在 26°C 以下可减少抹茶氧化发暗，出炉保持青翠颜值！',
+        idealMin: 75,
+        idealMax: 95,
+        overLimit: 104
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '27°C 低温慢发 · 锁住茶绿',
+        shortTitle: '发酵',
+        instruction: '调至 27°C 发酵至 2 倍大，戳洞测试回弹柔和。',
+        proTip: '避光温和发酵能最大程度保住抹茶鲜绿色泽。',
+        defaultTemp: 25,
+        minTemp: 18,
+        maxTemp: 40,
+        idealTempMin: 24,
+        idealTempMax: 29,
+        idealProgressMin: 74,
+        idealProgressMax: 95
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'boule-round',
+        title: '包入厚实荔浦芋泥 · 收圆',
+        shortTitle: '包芋泥',
+        instruction: '先点下方放上 60g 粉糯芋泥球，再画圈收紧滚圆！',
+        proTip: '软欧讲究皮薄馅足，包入芋泥时收口沾少许干粉避免漏馅。',
+        needsCore: true,
+        coreName: '低糖奶香荔浦芋泥 (60g)'
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'dust-score',
+        title: '筛雪白粉 · 割出抹茶叶纹',
+        shortTitle: '筛割',
+        instruction: '先轻筛一层雪白面粉，再用割包刀流畅划出漂亮弧形割口！',
+        proTip: '抹茶底色配雪白筛粉对比度超级高级！',
+        needsFlourDust: true,
+        needsScore: true
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '185°C 保色烘烤 · 翠绿不发黄',
+        shortTitle: '烘焙',
+        instruction: '设定 185°C 烘烤约 17 分钟，避免高温把抹茶烤成枯褐色！',
+        proTip: '抹茶软欧最怕炉温过高！推荐 180°C–190°C 烤 15–19 分钟（中途加盖锡纸更翠绿）。',
+        defaultTemp: 210,
+        defaultTime: 13,
+        minTemp: 145,
+        maxTemp: 235,
+        minTime: 10,
+        maxTime: 30,
+        idealTempMin: 178,
+        idealTempMax: 193,
+        idealTimeMin: 15,
+        idealTimeMax: 20,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '45 分钟',
+      proofTime: '95 分钟',
+      bakeSpec: '上下火 185°C · 中层 · 17 分钟（第8分钟盖锡纸保绿）',
+      ingredients: [
+        { name: '高筋面粉 + 宇治抹茶粉', grams: 250, note: '240g 高粉 + 10g 烘焙级宇治抹茶粉' },
+        { name: '细砂糖 + 盐 + 干酵母', grams: 31, note: '25g 糖 + 3g 盐 + 3g 酵母' },
+        { name: '冰牛奶 + 软化黄油', grams: 188, note: '170g 奶 + 18g 黄油' },
+        { name: '芋泥馅：蒸熟荔浦芋头', grams: 220, note: '趁热压泥（加 5g 紫薯粉调出淡紫色）' },
+        { name: '芋泥馅：淡奶油/牛奶 + 炼乳 + 黄油', grams: 65, note: '35g 奶 + 20g 炼乳 + 10g 黄油拌顺滑' }
+      ],
+      instructions: [
+        { title: '1. 制作淡紫奶香荔浦芋泥', detail: '蒸熟荔浦芋头趁热加炼乳、牛奶、黄油与少许紫薯粉压拌成绵密不粘手芋泥，分 4 份搓球。' },
+        { title: '2. 揉面一发与包馅整形', detail: '抹茶面团揉至薄膜 27°C 一发至 2 倍大，分割 4 份包入 60g 芋泥球捏紧收圆。' },
+        { title: '3. 二发筛粉割叶纹与保色烘烤', detail: '32°C 二发 35 分钟，表面薄筛高筋粉并划树叶割纹，185°C 烤 17 分钟（入炉 8 分钟盖锡纸保持翠绿）！' }
+      ],
+      tips: [
+        '入炉 7–8 分钟表皮定型后立刻盖一张锡纸，就能烤出日剧同款翠绿不发黑的抹茶软欧！'
+      ]
+    }
+  },
+
+  {
+    id: 'red-bean-anpan',
+    itemType: 'bread',
+    category: 'sweet',
+    photo: '/assets/images/breads/red-bean-anpan.jpg',
+    name: '日式经典红豆包',
+    enName: 'Japanese Anpan',
+    tagline: '云朵甜面皮 · 颗颗蜜红豆沙',
+    source: '参考日本木村屋经典 Anpan 甜面包商业配方（高粉70%+低粉30%配比）',
+    difficulty: 1,
+    difficultyText: '经典必学',
+    estTime: '约 3 分钟体验',
+    yieldText: '8 个圆润红豆包（50g皮+35g馅）',
+    accentColor: '#9E3E33',
+    softBg: '#FBF0EC',
+    badge: {
+      id: 'badge_anpan',
+      name: '元气红豆勋章',
+      subtitle: '木村经典 · 红豆包大师',
+      ribbonColor: '#9E3E33',
+      rimColor: '#F0BC70'
+    },
+    intro: '高筋粉拼配 30% 低筋粉造就极致柔软化口的外皮，包裹满满低糖颗粒蜜红豆沙，中心点缀黑芝麻温柔治愈。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '日式拼配粉 · 蛋奶和面',
+        shortTitle: '和面',
+        instruction: '投入高/低筋拼配粉、砂糖、酵母、全蛋液、牛奶与黄油拌匀。',
+        proTip: '加入 30% 低筋粉是正宗日式红豆包柔软不拉扯的秘密武器！',
+        ingredients: [
+          { id: 'flour', name: '高筋+低筋粉(7:3)', amount: '250g', color: '#FAF3E3', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '38g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '耐高糖酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'egg', name: '全蛋液', amount: '38g', color: '#F7C95C', type: 'liquid' },
+          { id: 'milk', name: '冰牛奶', amount: '110g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'butter', name: '软化黄油', amount: '35g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '揉出手套膜 · 柔嫩包皮',
+        shortTitle: '揉面',
+        instruction: '反复搓揉至 76%–96% 细腻薄膜状态。',
+        proTip: '甜面团筋度够，烤出来才不会变成薄皮空壳分离！',
+        idealMin: 76,
+        idealMax: 96,
+        overLimit: 104
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '28°C 温暖一次发酵',
+        shortTitle: '发酵',
+        instruction: '调至 28°C 发酵至 2 倍大，戳洞检查状态。',
+        proTip: '一发完成排气松弛后，包红豆馅更容易收口不回缩。',
+        defaultTemp: 25,
+        minTemp: 18,
+        maxTemp: 42,
+        idealTempMin: 26,
+        idealTempMax: 30,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'boule-round',
+        title: '包入 35g 蜜红豆沙 · 轻压圆饼',
+        shortTitle: '包豆沙',
+        instruction: '先点下方放入红豆沙球，再画圈收口包紧压扁！',
+        proTip: '包好后轻压成扁圆饼状，二发后中心用擀面杖沾水蘸黑芝麻按压出小酒窝！',
+        needsCore: true,
+        coreName: '低糖颗粒蜜红豆沙 (35g)'
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'water-salt',
+        title: '刷蛋液 · 点缀香烤黑芝麻',
+        shortTitle: '点芝麻',
+        instruction: '先点下方薄刷蛋液，再轻点圆包中心点缀香黑芝麻！',
+        proTip: '中心聚拢点缀 4–9 粒黑芝麻最显正宗日式传统神韵！',
+        idealMinCount: 4,
+        idealMaxCount: 10,
+        tooManyCount: 15
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '185°C 金黄烘烤 · 香甜出炉',
+        shortTitle: '烘焙',
+        instruction: '设定 185°C 烘烤约 14 分钟，表皮泛起琥珀光泽出炉！',
+        proTip: '推荐 180°C–190°C 烤 12–16 分钟，底火不宜太高以免红豆馅烤干。',
+        defaultTemp: 165,
+        defaultTime: 10,
+        minTemp: 140,
+        maxTemp: 235,
+        minTime: 8,
+        maxTime: 26,
+        idealTempMin: 178,
+        idealTempMax: 193,
+        idealTimeMin: 12,
+        idealTimeMax: 16,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '45 分钟',
+      proofTime: '95 分钟',
+      bakeSpec: '上火 190°C / 下火 170°C（家用统一 185°C）· 14 分钟',
+      ingredients: [
+        { name: '高筋面粉 + 低筋面粉', grams: 250, note: '175g 高粉 + 75g 低粉，柔软化口' },
+        { name: '细砂糖 + 盐 + 奶粉 + 耐高糖酵母', grams: 54, note: '38g 糖 + 3g 盐 + 10g 奶粉 + 3g 酵母' },
+        { name: '全蛋液 + 冰牛奶', grams: 148, note: '38g 蛋液 + 110g 牛奶' },
+        { name: '无盐黄油', grams: 35, note: '室温软化后揉入' },
+        { name: '颗粒红豆沙馅', grams: 280, note: '35g/个 × 8 份提前搓圆' },
+        { name: '全蛋液 + 熟黑芝麻（装饰）', grams: 15, note: '中心点缀' }
+      ],
+      instructions: [
+        { title: '1. 揉出手套膜并一发', detail: '后油法揉至手套膜，28°C 发酵 60 分钟至 2 倍大，分割 8 份（每份约 50g）滚圆松弛 15 分钟。' },
+        { title: '2. 包入红豆沙并收口压扁', detail: '面团擀成中间厚边缘薄的圆皮，包入 35g 豆沙球虎口收紧，收口朝下轻压略扁。' },
+        { title: '3. 33°C 二发与酒窝点芝麻', detail: '二发 35 分钟至 1.8 倍大，刷薄蛋液，用擀面杖一头沾水沾黑芝麻在中心轻轻压印。' },
+        { title: '4. 185°C 烘烤 14 分钟', detail: '入预热 185°C 烤箱烤 13–15 分钟至诱人琥珀金棕即可出炉！' }
+      ],
+      tips: [
+        '想做成可爱面包超人造型？留出少许面团搓成小圆球粘出鼻子和脸颊，烤好后用融化黑巧画表情！'
+      ]
+    }
+  },
+
+  {
+    id: 'custard-cream-pan',
+    itemType: 'bread',
+    category: 'sweet',
+    photo: '/assets/images/breads/custard-cream-pan.jpg',
+    name: '日式香草卡仕达包',
+    enName: 'Japanese Cream Pan',
+    tagline: '经典手套剪纹 · 香草籽爆浆布丁馅',
+    source: '参考日本经典 Cream Pan 甜面包与香草卡仕达酱（Crème Pâtissière）标准配方',
+    difficulty: 2,
+    difficultyText: '丝滑爆浆',
+    estTime: '约 3 分钟体验',
+    yieldText: '8 个手套形卡仕达包（50g皮+32g馅）',
+    accentColor: '#E5A83B',
+    softBg: '#FFF7E0',
+    badge: {
+      id: 'badge_custard',
+      name: '香草手套勋章',
+      subtitle: '丝滑卡仕达 · 奶油包大师',
+      ribbonColor: '#E5A83B',
+      rimColor: '#F8D878'
+    },
+    intro: '萌萌的三指小手套造型，咬破柔嫩金黄蛋奶外皮，瞬间涌出带有天然马达加斯加香草籽的冰凉丝滑卡仕达酱。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '日式甜面团 · 蛋奶拌匀',
+        shortTitle: '和面',
+        instruction: '依次投入高/低拼配粉、砂糖、酵母、全蛋液、牛奶与黄油拌匀。',
+        proTip: '提前熬好冷藏变稠的卡仕达酱更方便包馅，不会流得到处都是。',
+        ingredients: [
+          { id: 'flour', name: '高筋+低筋粉', amount: '250g', color: '#FAF3E3', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '35g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '耐高糖酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'egg', name: '全蛋液', amount: '38g', color: '#F7C95C', type: 'liquid' },
+          { id: 'milk', name: '冰牛奶', amount: '110g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'butter', name: '无盐黄油', amount: '35g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '揉出柔韧手套膜',
+        shortTitle: '揉面',
+        instruction: '反复搓揉至 76%–96% 柔软透光手套膜。',
+        proTip: '薄膜细腻有弹性，对折包卡仕达馅时边缘才能稳稳粘合不爆馅！',
+        idealMin: 76,
+        idealMax: 96,
+        overLimit: 104
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '28°C 温暖一次发酵',
+        shortTitle: '发酵',
+        instruction: '调至 28°C 发酵至 2 倍大，戳洞测试缓慢微缩。',
+        proTip: '发酵到位后口感绵软得像布丁面包！',
+        defaultTemp: 25,
+        minTemp: 18,
+        maxTemp: 42,
+        idealTempMin: 26,
+        idealTempMax: 30,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'pineapple-crust',
+        title: '包香草卡仕达 · 剪出可爱小手套',
+        shortTitle: '剪手套',
+        instruction: '先点下方包入冷藏香草卡仕达酱，再划出 3 道可爱小手套切口！',
+        proTip: '切口剪穿边缘但不要剪到卡仕达馅里，烤的时候才不会爆浆流馅哦！',
+        needsCore: true,
+        coreName: '冷藏香草籽卡仕达酱 (32g)'
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'egg-wash',
+        title: '薄刷全蛋液 · 烤出蛋奶光',
+        shortTitle: '刷蛋液',
+        instruction: '用羊毛刷轻扫手套包表面，薄薄刷匀全蛋液。',
+        proTip: '刷匀即可（72%–96%），刷太厚边缘容易烤焦。',
+        idealMin: 72,
+        idealMax: 96,
+        overLimit: 108
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '175°C 柔火短烤 · 锁住嫩滑内馅',
+        shortTitle: '烘焙',
+        instruction: '设定 175°C 烘烤约 12 分钟，温和短烤防卡仕达沸腾爆馅！',
+        proTip: '卡仕达含水高！推荐 170°C–180°C 短烤 10–14 分钟即可金黄熟透。',
+        defaultTemp: 195,
+        defaultTime: 18,
+        minTemp: 140,
+        maxTemp: 230,
+        minTime: 7,
+        maxTime: 25,
+        idealTempMin: 168,
+        idealTempMax: 182,
+        idealTimeMin: 10,
+        idealTimeMax: 14,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '50 分钟',
+      proofTime: '90 分钟',
+      bakeSpec: '上火 180°C / 下火 160°C（家用 175°C）· 11–13 分钟',
+      ingredients: [
+        { name: '面团：高筋粉 175g + 低筋粉 75g', grams: 250, note: '分 8 份每份 50g' },
+        { name: '面团：细砂糖 + 盐 + 酵母 + 全蛋 + 牛奶 + 黄油', grams: 224, note: '35糖+3盐+3酵母+38蛋+110奶+35黄油' },
+        { name: '卡仕达：蛋黄 2 颗 + 细砂糖 + 玉米淀粉', grams: 92, note: '37g 蛋黄 + 40g 糖 + 15g 玉米淀粉' },
+        { name: '卡仕达：热牛奶 + 香草荚/香草精 + 黄油', grams: 212, note: '200g 奶 + 2g 香草 + 10g 黄油' }
+      ],
+      instructions: [
+        { title: '1. 熬制香草籽卡仕达酱并冷藏', detail: '蛋黄加糖搅匀筛入玉米淀粉，缓缓冲入热牛奶拌匀回锅小火不停搅拌至冒泡浓稠，离火拌入黄油与香草精，贴面盖保鲜膜彻底冷藏定型。' },
+        { title: '2. 揉面一发与对折包馅剪手套', detail: '面团擀成椭圆，一侧放 32g 冰卡仕达酱对折压紧边缘，用刮板/剪刀在外缘切出 3–4 道手套缺口。' },
+        { title: '3. 32°C 二发刷蛋液与 175°C 短烤', detail: '二发 35 分钟至饱满，薄刷全蛋液，175°C 烤 11–13 分钟至金黄即可！' }
+      ],
+      tips: [
+        '熬卡仕达酱一定要贴面覆保鲜膜放冰箱冷却，避免表面结皮影响丝滑度。'
+      ]
+    }
+  },
+
+  {
+    id: 'ham-cheese-bun',
+    itemType: 'bread',
+    category: 'butter',
+    photo: '/assets/images/breads/ham-cheese-bun.jpg',
+    name: '招牌火腿芝士调理包',
+    enName: 'Ham & Cheese Savory Bun',
+    tagline: '焦香拉丝车打芝士 · 咸香火腿卷',
+    source: '参考日台面包房经典咸味调理面包基础配方',
+    difficulty: 1,
+    difficultyText: '早餐人气',
+    estTime: '约 3 分钟体验',
+    yieldText: '6 个焦香火腿芝士包',
+    accentColor: '#D67C32',
+    softBg: '#FDF2E3',
+    badge: {
+      id: 'badge_ham_cheese',
+      name: '金芝咸香勋章',
+      subtitle: '拉丝芝士 · 调理包大师',
+      ribbonColor: '#D67C32',
+      rimColor: '#F5C662'
+    },
+    intro: '面包店永不过气的早餐人气王！松软奶香面团裹入烟熏火腿片，顶部铺满马苏里拉与车打芝士、挤沙拉酱撒香葱烘烤焦香。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '调理面团 · 咸甜平衡和面',
+        shortTitle: '和面',
+        instruction: '依次投入高筋粉、细砂糖、酵母、全蛋液、牛奶、盐与黄油拌匀。',
+        proTip: '咸口调理面包的糖量控制在 8%–10%，衬托火腿芝士不抢味。',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '250g', color: '#FAF3E3', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '22g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '干酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'egg', name: '全蛋液', amount: '30g', color: '#F7C95C', type: 'liquid' },
+          { id: 'milk', name: '冰牛奶', amount: '135g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'butter', name: '无盐黄油', amount: '22g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '揉出手套膜 · 蓬松支撑',
+        shortTitle: '揉面',
+        instruction: '反复推揉面团至 76%–96% 柔软透光手套膜。',
+        proTip: '面团蓬松有弹性，才能托住厚厚芝士丝与火腿不塌陷！',
+        idealMin: 76,
+        idealMax: 96,
+        overLimit: 104
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '28°C 温暖一次发酵',
+        shortTitle: '发酵',
+        instruction: '调至 28°C 发酵至 2 倍大，戳洞微缩。',
+        proTip: '温暖发酵让面团自带温柔奶甜香。',
+        defaultTemp: 25,
+        minTemp: 18,
+        maxTemp: 42,
+        idealTempMin: 25,
+        idealTempMax: 30,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'shio-roll',
+        title: '裹入烟熏火腿 · 切花瓣造型',
+        shortTitle: '卷火腿',
+        instruction: '先点下方放上烟熏火腿片，再顺着向下卷起整形！',
+        proTip: '卷起火腿后对折在中间切一刀翻开，立刻变身面包店招牌花瓣火腿包！',
+        needsCore: true,
+        coreName: '烟熏火腿片 (6片)'
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'egg-wash',
+        title: '铺拉丝芝士 · 挤沙拉酱撒欧芹',
+        shortTitle: '铺芝士',
+        instruction: '来回滑动均匀铺满马苏里拉芝士与经典沙拉酱！',
+        proTip: '铺满 72%–96% 刚刚好，烤出滋滋焦边拉丝！',
+        idealMin: 72,
+        idealMax: 96,
+        overLimit: 110
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '185°C 烘烤 · 芝士滋滋焦香',
+        shortTitle: '烘焙',
+        instruction: '设定 185°C 烘烤约 15 分钟，烤至芝士微焦冒油出炉！',
+        proTip: '推荐 180°C–192°C 烤 13–17 分钟。',
+        defaultTemp: 165,
+        defaultTime: 10,
+        minTemp: 140,
+        maxTemp: 235,
+        minTime: 8,
+        maxTime: 26,
+        idealTempMin: 178,
+        idealTempMax: 194,
+        idealTimeMin: 13,
+        idealTimeMax: 17,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '40 分钟',
+      proofTime: '90 分钟',
+      bakeSpec: '上下火 185°C · 中层 · 15 分钟',
+      ingredients: [
+        { name: '高筋面粉', grams: 250, note: '分 6 份约 75g/个' },
+        { name: '细砂糖 + 盐 + 干酵母', grams: 29, note: '22g 糖 + 4g 盐 + 3g 酵母' },
+        { name: '全蛋液 + 冰牛奶 + 黄油', grams: 187, note: '30g 蛋 + 135g 奶 + 22g 黄油' },
+        { name: '烟熏火腿片 + 马苏里拉芝士碎', grams: 180, note: '6 片火腿 + 90g 芝士碎' },
+        { name: '丘比香甜沙拉酱 + 葱花/欧芹碎', grams: 35, note: '表面拉丝焦香点缀' }
+      ],
+      instructions: [
+        { title: '1. 揉出手套膜并一发', detail: '后油法揉至手套膜，28°C 发酵 55 分钟至 2 倍大，分割 6 份松弛 15 分钟。' },
+        { title: '2. 裹火腿片翻花造型', detail: '面团擀圆放上一片火腿卷起，对折后在折痕中间切开不切断，向两侧翻开呈蝴蝶花瓣状。' },
+        { title: '3. 二发铺芝士挤沙拉酱并烘烤', detail: '33°C 二发 35 分钟，刷蛋液铺满芝士碎，挤上 Z 字沙拉酱撒葱花，185°C 烤 15 分钟至焦香拉丝！' }
+      ],
+      tips: [
+        '用香葱替代欧芹碎再撒点肉松，立刻秒变另一款爆款「香葱肉松火腿包」！'
+      ]
+    }
+  },
+
+  {
+    id: 'pistachio-donut',
+    itemType: 'bread',
+    category: 'sweet',
+    photo: '/assets/images/breads/pistachio-donut.jpg',
+    name: '开心果奶油多拿滋',
+    enName: 'Pistachio Cream Bomboloni',
+    tagline: '金黄白腰线 · 爆浆西西里开心果',
+    source: '参考意式生甜甜圈（Bomboloni）酵母面团与 165–170°C 恒温油炸标准工艺',
+    difficulty: 3,
+    difficultyText: '网红爆浆',
+    estTime: '约 3 分钟体验',
+    yieldText: '8 个爆浆多拿滋（50g/个）',
+    accentColor: '#769A42',
+    softBg: '#F1F7E8',
+    badge: {
+      id: 'badge_pistachio_donut',
+      name: '翡翠甜圈勋章',
+      subtitle: '黄金白腰线 · 多拿滋大师',
+      ribbonColor: '#769A42',
+      rimColor: '#C8E092'
+    },
+    intro: '圆滚滚的布里欧修多拿滋在 168°C 恒温油锅里炸出标志性白腰线，裹满细腻糖粒再狠狠灌入翠绿开心果鲜奶油！',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '布里欧修多拿滋 · 丰润和面',
+        shortTitle: '和面',
+        instruction: '依次投入高筋粉、砂糖、酵母、全蛋液、牛奶与黄油拌匀。',
+        proTip: '高达 20% 蛋液与 15% 黄油让炸出的多拿滋像云朵一样轻盈不吸油！',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '250g', color: '#FAF3E3', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '30g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '耐高糖酵母', amount: '3.5g', color: '#D7B278', type: 'yeast' },
+          { id: 'egg', name: '全蛋液', amount: '50g', color: '#F7C95C', type: 'liquid' },
+          { id: 'milk', name: '冰牛奶', amount: '112g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'butter', name: '无盐黄油', amount: '35g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '揉出手套膜 · 炸出白腰线基础',
+        shortTitle: '揉面',
+        instruction: '推揉至 76%–96% 柔韧手套膜，入锅才会轻盈浮起！',
+        proTip: '面筋撑得住气体，油炸时半浮在油面上才会形成漂亮的白色腰线！',
+        idealMin: 76,
+        idealMax: 96,
+        overLimit: 104
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '30°C 充分醒发 · 轻如羽毛',
+        shortTitle: '醒发',
+        instruction: '调至 30°C 醒发至 2 倍大（轻盈浮油），戳洞缓慢微缩。',
+        proTip: '垫着方形小油纸发酵，下油锅时连纸滑入完全不破坏饱满圆身！',
+        defaultTemp: 26,
+        minTemp: 18,
+        maxTemp: 40,
+        idealTempMin: 27,
+        idealTempMax: 33,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        isFry: true,
+        title: '168°C 恒温油炸 · 爆浆灌开心果馅',
+        shortTitle: '恒温炸',
+        instruction: '精准调至油温 165°C–170°C、总炸时约 4 分钟（每面 2 分钟），炸出白腰线！',
+        proTip: '油温低于 158°C 会狂吸油发腻，高于 178°C 外焦里生！165–170°C 最绝！',
+        defaultTemp: 190,
+        defaultTime: 6,
+        minTemp: 135,
+        maxTemp: 205,
+        minTime: 1,
+        maxTime: 9,
+        idealTempMin: 162,
+        idealTempMax: 174,
+        idealTimeMin: 3,
+        idealTimeMax: 5,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '40 分钟',
+      proofTime: '90 分钟',
+      bakeSpec: '恒温油炸 165°C–170°C · 每面约 1.5–2 分钟（共 3.5–4 分钟）',
+      ingredients: [
+        { name: '高筋面粉 + 细砂糖 + 盐 + 酵母', grams: 286, note: '250粉 + 30糖 + 2.5盐 + 3.5酵母' },
+        { name: '全蛋液 + 冰牛奶 + 软化黄油', grams: 197, note: '50g 蛋 + 112g 奶 + 35g 黄油' },
+        { name: '开心果鲜奶油：淡奶油 + 纯开心果酱 + 糖粉', grams: 245, note: '180g 奶油 + 45g 开心果酱 + 20g 糖粉打发' },
+        { name: '表面裹糖：细砂糖 + 开心果碎', grams: 40, note: '炸好趁微温滚裹砂糖' }
+      ],
+      instructions: [
+        { title: '1. 揉出手套膜一发与圆胚二发', detail: '揉出手套膜一发 55 分钟，分 8 份（约 50g）滚圆略压扁，分别放在小方形油纸上 30°C 二发 35 分钟至饱满轻盈。' },
+        { title: '2. 168°C 恒温油炸出标志白腰线', detail: '油锅预热至 165°C–170°C，连油纸轻放入锅（10 秒后夹出油纸），中小火每面炸 1.5–2 分钟至两面金黄、中间呈现一圈白腰线捞出吸油。' },
+        { title: '3. 裹细砂糖并注射爆浆开心果奶油', detail: '微温时裹匀细砂糖，彻底凉透后用筷子在侧面戳洞搅松，裱花嘴挤满冰凉翠绿开心果奶油，撒上烤碎开心果！' }
+      ],
+      tips: [
+        '一定要等甜甜圈凉透再挤开心果淡奶油，不然热气会让淡奶油瞬间化水！',
+        '把开心果酱换成浓稠酸奶奶油，就能一键变身「酸奶奶油多拿滋」！'
+      ]
+    }
+  },
+
+  {
+    id: 'matcha-shio-pan',
+    itemType: 'bread',
+    category: 'butter',
+    photo: '/assets/images/breads/matcha-shio-pan.jpg',
+    name: '宇治抹茶海盐卷',
+    enName: 'Uji Matcha Shio Pan',
+    tagline: '翠绿抹茶卷 · 咸香焦脆黄油底',
+    source: '参考日式海盐卷配方结合宇治抹茶保色低温工艺',
+    difficulty: 2,
+    difficultyText: '茶盐绝配',
+    estTime: '约 3 分钟体验',
+    yieldText: '6 个翠绿抹茶海盐卷',
+    accentColor: '#638C3B',
+    softBg: '#EFF6E8',
+    badge: {
+      id: 'badge_matcha_shio',
+      name: '茶风海盐勋章',
+      subtitle: '抹茶脆底 · 盐卷大师',
+      ribbonColor: '#638C3B',
+      rimColor: '#CBE098'
+    },
+    intro: '清苦回甘的宇治抹茶遇上咸香滋滋的焦脆有盐黄油底，再撒上几粒晶莹片状海盐，清爽解腻一口惊艳。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '宇治抹茶面团 · 拌匀成团',
+        shortTitle: '和面',
+        instruction: '依次投入高筋粉、宇治抹茶粉、细砂糖、酵母、冰牛奶与黄油拌匀。',
+        proTip: '抹茶粉吸水性强，比原味海盐卷略多加 5–8g 牛奶更湿润！',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '240g', color: '#FAF3E3', type: 'powder' },
+          { id: 'matcha', name: '宇治抹茶粉', amount: '10g', color: '#6F9B3D', type: 'powder' },
+          { id: 'sugar', name: '细砂糖', amount: '22g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '干酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'milk', name: '冰牛奶', amount: '172g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'butter', name: '软化黄油', amount: '20g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'windowpane',
+        title: '低温揉出翠绿手套膜',
+        shortTitle: '揉面',
+        instruction: '反复推揉至 76%–96% 光滑柔韧的翠绿手套膜。',
+        proTip: '保持冰凉面温不仅利于出膜，更能锁住抹茶翠绿光泽！',
+        idealMin: 76,
+        idealMax: 96,
+        overLimit: 104
+      },
+      {
+        id: 'roll',
+        type: 'roll',
+        mode: 'teardrop',
+        title: '擀长水滴 · 延展均匀',
+        shortTitle: '擀面',
+        instruction: '上下轻柔拖动擀面杖，把抹茶面团擀成长倒三角面片。',
+        proTip: '擀成 28cm 长均匀面片，卷出的海盐卷层次才胖胖对称！',
+        idealMin: 75,
+        idealMax: 98,
+        overLimit: 108
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'shio-roll',
+        title: '裹入冰有盐黄油 · 向下滚卷',
+        shortTitle: '卷形',
+        instruction: '先放入冰冻有盐黄油棒，再顺着从上往下滚动卷紧！',
+        proTip: '收口朝下压紧，让黄油在底部煎出茶香焦脆底壳。',
+        needsCore: true,
+        coreName: '冰冻有盐黄油棒 (8g)'
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'water-salt',
+        title: '喷水润皮 · 撒马尔顿海盐',
+        shortTitle: '撒盐',
+        instruction: '先喷一层细水雾，再轻点抹茶卷撒 4–8 粒片状海盐！',
+        proTip: '晶莹白海盐落在翠绿抹茶表皮上颜值超高，4–8 粒咸度刚好。',
+        idealMinCount: 4,
+        idealMaxCount: 9,
+        tooManyCount: 13
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '195°C 保色脆底烘烤',
+        shortTitle: '烘焙',
+        instruction: '设定 195°C 烘烤约 15 分钟，煎脆底部同时保留翠绿茶色！',
+        proTip: '比原味略降 5°C（190°C–200°C / 13–17分钟），中途盖锡纸不焦黄。',
+        defaultTemp: 175,
+        defaultTime: 11,
+        minTemp: 145,
+        maxTemp: 240,
+        minTime: 7,
+        maxTime: 30,
+        idealTempMin: 186,
+        idealTempMax: 204,
+        idealTimeMin: 13,
+        idealTimeMax: 18,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '40 分钟',
+      proofTime: '90 分钟',
+      bakeSpec: '上下火 195°C · 中层 · 15 分钟（第7分钟盖锡纸保绿）',
+      ingredients: [
+        { name: '日式高筋粉 + 宇治抹茶粉', grams: 250, note: '240g 高粉 + 10g 宇治抹茶粉' },
+        { name: '细砂糖 + 细海盐 + 干酵母', grams: 29, note: '22g 糖 + 4g 盐 + 3g 酵母' },
+        { name: '冰牛奶 + 无盐黄油（揉面）', grams: 192, note: '172g 奶 + 20g 黄油' },
+        { name: '冷冻有盐黄油棒 + 马尔顿海盐', grams: 51, note: '6条×8g 内馅 + 3g 装饰海盐' }
+      ],
+      instructions: [
+        { title: '1. 抹茶和面与一发', detail: '抹茶粉与高粉混匀后油法揉出手套膜，28°C 一发 55 分钟至 2 倍大，分割搓水滴松弛 20 分钟。' },
+        { title: '2. 擀成长三角卷入冰黄油', detail: '擀成长 28cm 倒三角，宽头放 8g 冷冻有盐黄油棒自然卷起，收口朝下。' },
+        { title: '3. 二发撒盐与 195°C 保色脆烤', detail: '32°C 二发 35 分钟，喷水撒马尔顿海盐，195°C 烤 15 分钟（后半程盖锡纸保绿），底部煎得焦脆金黄出炉！' }
+      ],
+      tips: [
+        '还可以在包有盐黄油时顺手夹一小块白巧克力或蜜红豆，口感层次瞬间升级！'
+      ]
+    }
+  },
+
+  {
+    id: 'wholewheat-cheese-bagel',
+    itemType: 'bread',
+    category: 'artisan',
+    photo: '/assets/images/breads/wholewheat-cheese-bagel.jpg',
+    name: '奶油奶酪全麦贝果',
+    enName: 'Whole Wheat Cream Cheese Bagel',
+    tagline: '全麦弹韧环 · 爆心冰奶酪',
+    source: '参考纽约经典全麦夹心贝果 58% 水合比与糖水煮皮工艺',
+    difficulty: 2,
+    difficultyText: '减脂饱腹',
+    estTime: '约 3 分钟体验',
+    yieldText: '6 个爆心奶酪全麦贝果',
+    accentColor: '#A66C3C',
+    softBg: '#F8EFE3',
+    badge: {
+      id: 'badge_ww_bagel',
+      name: '麦韵奶酪环勋章',
+      subtitle: '全麦夹心 · 贝果匠人',
+      ribbonColor: '#A66C3C',
+      rimColor: '#E5BE78'
+    },
+    intro: '30% 石磨全麦粉赋予浓郁谷物香气，卷环时直接把酸甜奶油奶酪夹进面环内部，煮糖水烤出红亮 Q 弹脆壳。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '全麦低水合 · 扎实拌匀',
+        shortTitle: '和面',
+        instruction: '倒入高筋粉、全麦粉、细砂糖、酵母、清水与海盐拌匀。',
+        proTip: '因为含 30% 全麦粉，水量比原味贝果稍增至 58% 刚好柔软有嚼劲！',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '175g', color: '#FAF3E3', type: 'powder' },
+          { id: 'wholewheat', name: '石磨全麦粉', amount: '75g', color: '#D7B996', type: 'powder' },
+          { id: 'sugar', name: '红糖/细砂糖', amount: '14g', color: '#FFFFFF', type: 'powder' },
+          { id: 'yeast', name: '干酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'water', name: '常温清水', amount: '145g', color: '#E8F4FA', type: 'liquid' },
+          { id: 'salt', name: '细海盐', amount: '4g', color: '#EBF4F7', type: 'salt' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'smooth',
+        title: '扎实揉面 · 弹韧麦香',
+        shortTitle: '揉面',
+        instruction: '推揉至 68%–90% 光滑富有韧性即可，无需薄手套膜。',
+        proTip: '面团细腻不粗糙就能煮出光滑亮面！',
+        idealMin: 68,
+        idealMax: 90,
+        overLimit: 100
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'bagel-ring',
+        title: '卷入奶油奶酪 · 捏紧贝果圈',
+        shortTitle: '包奶酪',
+        instruction: '先点下方挤上顺滑奶油奶酪馅，再绕圆滑动捏紧收口成环！',
+        proTip: '接口一定要包紧捏死，不然下糖水锅会把奶油奶酪煮出来哦！',
+        needsCore: true,
+        coreName: '低糖奶油奶酪条 (28g)'
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'bagel-boil',
+        title: '90°C 糖水烫煮 · 撒燕麦芝麻',
+        shortTitle: '煮皮',
+        instruction: '务必先点“糖水烫煮”两面各 30 秒，再点贝果撒香烤芝麻！',
+        proTip: '糖水烫皮是贝果弹韧发亮的唯一秘诀，忘了烫皮就会变哑光干硬圈！',
+        idealMinCount: 4,
+        idealMaxCount: 12,
+        tooManyCount: 18
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '210°C 高温烘烤 · 麦香四溢',
+        shortTitle: '烘焙',
+        instruction: '设定 210°C 烘烤约 16 分钟，烤出油亮琥珀全麦贝果！',
+        proTip: '推荐 200°C–220°C 烤 14–19 分钟。',
+        defaultTemp: 180,
+        defaultTime: 12,
+        minTemp: 150,
+        maxTemp: 245,
+        minTime: 8,
+        maxTime: 30,
+        idealTempMin: 200,
+        idealTempMax: 220,
+        idealTimeMin: 14,
+        idealTimeMax: 19,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '40 分钟',
+      proofTime: '35 分钟（仅一次发酵）',
+      bakeSpec: '上下火 210°C · 中层 · 16 分钟',
+      ingredients: [
+        { name: '高筋面粉 + 石磨全麦粉', grams: 250, note: '175g 高粉 + 75g 全麦粉' },
+        { name: '红糖 + 海盐 + 干酵母 + 清水', grams: 166, note: '14g 糖 + 4g 盐 + 3g 酵母 + 145g 水' },
+        { name: '奶酪夹馅：奶油奶酪 + 糖粉 + 蔓越莓碎', grams: 190, note: '160g 奶酪 + 15g 糖 + 15g 果干拌匀' },
+        { name: '煮贝果红糖水：清水 1000g + 红糖 40g', grams: 40, note: '红糖煮水表皮更红亮' }
+      ],
+      instructions: [
+        { title: '1. 揉至光滑紧实并松弛', detail: '所有主料揉成光滑弹性面团，直接均分 6 份滚圆松弛 15 分钟。' },
+        { title: '2. 擀片挤奶油奶酪卷条接环', detail: '擀成 20×12cm 长方形，挤一条 28g 奶油奶酪馅紧卷捏死接缝，再将一头压扁包住另一头捏紧成圆环。' },
+        { title: '3. 30°C 醒发与 90°C 红糖水烫煮', detail: '30°C 醒发 30 分钟，90°C 微沸红糖水两面各煮 30 秒捞出沥干，撒白芝麻/燕麦片。' },
+        { title: '4. 210°C 烘烤 16 分钟', detail: '210°C 烤 15–17 分钟至麦香四溢红棕发亮，切片自带爆心奶油奶酪！' }
+      ],
+      tips: [
+        '奶油奶酪馅提前装裱花袋挤成一条直线，包起来最均匀完全不粘手！'
+      ]
+    }
+  },
+
+  {
+    id: 'german-pretzel',
+    itemType: 'bread',
+    category: 'artisan',
+    photo: '/assets/images/breads/german-pretzel.jpg',
+    name: '德国布雷兹碱水结',
+    enName: 'German Laugen Pretzel',
+    tagline: '4% 冰碱水浸泡 · 枣红亮皮碱香',
+    source: '参考德国巴伐利亚传统 Laugengebäck 4% NaOH 烘焙碱标准工艺',
+    difficulty: 3,
+    difficultyText: '德式硬核',
+    estTime: '约 3 分钟体验',
+    yieldText: '6 个经典巴伐利亚碱水结（75g/个）',
+    accentColor: '#7A3E1D',
+    softBg: '#F6EAE1',
+    badge: {
+      id: 'badge_pretzel',
+      name: '巴伐利亚结勋章',
+      subtitle: '4% 碱水工艺 · 碱水大师',
+      ribbonColor: '#7A3E1D',
+      rimColor: '#DFB164'
+    },
+    intro: '低水合紧实面团搓出中间鼓、两头细的经典布雷兹扭结，冻硬后浸入 4% 冰烘焙碱水 20 秒，烤出油亮枣红壳与独特焦糖碱香。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '53% 低水合 · 德式紧实和面',
+        shortTitle: '和面',
+        instruction: '依次投入高筋粉、冰水、酵母、细盐与少量黄油拌匀。',
+        proTip: '正宗德国碱水结零糖、低水合（52–54%），面团干爽紧实才好搓出细长手臂！',
+        ingredients: [
+          { id: 'flour', name: '高筋面粉', amount: '250g', color: '#FAF3E3', type: 'powder' },
+          { id: 'water', name: '冰清水', amount: '132g', color: '#E8F4FA', type: 'liquid' },
+          { id: 'yeast', name: '低糖酵母', amount: '3g', color: '#D7B278', type: 'yeast' },
+          { id: 'salt', name: '细海盐', amount: '5g', color: '#EBF4F7', type: 'salt' },
+          { id: 'butter', name: '无盐黄油', amount: '12g', color: '#F9D876', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'smooth',
+        title: '紧实揉面 · 光滑有嚼劲',
+        shortTitle: '揉面',
+        instruction: '揉至 65%–88% 光滑细腻面团即可，无需拉薄手套膜。',
+        proTip: '碱水包追求扎实弹韧的德式麦香，揉光滑即可进入整形！',
+        idealMin: 65,
+        idealMax: 88,
+        overLimit: 98
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'pretzel-twist',
+        title: '搓两头细长条 · 交叉打布雷兹结',
+        shortTitle: '打结',
+        instruction: '顺着扭结轨迹滑动，将中间鼓两头细的面条交叉拧两圈贴成碱水结！',
+        proTip: '两端贴合在胖肚子的 10 点和 2 点方向按紧，泡碱水时才不会散开！',
+        needsCore: false
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'lye-bath',
+        title: '4% 冰碱水浸泡 · 割肚撒粗岩盐',
+        shortTitle: '泡碱水',
+        instruction: '务必先点“浸入 4% 冰碱水 20 秒”，再轻点胖肚子撒几粒粗烘焙岩盐！',
+        proTip: '4% 碱水浸泡是枣红亮皮与碱香味的全部灵魂！忘了泡碱水会烤成惨白普通包！',
+        idealMinCount: 4,
+        idealMaxCount: 10,
+        tooManyCount: 15
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '205°C 高温烘烤 · 枣红爆口',
+        shortTitle: '烘焙',
+        instruction: '设定 205°C 烘烤约 16 分钟，碱水反应瞬间绽放油亮枣红壳！',
+        proTip: '推荐 200°C–215°C 烤 14–18 分钟，切口处绽放出雪白爆口对比超迷人！',
+        defaultTemp: 175,
+        defaultTime: 11,
+        minTemp: 150,
+        maxTemp: 245,
+        minTime: 8,
+        maxTime: 30,
+        idealTempMin: 196,
+        idealTempMax: 215,
+        idealTimeMin: 14,
+        idealTimeMax: 19,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '45 分钟',
+      proofTime: '室温醒发 30 分钟 + 冷冻定型 30 分钟',
+      bakeSpec: '上下火 205°C · 中层 · 16 分钟',
+      ingredients: [
+        { name: '高筋面粉', grams: 250, note: '分 6 份约 75g/个' },
+        { name: '冰饮用水', grams: 132, note: '53% 低水合更紧实好搓' },
+        { name: '细海盐 + 干酵母 + 无盐黄油', grams: 20, note: '5g 盐 + 3g 酵母 + 12g 黄油' },
+        { name: '4% 烘焙碱水：冰水 500g + 食品级 NaOH 20g', grams: 20, note: '必须将碱缓缓倒入冷水中，戴手套操作！' },
+        { name: '烘焙耐烤粗岩盐（Pretzel Salt）', grams: 5, note: '普通细盐烤会融化，需用粗岩盐' }
+      ],
+      instructions: [
+        { title: '1. 低水合揉光滑与免一发松弛', detail: '所有材料揉成光滑干爽面团，均分 6 份滚圆略松弛 15 分钟。' },
+        { title: '2. 搓成中间鼓两头细并打布雷兹结', detail: '搓成约 45cm 中间粗两头细的长条，摆成 U 形，两端交叉拧两圈翻折按压在胖肚子两侧。' },
+        { title: '3. 醒发后冷冻 30 分钟冻硬表皮', detail: '室温醒发 30 分钟后移入冷冻室冻 30 分钟，表皮硬挺后浸碱水才不易变形！' },
+        { title: '4. 戴手套浸 4% 冰碱水 20 秒与 205°C 烘烤', detail: '戴橡胶手套将冻硬生胚浸入 4% 冰碱水 20 秒捞出沥干（勿用铝烤盘，垫油纸），胖肚子划一刀深口撒粗岩盐，205°C 烤 16 分钟至油亮枣红色！' }
+      ],
+      tips: [
+        '安全红线：配碱水永远是“碱入水”而非“水倒碱”，全程戴橡胶手套；碱在高温烘烤后会完全反应转化，成品安全美味！',
+        '若家中没有烘焙碱，可将小苏打 150°C 烤 1 小时变碳酸钠后煮 5% 热水烫 30 秒替代。'
+      ]
+    }
+  },
+
+  {
+    id: 'neapolitan-pizza',
+    itemType: 'bread',
+    category: 'artisan',
+    photo: '/assets/images/breads/neapolitan-pizza.jpg',
+    name: '意式玛格丽特披萨',
+    enName: 'Neapolitan Margherita Pizza',
+    tagline: 'AVPN 60%水合 · 豹纹脆边拉丝',
+    source: '参考意大利真那不勒斯披萨协会（AVPN）官方 00号粉 60% 水合标准',
+    difficulty: 2,
+    difficultyText: '高温窑烤',
+    estTime: '约 3 分钟体验',
+    yieldText: '2 张 10 寸正宗薄底披萨（250g/张）',
+    accentColor: '#C4452B',
+    softBg: '#FBECE8',
+    badge: {
+      id: 'badge_pizza',
+      name: '那不勒斯窑章',
+      subtitle: '豹纹脆边 · 披萨大师',
+      ribbonColor: '#C4452B',
+      rimColor: '#F2BC64'
+    },
+    intro: '遵循 AVPN 协会传统零油零糖配方！手拍推开薄底留出蓬松气鼓厚边，铺酸甜番茄酱、水牛马苏里拉与罗勒，245°C 高温烤出豹纹焦斑。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: 'AVPN 极简四料 · 60% 水合',
+        shortTitle: '和面',
+        instruction: '倒入意大利 00 号/高筋粉、冷水、极少量酵母与海盐拌匀。',
+        proTip: '正宗 AVPN 那不勒斯披萨严禁加糖和油，只靠 00 号面粉、水、盐、酵母成就麦香！',
+        ingredients: [
+          { id: 'flour', name: '意大利00号/高筋粉', amount: '310g', color: '#FAF3E3', type: 'powder' },
+          { id: 'water', name: '冷水(60%水合)', amount: '186g', color: '#E8F4FA', type: 'liquid' },
+          { id: 'yeast', name: '微量干酵母', amount: '1.5g', color: '#D7B278', type: 'yeast' },
+          { id: 'salt', name: '细海盐', amount: '8g', color: '#EBF4F7', type: 'salt' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'knead',
+        type: 'knead',
+        mode: 'smooth',
+        title: '揉出细腻延展面团',
+        shortTitle: '揉面',
+        instruction: '推揉至 72%–94% 光滑柔韧状态，手拍开饼不破皮！',
+        proTip: '延展性好才能徒手把披萨拉薄而不回缩撕裂。',
+        idealMin: 72,
+        idealMax: 94,
+        overLimit: 104
+      },
+      {
+        id: 'ferment',
+        type: 'ferment',
+        mode: 'standard',
+        title: '低温慢发 · 积蓄大气孔',
+        shortTitle: '慢发',
+        instruction: '调至 22°C–25°C 慢发酵至饱满柔软，轻触弹性十足。',
+        proTip: '真实厨房推荐 4°C 冰箱冷藏发酵 24 小时，麦香与消化度翻倍！',
+        defaultTemp: 26,
+        minTemp: 18,
+        maxTemp: 38,
+        idealTempMin: 20,
+        idealTempMax: 26,
+        idealProgressMin: 74,
+        idealProgressMax: 96
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'pizza-stretch',
+        title: '手拍推开薄底 · 保留蓬松气鼓边',
+        shortTitle: '手拍开饼',
+        instruction: '绕圈向外轻推面团，拍出中间薄、外圈一圈鼓边的经典披萨底！',
+        proTip: '千万别用擀面杖把外圈压扁！把气体全推到外圈才能烤出空心焦脆豹纹边！',
+        needsCore: false
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'pizza-top',
+        title: '抹圣马扎诺番茄酱 · 铺芝士罗勒',
+        shortTitle: '铺酱芝士',
+        instruction: '在饼底中心画圈抹匀红番茄酱并铺上马苏里拉与新鲜罗勒叶！',
+        proTip: '铺满 72%–96% 记得留出外圈 2cm 空白边，酱汁别抹太厚以免烤出水湿底！',
+        idealMin: 72,
+        idealMax: 96,
+        overLimit: 108
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '245°C 极限高温 · 极速烤豹纹',
+        shortTitle: '高温烤',
+        instruction: '将家用烤箱开到最高温 245°C 极速快烤 9 分钟！',
+        proTip: '披萨讲究极高温短时（235°C–250°C / 7–11分钟）外边出豹纹、芝士沸腾拉丝！',
+        defaultTemp: 200,
+        defaultTime: 16,
+        minTemp: 170,
+        maxTemp: 255,
+        minTime: 5,
+        maxTime: 24,
+        idealTempMin: 232,
+        idealTempMax: 252,
+        idealTimeMin: 7,
+        idealTimeMax: 11,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '30 分钟',
+      proofTime: '室温 4 小时（或 4°C 冷藏慢发 24 小时）',
+      bakeSpec: '家用最高温 245°C–250°C · 预热石板 · 8–10 分钟',
+      ingredients: [
+        { name: '意大利 00 号披萨粉（或高筋粉）', grams: 310, note: '分 2 个 250g 面团球' },
+        { name: '冷水', grams: 186, note: '严格遵循 AVPN 60% 水合比' },
+        { name: '细海盐 + 极少量干酵母', grams: 9.5, note: '8g 海盐 + 1.5g 干酵母（隔夜冷藏减至 0.5g）' },
+        { name: '意式整颗去皮番茄罐头 + 少许盐', grams: 140, note: '徒手捏碎即可无需熬煮' },
+        { name: '鲜马苏里拉奶酪 + 新鲜罗勒叶 + 橄榄油', grams: 160, note: '鲜奶酪提前厨房纸吸干水分' }
+      ],
+      instructions: [
+        { title: '1. AVPN 四料和面与低温慢发', detail: '面粉、冷水、酵母与海盐揉至光滑有弹性，室温发 2 小时后分 2 份滚圆，冷藏发酵 12–24 小时（回温 1 小时再整形）。' },
+        { title: '2. 徒手按压推边（忌擀面杖）', detail: '撒手粉从中心向外轻轻按压，把空气全部推到外圈 2cm 处形成气鼓边，轻拎旋转拉伸成 10 寸薄底。' },
+        { title: '3. 抹番茄酱铺鲜芝士与 245°C 极速烘烤', detail: '抹一勺生捏番茄酱，撕上鲜马苏里拉、放罗勒叶淋一丝初榨橄榄油，滑入提前 250°C 预热半小时的石板烤 8–10 分钟出豹纹即可！' }
+      ],
+      tips: [
+        '没有披萨石板可以把厚烤盘倒扣放进烤箱最上层一起 250°C 预热 30 分钟，底脆效果飙升！'
+      ]
+    }
+  }
 ];
 
-const BREADS = [
+module.exports = {
+  EXTRA_BREADS
+};
+
+  },
+  "data/cakes.js": function(require, module, exports) {
+/**
+ * 麦香小馆 · 6款经典人气蛋糕完整配方与互动数据
+ * 所有配比、温度与工艺均严格查证自权威烘焙食谱并标明参考来源
+ */
+
+const CAKES = [
+  {
+    id: 'basque-cheesecake',
+    itemType: 'cake',
+    category: 'cake-cheese',
+    photo: '/assets/images/breads/basque-cheesecake.jpg',
+    name: '巴斯克烧芝士蛋糕',
+    enName: 'Basque Burnt Cheesecake',
+    tagline: '焦黑琥珀外皮 · 半熟流心内芯',
+    source: '参考西班牙圣塞巴斯蒂安 La Viña 餐厅公开原版配方（6寸圆模折算）',
+    difficulty: 1,
+    difficultyText: '零失败入门',
+    estTime: '约 2 分钟体验',
+    yieldText: '1 个 6 寸圆模（约 850g）',
+    accentColor: '#9E4B1E',
+    softBg: '#FBF0E4',
+    badge: {
+      id: 'badge_basque',
+      name: '圣塞焦糖勋章',
+      subtitle: '焦香流心 · 巴斯克大师',
+      ribbonColor: '#9E4B1E',
+      rimColor: '#F0BD68'
+    },
+    intro: '源自西班牙 La Viña 酒馆，230°C 猛火烤出标志性焦黑琥珀表皮，切开却是冰凉丝滑的半熟流心芝士。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '室温软化 · 顺滑混合芝士糊',
+        shortTitle: '调糊',
+        instruction: '依次投入奶油奶酪、细砂糖、全蛋液、淡奶油与低粉，顺滑画圈拌匀。',
+        proTip: '巴斯克面糊切忌高速打入过多空气，温和画圈拌至丝滑无颗粒即可！',
+        ingredients: [
+          { id: 'creamcheese', name: '奶油奶酪', amount: '450g', color: '#FCF6E8', type: 'butter' },
+          { id: 'sugar', name: '细砂糖', amount: '100g', color: '#FFFFFF', type: 'powder' },
+          { id: 'egg', name: '常温全蛋(3颗)', amount: '150g', color: '#F7C95C', type: 'liquid' },
+          { id: 'cream', name: '高脂淡奶油', amount: '240g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'flour', name: '低筋面粉', amount: '15g', color: '#FAF3E3', type: 'powder' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'batter-pour',
+        title: '铺揉皱油纸 · 过筛入 6 寸模',
+        shortTitle: '入模',
+        instruction: '先点下方铺好揉皱烘焙油纸，再滑动倒入芝士面糊并震出大气泡！',
+        proTip: '把油纸揉皱再铺进模具，能烤出巴斯克最经典粗犷的自然褶皱裙边。',
+        needsCore: true,
+        coreName: '揉皱防粘烘焙油纸'
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '230°C 高温猛火 · 烤出焦斑流心',
+        shortTitle: '高温烤',
+        instruction: '设定 230°C 烘烤约 28 分钟，表面焦黑、中心微晃时出炉！',
+        proTip: '巴斯克必须高温短时（225°C–235°C / 26–32分钟）才能外焦黑、内流心！',
+        defaultTemp: 190,
+        defaultTime: 22,
+        minTemp: 160,
+        maxTemp: 250,
+        minTime: 12,
+        maxTime: 45,
+        idealTempMin: 222,
+        idealTempMax: 238,
+        idealTimeMin: 26,
+        idealTimeMax: 32,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '20 分钟',
+      proofTime: '冷藏定型 4–6 小时',
+      bakeSpec: '上下火 230°C · 中层 · 28–30 分钟',
+      ingredients: [
+        { name: '全脂奶油奶酪（Kiri/费城）', grams: 450, note: '彻底室温软化' },
+        { name: '细砂糖', grams: 100, note: '帮助表皮焦糖化上色' },
+        { name: '常温大号全蛋（约 3 颗）', grams: 150, note: '分 3 次拌入防油水分离' },
+        { name: '动物淡奶油（乳脂 ≥ 35%）', grams: 240, note: '常温状态更易乳化' },
+        { name: '低筋面粉（或玉米淀粉 12g）', grams: 15, note: '过筛拌入稳定结构' },
+        { name: '鲜柠檬汁 + 香草精', grams: 10, note: '清新解腻提香' }
+      ],
+      instructions: [
+        { title: '1. 顺滑乳化奶油奶酪', detail: '室温软化的奶油奶酪加细砂糖，用刮刀按压拌匀至丝滑膏状（勿用打蛋器高速搅打充气）。' },
+        { title: '2. 分次加蛋与淡奶油', detail: '分 3 次加入常温全蛋液，每次拌匀后再加下一次；随后倒入淡奶油与柠檬汁轻柔搅匀。' },
+        { title: '3. 筛入低粉并过筛入模', detail: '筛入 15g 低筋面粉拌至无干粉。将面糊过筛一遍倒入铺好揉皱油纸的 6 寸圆模，轻震 2 下震破表面气泡。' },
+        { title: '4. 230°C 高温烘烤至中心颤动', detail: '放入充分预热至 230°C 的烤箱中层烤 28–30 分钟，表面呈深焦琥珀色、晃动模具中心像布丁般颤动即可出炉。' },
+        { title: '5. 彻底放凉后冷藏隔夜', detail: '连模室温彻底放凉后冷藏至少 4 小时，用热水烫过的刀切块，即可享受冰凉绵密流心！' }
+      ],
+      tips: [
+        '想要更明显的半熟流心，230°C 烤 26 分钟即可出炉；喜欢扎实绵密可烤至 32 分钟。',
+        '所有食材务必回温至室温！冰鸡蛋直接加进奶酪里极易结粒油水分离。'
+      ]
+    }
+  },
+
+  {
+    id: 'japanese-cheesecake',
+    itemType: 'cake',
+    category: 'cake-cheese',
+    photo: '/assets/images/breads/japanese-cheesecake.jpg',
+    name: '日式云朵轻乳酪蛋糕',
+    enName: 'Japanese Soufflé Cheesecake',
+    tagline: '水浴慢烤 · 入口即化舒芙蕾感',
+    source: '参考日式经典舒芙蕾轻乳酪 6 寸水浴标准配方',
+    difficulty: 3,
+    difficultyText: '控温匠心',
+    estTime: '约 4 分钟体验',
+    yieldText: '1 个 6 寸圆模',
+    accentColor: '#DF9E48',
+    softBg: '#FFF8E6',
+    badge: {
+      id: 'badge_souffle_cheese',
+      name: '云朵乳酪勋章',
+      subtitle: '水浴零裂 · 轻乳酪大师',
+      ribbonColor: '#DF9E48',
+      rimColor: '#F7D882'
+    },
+    intro: '湿性蛋白霜与温热乳酪蛋黄糊轻柔翻拌，在 150°C 水浴蒸汽中慢烤出零裂纹的云朵口感，凑近能听见沙沙气泡声。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '隔水融化 · 调制乳酪蛋黄糊',
+        shortTitle: '乳酪糊',
+        instruction: '投入奶油奶酪、牛奶、黄油、蛋黄与低粉，画圈拌成细腻乳酪糊。',
+        proTip: '真实操作中 50°C 隔水融化奶酪与黄油，过筛一遍能让组织细腻如丝绸。',
+        ingredients: [
+          { id: 'creamcheese', name: '奶油奶酪', amount: '125g', color: '#FCF6E8', type: 'butter' },
+          { id: 'milk', name: '全脂牛奶', amount: '70g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'butter', name: '无盐黄油', amount: '30g', color: '#F9D876', type: 'butter' },
+          { id: 'egg', name: '蛋黄(3颗)', amount: '55g', color: '#F7C95C', type: 'liquid' },
+          { id: 'flour', name: '低粉+玉米淀粉', amount: '40g', color: '#FAF3E3', type: 'powder' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'whip',
+        type: 'whip',
+        mode: 'soft-peak',
+        title: '打发蛋白霜 · 湿性大弯钩',
+        shortTitle: '打蛋白',
+        instruction: '快速来回滑动打蛋器，把冰蛋白打发至“湿性大弯钩”区间（68%–86%）！',
+        proTip: '关键！轻乳酪千万别打成硬性尖角，打过头超过 92% 入炉必炸裂！',
+        idealMin: 68,
+        idealMax: 86,
+        overLimit: 93
+      },
+      {
+        id: 'fold',
+        type: 'fold',
+        title: 'J 字轻柔翻拌 · 严防消泡',
+        shortTitle: '翻拌',
+        instruction: '用手指慢速温和画 J 字翻拌融合面糊，切忌快速乱搅消泡！',
+        proTip: '刮刀从 2 点钟切入抄底翻起，动作轻柔匀速，保留蛋白霜细腻气泡。',
+        idealMin: 76,
+        idealMax: 98
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '150°C 水浴慢烤 · 零裂纹婴儿肌',
+        shortTitle: '水浴烤',
+        instruction: '调至 150°C 慢烤约 58 分钟，务必开启“♨️ 水浴烤盘注水”！',
+        proTip: '没有水浴恒温保湿，轻乳酪表面会迅速结皮开裂成大峡谷！',
+        defaultTemp: 175,
+        defaultTime: 40,
+        minTemp: 130,
+        maxTemp: 210,
+        minTime: 25,
+        maxTime: 75,
+        idealTempMin: 145,
+        idealTempMax: 158,
+        idealTimeMin: 52,
+        idealTimeMax: 65,
+        needsSteam: false,
+        needsWaterBath: true
+      }
+    ],
+    guide: {
+      prepTime: '35 分钟',
+      proofTime: '焖炉 30 分钟 + 冷藏 4 小时',
+      bakeSpec: '水浴法 · 160°C 25分转 140°C 40分（综合均温约 150°C 60分）',
+      ingredients: [
+        { name: '奶油奶酪', grams: 125, note: '室温软化' },
+        { name: '无盐黄油', grams: 30, note: '与奶酪一同隔水融化' },
+        { name: '全脂牛奶', grams: 70, note: '温热融合' },
+        { name: '蛋黄（3 颗大号蛋）', grams: 55, note: '分蛋时蛋白不可混入蛋黄' },
+        { name: '低筋面粉 + 玉米淀粉', grams: 40, note: '30g 低粉 + 10g 玉米淀粉过筛' },
+        { name: '冰蛋白（3 颗大号蛋）', grams: 105, note: '冷冻至边缘微结冰渣更稳' },
+        { name: '细砂糖 + 几滴柠檬汁', grams: 50, note: '分 3 次加入蛋白打至大弯钩' }
+      ],
+      instructions: [
+        { title: '1. 隔水制作丝滑乳酪蛋黄糊', detail: '奶油奶酪、黄油与牛奶隔 50°C 温水搅拌至无颗粒顺滑，离火加入蛋黄拌匀，筛入粉类Z字拌匀并过筛备用。' },
+        { title: '2. 打发湿性大弯钩蛋白霜', detail: '冰蛋白加柠檬汁，分 3 次加细砂糖中低速打至细腻有光泽、提起打蛋头呈柔软大弯钩（约 7 分发）。' },
+        { title: '3. 分次 J 字翻拌入模', detail: '先取 1/3 蛋白霜与乳酪糊拌匀，倒回剩余蛋白霜中 J 字轻柔翻拌，倒入包好双层锡纸（防进水）的 6 寸模具。' },
+        { title: '4. 水浴法低温慢烤', detail: '烤盘注入 1.5cm 深 60°C 温水放入烤箱下层，先 160°C 烤 25 分钟定型上色，再转 140°C 烤 40 分钟。' },
+        { title: '5. 虚掩炉门焖凉防缩腰', detail: '关火后炉门夹一根木勺留小缝焖 30 分钟慢慢降温，取出脱模冷藏 4 小时后风味最佳！' }
+      ],
+      tips: [
+        '轻乳酪开裂三大元凶：蛋白打太硬、炉温太高、忘了水浴注水！',
+        '如果是活底模具，外面一定要包两层厚重型锡纸，否则水浴进水底会湿烂。'
+      ]
+    }
+  },
+
+  {
+    id: 'chiffon-cake',
+    itemType: 'cake',
+    category: 'cake-sponge',
+    photo: '/assets/images/breads/chiffon-cake.jpg',
+    name: '经典香草戚风蛋糕',
+    enName: 'Vanilla Chiffon Cake',
+    tagline: '极致蓬松弹性 · 柔和蛋奶香',
+    source: '参考日本烘焙名师小嶋留味子（Rumi Kojima）6 寸戚风黄金配比',
+    difficulty: 3,
+    difficultyText: '气疯试金石',
+    estTime: '约 3 分钟体验',
+    yieldText: '1 个 6 寸中空/圆模',
+    accentColor: '#E09A48',
+    softBg: '#FFF6E5',
+    badge: {
+      id: 'badge_chiffon',
+      name: '不塌云端勋章',
+      subtitle: '硬性尖角 · 戚风征服者',
+      ribbonColor: '#E09A48',
+      rimColor: '#F6CE76'
+    },
+    intro: '烘焙人必考的“七疯蛋糕”！玉米油与牛奶彻底乳化，搭配紧实有弹性的小尖角蛋白霜，烤出按压秒回弹的云朵组织。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '水油乳化 · 后蛋法蛋黄糊',
+        shortTitle: '乳化',
+        instruction: '依次加入玉米油、牛奶、低筋粉与蛋黄，充分搅拌乳化成顺滑蛋黄糊。',
+        proTip: '油和奶要先彻底乳化成浓稠酸奶状，再筛入低粉画 Z 字拌匀防起筋！',
+        ingredients: [
+          { id: 'oil', name: '无味玉米油', amount: '25g', color: '#F7D86A', type: 'liquid' },
+          { id: 'milk', name: '全脂牛奶', amount: '35g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'flour', name: '低筋面粉', amount: '55g', color: '#FAF3E3', type: 'powder' },
+          { id: 'egg', name: '蛋黄(3颗)', amount: '55g', color: '#F7C95C', type: 'liquid' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'whip',
+        type: 'whip',
+        mode: 'stiff-peak',
+        title: '打发蛋白霜 · 直立小尖角',
+        shortTitle: '打蛋白',
+        instruction: '快速滑动打蛋器，把蛋白打发至坚实挺立的“硬性小尖角”（78%–95%）！',
+        proTip: '戚风需要靠硬性蛋白霜爬模长高！不足会塌腰，超过 99% 则变成棉絮渣。',
+        idealMin: 78,
+        idealMax: 95,
+        overLimit: 100
+      },
+      {
+        id: 'fold',
+        type: 'fold',
+        title: 'J 字翻拌 · 入裸铝戚风模',
+        shortTitle: '翻拌',
+        instruction: '温和匀速画 J 字翻拌均匀，倒入不防粘阳极模具！',
+        proTip: '戚风模具内壁绝不能抹油或用不粘模，否则面糊抓不住模壁长不高！',
+        idealMin: 76,
+        idealMax: 98
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '170°C 稳定烘烤 · 出炉倒扣',
+        shortTitle: '烘焙',
+        instruction: '设定 170°C 烘烤约 33 分钟，出炉立刻震模倒扣晾凉！',
+        proTip: '推荐 165°C–175°C 烤 30–36 分钟，最高点微微回落上色金黄即熟透！',
+        defaultTemp: 150,
+        defaultTime: 22,
+        minTemp: 140,
+        maxTemp: 210,
+        minTime: 15,
+        maxTime: 50,
+        idealTempMin: 165,
+        idealTempMax: 178,
+        idealTimeMin: 30,
+        idealTimeMax: 36,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '30 分钟',
+      proofTime: '倒扣彻底晾凉 2 小时',
+      bakeSpec: '上下火 170°C · 中下层 · 33 分钟',
+      ingredients: [
+        { name: '蛋黄（3 颗冷藏大号蛋）', grams: 55, note: '后蛋法蛋黄糊更细腻' },
+        { name: '玉米油（或葵花籽油）', grams: 25, note: '切勿用花生油/橄榄油等重味油' },
+        { name: '全脂牛奶（或清水）', grams: 35, note: '微温更易与油乳化' },
+        { name: '低筋面粉', grams: 55, note: '提前过筛防结块' },
+        { name: '冰蛋白（3 颗大号蛋）', grams: 105, note: '无水无油无蛋黄盆打发' },
+        { name: '细砂糖', grams: 40, note: '分 3 次加入蛋白稳定气泡' }
+      ],
+      instructions: [
+        { title: '1. 水油彻底乳化与后蛋法', detail: '玉米油加牛奶用蛋抽高速搅打至无油星乳白状，筛入低筋粉 Z 字拌匀，最后加入蛋黄拌成丝滑缎带状。' },
+        { title: '2. 打发硬性小尖角蛋白霜', detail: '冰蛋白分三次加糖高速打发，最后转低速整理小气泡，直至提起打蛋头呈短小直立尖角。' },
+        { title: '3. 分次 J 字翻拌与震泡', detail: '取 1/3 蛋白霜混匀蛋黄糊，倒回蛋白盆 J 字快速翻拌均匀，从 15cm 高处倒入阳极铝模，轻震两下。' },
+        { title: '4. 170°C 烘烤与倒扣定型', detail: '170°C 烤 32–35 分钟，蛋糕涨至最高点后略微回落即熟。出炉重震一下震出热气，立刻倒扣在晾架上彻底凉透再徒手脱模！' }
+      ],
+      tips: [
+        '出炉没烤透或没倒扣彻底凉透就急着脱模，是戚风“收腰塌底”头号原因！',
+        '打发蛋白最后 30 秒转最低速贴盆壁慢转两圈，能把大泡整理得极其细腻。'
+      ]
+    }
+  },
+
+  {
+    id: 'cotton-cake',
+    itemType: 'cake',
+    category: 'cake-sponge',
+    photo: '/assets/images/breads/cotton-cake.jpg',
+    name: '日式烫面古早棉花蛋糕',
+    enName: 'Japanese Cotton Cake',
+    tagline: '热油烫面 · 羽毛般绵密零气孔',
+    source: '参考日式经典烫面水浴棉花蛋糕（6寸加高模标准配比）',
+    difficulty: 2,
+    difficultyText: '绵密如棉',
+    estTime: '约 3 分钟体验',
+    yieldText: '1 个 6 寸圆模/古早方模',
+    accentColor: '#E5A84B',
+    softBg: '#FFF8E8',
+    badge: {
+      id: 'badge_cotton',
+      name: '暖绒棉花勋章',
+      subtitle: '烫面水浴 · 棉花大师',
+      ribbonColor: '#E5A84B',
+      rimColor: '#F8DA84'
+    },
+    intro: '75°C 热植物油瞬间烫熟低筋粉降低筋性，配合湿性蛋白霜与 150°C 水浴蒸烤，组织像棉花糖般细腻无孔。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '75°C 热油烫面 · 糊化增柔',
+        shortTitle: '烫面',
+        instruction: '投入热植物油、低筋粉、温牛奶与蛋黄全蛋，拌成细腻无颗粒烫面糊。',
+        proTip: '热油烫熟面粉能阻断面筋形成，让蛋糕比戚风还要细腻柔润！',
+        ingredients: [
+          { id: 'oil', name: '微沸植物油(75°C)', amount: '40g', color: '#F7D86A', type: 'liquid' },
+          { id: 'flour', name: '过筛低筋粉', amount: '50g', color: '#FAF3E3', type: 'powder' },
+          { id: 'milk', name: '温牛奶', amount: '50g', color: '#FFFDF7', type: 'liquid' },
+          { id: 'egg', name: '4蛋黄+1全蛋', amount: '125g', color: '#F7C95C', type: 'liquid' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'whip',
+        type: 'whip',
+        mode: 'soft-peak',
+        title: '打发蛋白 · 柔润大弯钩',
+        shortTitle: '打蛋白',
+        instruction: '快速滑动将 4 颗蛋白打发至细腻“湿性大弯钩”（68%–86%）！',
+        proTip: '古早与棉花蛋糕切忌蛋白打太硬，湿性弯钩才能烤出平整不开裂的镜面顶！',
+        idealMin: 68,
+        idealMax: 86,
+        overLimit: 93
+      },
+      {
+        id: 'fold',
+        type: 'fold',
+        title: '轻柔翻拌 · 丝缎面糊入模',
+        shortTitle: '翻拌',
+        instruction: '慢速画 J 字把蛋白霜与烫面蛋黄糊翻拌成丝滑飘带状。',
+        proTip: '拌好的面糊滴落痕迹 3 秒才消失，说明丝毫没有消泡！',
+        idealMin: 76,
+        idealMax: 98
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '150°C 水浴蒸烤 · 抖臀出炉',
+        shortTitle: '水浴烤',
+        instruction: '设定 150°C 烘烤 55 分钟，记得打开“♨️ 水浴烤盘注水”！',
+        proTip: '145°C–155°C 水浴慢烤 50–60 分钟，出炉轻拍会Duang~Duang抖臀！',
+        defaultTemp: 175,
+        defaultTime: 38,
+        minTemp: 130,
+        maxTemp: 205,
+        minTime: 25,
+        maxTime: 75,
+        idealTempMin: 145,
+        idealTempMax: 156,
+        idealTimeMin: 50,
+        idealTimeMax: 62,
+        needsSteam: false,
+        needsWaterBath: true
+      }
+    ],
+    guide: {
+      prepTime: '30 分钟',
+      proofTime: '出炉即脱模温热享用',
+      bakeSpec: '水浴法 · 上下火 150°C · 下层 · 55 分钟',
+      ingredients: [
+        { name: '玉米油（或无盐黄油）', grams: 40, note: '小火加热至 75°C 出现油丝纹' },
+        { name: '低筋面粉', grams: 50, note: '趁热筛入油中烫熟' },
+        { name: '全脂牛奶', grams: 50, note: '分次加入降温融合' },
+        { name: '4 颗蛋黄 + 1 颗全蛋', grams: 125, note: '全蛋增加支撑力不易缩' },
+        { name: '冰蛋白（4 颗鸡蛋）', grams: 140, note: '加几滴柠檬汁稳定' },
+        { name: '细砂糖', grams: 50, note: '分 3 次加入蛋白打至大弯钩' }
+      ],
+      instructions: [
+        { title: '1. 75°C 热油烫面', detail: '植物油加热至锅底出现细纹（约 75°C）立刻离火，筛入低筋面粉“滋啦”拌匀糊化。' },
+        { title: '2. 融合牛奶与蛋液', detail: '面糊稍降温后加入温牛奶与蛋黄、全蛋液，Z字拌成细腻顺滑无颗粒蛋黄糊。' },
+        { title: '3. 湿性蛋白霜翻拌', detail: '蛋白加糖打至细腻有光泽的大弯钩，与蛋黄糊分两次 J 字翻拌均匀，倒入垫油纸固底模。' },
+        { title: '4. 150°C 水浴慢烤 55 分钟', detail: '模具坐入盛有 1.5cm 温水的深烤盘，150°C 烤 55 分钟至金黄饱满，出炉轻震直接撕开油纸趁温享用！' }
+      ],
+      tips: [
+        '油温控制在 70°C–80°C 最佳：太低烫不熟面粉，太高会把面粉炸结块！',
+        '棉花蛋糕无需倒扣，出炉震模后立刻提着油纸脱模散热即可。'
+      ]
+    }
+  },
+
+  {
+    id: 'tiramisu',
+    itemType: 'cake',
+    category: 'cake-classic',
+    photo: '/assets/images/breads/tiramisu.jpg',
+    name: '正宗意式提拉米苏',
+    enName: 'Classic Italian Tiramisu',
+    tagline: '特浓咖啡酒香 · 马斯卡彭丝绒',
+    source: '参考意大利厨艺学院（Accademia Italiana della Cucina）传统免吉利丁配方',
+    difficulty: 2,
+    difficultyText: '意式免烤',
+    estTime: '约 3 分钟体验',
+    yieldText: '1 盒经典 6 寸方盒（6人份）',
+    accentColor: '#7A492B',
+    softBg: '#F7EFE8',
+    badge: {
+      id: 'badge_tiramisu',
+      name: '带我走星章',
+      subtitle: '微醺咖啡 · 提拉米苏大师',
+      ribbonColor: '#7A492B',
+      rimColor: '#DFB678'
+    },
+    intro: '遵循意大利传统不加吉利丁！巴氏杀菌蛋黄乳化马斯卡彭，手指饼干秒蘸特浓咖啡酒液，冷藏后筛满法芙娜可可粉。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '巴氏蛋黄 · 融合马斯卡彭慕斯',
+        shortTitle: '芝士糊',
+        instruction: '投入杀菌蛋黄、细砂糖、马斯卡彭芝士与淡奶油，轻拌成丝绒慕斯糊。',
+        proTip: '马斯卡彭极其娇嫩，拌匀即可，过度搅打会水油分离成渣状！',
+        ingredients: [
+          { id: 'egg', name: '杀菌蛋黄(3颗)', amount: '55g', color: '#F7C95C', type: 'liquid' },
+          { id: 'sugar', name: '细砂糖', amount: '65g', color: '#FFFFFF', type: 'powder' },
+          { id: 'creamcheese', name: '马斯卡彭芝士', amount: '250g', color: '#FCF6E8', type: 'butter' },
+          { id: 'cream', name: '7分发淡奶油', amount: '150g', color: '#FFFDF7', type: 'liquid' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'shape',
+        type: 'shape',
+        mode: 'tiramisu-dip',
+        title: '手指饼干秒蘸咖啡 · 双层铺抹',
+        shortTitle: '秒蘸铺层',
+        instruction: '在画布上轻滑将手指饼干快速秒蘸咖啡并铺平（70%–94%，切勿泡过头！）',
+        proTip: '手指饼干吸水超快！两面各蘸 1 秒立刻拿起，泡超过 102% 会烂成咖啡汤！',
+        needsCore: false
+      },
+      {
+        id: 'topping',
+        type: 'topping',
+        mode: 'cocoa-dust',
+        title: '细筛无糖可可粉 · 天鹅绒表层',
+        shortTitle: '筛可可',
+        instruction: '手指在表面来回轻扫，均匀筛满一层深棕法芙娜可可粉！',
+        proTip: '微苦可可粉完美中和马斯卡彭的浓郁奶香，覆盖 72%–96% 最佳。',
+        idealMin: 72,
+        idealMax: 96,
+        overLimit: 112
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        isChillSet: true,
+        title: '4°C 恒温冷藏 · 静置凝固定型',
+        shortTitle: '冷藏',
+        instruction: '提拉米苏无需进烤箱！设冷藏柜 2°C–6°C 静置 6 小时凝固定型！',
+        proTip: '正宗提拉米苏靠马斯卡彭乳脂在 4°C 冷藏 5–8 小时自然凝固，风味彻底交融！',
+        defaultTemp: 8,
+        defaultTime: 3,
+        minTemp: 0,
+        maxTemp: 16,
+        minTime: 1,
+        maxTime: 12,
+        idealTempMin: 2,
+        idealTempMax: 6,
+        idealTimeMin: 5,
+        idealTimeMax: 9,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '30 分钟',
+      proofTime: '冰箱 4°C 冷藏 6 小时（隔夜最佳）',
+      bakeSpec: '免烤箱 · 4°C 冷藏 6 小时定型',
+      ingredients: [
+        { name: '马斯卡彭芝士（Mascarpone）', grams: 250, note: '提前回温 15 分钟顺滑无颗粒' },
+        { name: '新鲜蛋黄（3 颗）', grams: 55, note: '隔水加热至 71°C 巴氏杀菌' },
+        { name: '细砂糖', grams: 65, note: '与蛋黄一同隔水打发变白' },
+        { name: '动物淡奶油（35%）', grams: 150, note: '打至 7 分软峰流动状' },
+        { name: '意式手指饼干（Savoiardi）', grams: 160, note: '约 20–22 根' },
+        { name: '冷却特浓浓缩咖啡 + 咖啡力娇酒', grams: 215, note: '200ml Espresso + 15ml 酒' },
+        { name: '无糖法芙娜可可粉', grams: 12, note: '开吃前再筛防受潮' }
+      ],
+      instructions: [
+        { title: '1. 71°C 隔水杀菌打发蛋黄糊', detail: '蛋黄加糖坐热水盆上不断搅打至颜色发白浓稠、温度达 71°C 完成杀菌，离火放凉。' },
+        { title: '2. 融合马斯卡彭与淡奶油', detail: '软化马斯卡彭按压顺滑后与蛋黄糊拌匀，再分两次翻拌入 7 分发淡奶油成丝滑慕斯糊。' },
+        { title: '3. 1 秒快蘸咖啡与双层组装', detail: '手指饼干在冷咖啡酒液中两面各快速蘸 1 秒排入盒底，铺一半芝士糊抹平；再铺一层快蘸饼干与剩余芝士糊。' },
+        { title: '4. 4°C 冷藏隔夜与筛可可粉', detail: '盖好保鲜膜 4°C 冷藏至少 6 小时定型，上桌享用前用细网筛均匀筛满无糖可可粉！' }
+      ],
+      tips: [
+        '可可粉一定要在吃之前最后一刻再筛，提前筛进冰箱会吸潮变黑影响颜值。',
+        '不喝酒的朋友可直接用纯冷萃浓缩黑咖啡替代，依然香气十足！'
+      ]
+    }
+  },
+
+  {
+    id: 'fudge-brownie',
+    itemType: 'cake',
+    category: 'cake-classic',
+    photo: '/assets/images/breads/fudge-brownie.jpg',
+    name: '美式脆皮浓巧布朗尼',
+    enName: 'Classic Fudge Brownie',
+    tagline: '亮面薄脆糖壳 · 湿润生巧内芯',
+    source: '参考美国 King Arthur Baking 殿堂级 Fudge Brownies 配方（8寸方盘折算）',
+    difficulty: 1,
+    difficultyText: '浓巧暴击',
+    estTime: '约 3 分钟体验',
+    yieldText: '1 盘 8×8 英寸方模（切 9 块）',
+    accentColor: '#5C311B',
+    softBg: '#F6ECE6',
+    badge: {
+      id: 'badge_brownie',
+      name: '黑金脆壳勋章',
+      subtitle: '亮面糖壳 · 浓巧大师',
+      ribbonColor: '#5C311B',
+      rimColor: '#DFB06A'
+    },
+    intro: '热黄油激发荷兰可可浓香，全蛋与糖充分搅打融化烤出薄如蝉翼的亮面脆糖衣，内芯却是生巧般湿润浓郁。',
+    steps: [
+      {
+        id: 'mix',
+        type: 'mix',
+        title: '热黄油激香 · 可可糖油融合',
+        shortTitle: '激香',
+        instruction: '投入融化热黄油、细砂糖、荷兰可可粉与黑巧碎拌匀激发浓香。',
+        proTip: '用刚融化的温热黄油冲拌可可粉与砂糖，能瞬间释放深邃可可脂香气！',
+        ingredients: [
+          { id: 'butter', name: '融化热黄油', amount: '113g', color: '#F9D876', type: 'butter' },
+          { id: 'sugar', name: '细砂糖', amount: '200g', color: '#FFFFFF', type: 'powder' },
+          { id: 'cocoa', name: '荷兰可可粉', amount: '53g', color: '#59311E', type: 'powder' },
+          { id: 'chocolate', name: '黑巧克力豆', amount: '110g', color: '#3D1E0F', type: 'butter' }
+        ],
+        targetStir: 100
+      },
+      {
+        id: 'whip',
+        type: 'whip',
+        mode: 'egg-sugar-ribbon',
+        title: '搅打全蛋糖液 · 烤出亮面脆皮关键',
+        shortTitle: '打亮壳',
+        instruction: '快速搅打加入的全蛋液至泛起丝绸般光泽（72%–96%），才会出脆皮！',
+        proTip: '布朗尼表面那层“亮面薄脆糖纸壳”全靠鸡蛋把糖充分溶解乳化！',
+        idealMin: 72,
+        idealMax: 96,
+        overLimit: 108
+      },
+      {
+        id: 'fold',
+        type: 'fold',
+        title: '轻拌面粉入方盘 · 严防起筋',
+        shortTitle: '翻拌',
+        instruction: '慢速温和翻拌入中筋面粉，不见干粉立刻停手！',
+        proTip: '加入面粉后千万别过度搅拌，否则起筋后布朗尼会变硬发干失去流心感。',
+        idealMin: 74,
+        idealMax: 98
+      },
+      {
+        id: 'bake',
+        type: 'bake',
+        title: '175°C 精准烘烤 · 保留湿润内芯',
+        shortTitle: '烘焙',
+        instruction: '设定 175°C 烘烤约 26 分钟，牙签带少许湿润巧屑即出炉！',
+        proTip: '布朗尼宁欠勿过！170°C–180°C 烤 24–29 分钟，烤干了就变成普通巧克力发糕啦。',
+        defaultTemp: 195,
+        defaultTime: 18,
+        minTemp: 150,
+        maxTemp: 220,
+        minTime: 12,
+        maxTime: 42,
+        idealTempMin: 168,
+        idealTempMax: 182,
+        idealTimeMin: 24,
+        idealTimeMax: 30,
+        needsSteam: false
+      }
+    ],
+    guide: {
+      prepTime: '20 分钟',
+      proofTime: '彻底晾凉 1 小时后切块',
+      bakeSpec: '上下火 175°C · 中层 · 26–28 分钟',
+      ingredients: [
+        { name: '无盐黄油（加热融化）', grams: 113, note: '趁温热冲入砂糖与可可粉' },
+        { name: '细砂糖', grams: 200, note: '形成表面亮面脆糖衣的关键' },
+        { name: '荷兰碱化可可粉', grams: 53, note: '色泽深邃醇厚不酸涩' },
+        { name: '常温全蛋（约 2.5 颗）+ 温水', grams: 165, note: '125g 蛋液 + 40g 温水' },
+        { name: '中筋面粉 + 细海盐', grams: 93, note: '90g 面粉 + 3g 盐提味' },
+        { name: '65% 黑巧克力豆/核桃碎', grams: 110, note: '半融化爆浆口感' }
+      ],
+      instructions: [
+        { title: '1. 热黄油激发可可与溶糖', detail: '融化热黄油加入细砂糖、可可粉与海盐搅匀（可加入 2g 速溶浓缩咖啡粉放大巧克力风味）。' },
+        { title: '2. 充分搅打全蛋至光亮稠厚', detail: '分次加入常温蛋液与少许温水，用蛋抽用力搅打 1–2 分钟至面糊表面如镜面般光亮浓稠。' },
+        { title: '3. 轻柔翻拌面粉与黑巧豆', detail: '筛入面粉并倒入黑巧豆，用刮刀轻柔翻拌至刚刚无干粉，铺入垫油纸的 8 寸方盘抹平。' },
+        { title: '4. 175°C 烘烤至表面裂出亮壳', detail: '175°C 烤 26–28 分钟，表面结出银亮薄脆裂纹壳、中心牙签带湿润碎屑即出炉，凉透切块！' }
+      ],
+      tips: [
+        '减少糖量会让表面脆壳消失，想要地道美式亮面裂纹壳请保持糖蛋比例！',
+        '冷藏一夜后切块边缘最利落，口感宛如生巧克力砖，配冰美式绝配！'
+      ]
+    }
+  }
+];
+
+module.exports = {
+  CAKES
+};
+
+  },
+  "data/breads.js": function(require, module, exports) {
+/**
+ * 麦香小馆 · 全 26 款经典手作面包（20款）+ 经典人气蛋糕（6款）统一数据入口
+ * 全部配方配比、温度与工艺均经真实权威食谱校验并标注参考来源
+ */
+const { EXTRA_BREADS } = require('./breads_extra');
+const { CAKES } = require('./cakes');
+
+const CATEGORIES = [
+  { id: 'all', name: '全部 26 款' },
+  { id: 'cake', name: '🍰 经典蛋糕 (6)' },
+  { id: 'butter', name: '🥐 酥香黄油' },
+  { id: 'sweet', name: '🥯 软甜调理' },
+  { id: 'artisan', name: '🥖 欧包/贝果/碱水' }
+];
+
+const CORE_BREADS = [
   {
     id: 'shio-pan',
     category: 'butter',
     photo: '/assets/images/breads/shio-pan.jpg',
+    source: '参考日本爱媛县 Pain Maison 元祖海盐面包卷（Shio Pan）经典工艺',
     name: '日式海盐面包卷',
     enName: 'Shio Pan',
     tagline: '黄油脆底 · 蓬松盐香',
@@ -358,6 +2626,7 @@ const BREADS = [
     id: 'croissant',
     category: 'butter',
     photo: '/assets/images/breads/croissant.jpg',
+    source: '参考法国经典 27 层三折发酵黄油可颂（Croissant au Beurre）标准工艺',
     name: '法式牛角可颂',
     enName: 'French Croissant',
     tagline: '27层酥皮 · 蜂窝奶香',
@@ -510,6 +2779,7 @@ const BREADS = [
     id: 'pineapple-bun',
     category: 'sweet',
     photo: '/assets/images/breads/pineapple-bun.jpg',
+    source: '参考港式传统冰火菠萝包（酥皮 1:1 黄油糖粉配比）茶餐厅标准',
     name: '港式冰火菠萝包',
     enName: 'Pineapple Bun',
     tagline: '金黄脆裂酥皮 · 柔软奶香',
@@ -648,6 +2918,7 @@ const BREADS = [
     id: 'cinnamon-roll',
     category: 'sweet',
     photo: '/assets/images/breads/cinnamon-roll.jpg',
+    source: '参考美式/北欧锡兰肉桂卷（Cinnamon Roll）高蛋奶甜面团标准配方',
     name: '焦糖肉桂卷',
     enName: 'Cinnamon Roll',
     tagline: '暖香肉桂 · 奶酪糖霜',
@@ -800,6 +3071,7 @@ const BREADS = [
     id: 'shokupan',
     category: 'sweet',
     photo: '/assets/images/breads/shokupan.jpg',
+    source: '参考日本北海道浓奶淡奶油手撕生吐司（450g 山形模标准配方）',
     name: '北海道手撕生吐司',
     enName: 'Hokkaido Shokupan',
     tagline: '云朵拉丝 · 浓郁奶香',
@@ -937,6 +3209,7 @@ const BREADS = [
     id: 'bagel',
     category: 'artisan',
     photo: '/assets/images/breads/bagel.jpg',
+    source: '参考纽约传统水煮贝果（54% 低水合 + 90°C 糖水烫煮标准工艺）',
     name: '纽约原味贝果',
     enName: 'Classic Bagel',
     tagline: '糖水煮皮 · 弹韧嚼劲',
@@ -1073,6 +3346,7 @@ const BREADS = [
     id: 'country-boule',
     category: 'artisan',
     photo: '/assets/images/breads/country-boule.jpg',
+    source: '参考法式传统高水合乡村欧包（Pain de Campagne 73% 水合蒸汽石板工艺）',
     name: '脆皮乡村欧包',
     enName: 'Country Boule',
     tagline: '高水合气孔 · 蒸汽割包耳',
@@ -1207,6 +3481,7 @@ const BREADS = [
     id: 'garlic-baguette',
     category: 'artisan',
     photo: '/assets/images/breads/garlic-baguette.jpg',
+    source: '参考法国传统 T65 法棍（Baguette de Tradition 69% 水合蒸汽法）',
     name: '法式蒜香脆法棍',
     enName: 'Garlic Baguette',
     tagline: '焦脆麦香壳 · 蒜蓉欧芹油',
@@ -1335,12 +3610,24 @@ const BREADS = [
   }
 ];
 
+const BREADS = [
+  ...CORE_BREADS.map((b) => ({ itemType: 'bread', ...b })),
+  ...EXTRA_BREADS,
+  ...CAKES
+];
+
 function getBreadById(id) {
   return BREADS.find((b) => b.id === id) || BREADS[0];
 }
 
 function getAllBreads() {
   return BREADS;
+}
+
+function getBreadsByCategory(catId) {
+  if (!catId || catId === 'all') return BREADS;
+  if (catId === 'cake') return BREADS.filter((b) => b.itemType === 'cake');
+  return BREADS.filter((b) => b.category === catId);
 }
 
 function getCategories() {
@@ -1352,6 +3639,7 @@ module.exports = {
   BREADS,
   getBreadById,
   getAllBreads,
+  getBreadsByCategory,
   getCategories
 };
 
@@ -1533,29 +3821,126 @@ function evaluateBake(bread, metrics) {
       totalScore += score;
     }
 
+    if (step.type === 'whip') {
+      const val = m.progress || 0;
+      let score = 100;
+      let status = 'perfect';
+      let note = step.mode === 'soft-peak'
+        ? '蛋白霜打至细腻丝滑的大弯钩，完美适合水浴慢烤！'
+        : step.mode === 'stiff-peak'
+          ? '蛋白霜打至挺立短小尖角，支撑力满分！'
+          : '全蛋与砂糖充分搅打乳化，烤出薄脆亮面糖壳预定！';
+
+      if (val < step.idealMin) {
+        score = Math.max(28, Math.round(70 - (step.idealMin - val)));
+        status = 'fail';
+        note = `打发仅达到 ${Math.round(val)}%（目标 ${step.idealMin}%–${step.idealMax}%），气泡支撑力不足！`;
+        fatalIssues.push({
+          priority: 86,
+          failureId: 'meringue_deflated',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (step.overLimit && val > step.overLimit) {
+        score = 34;
+        status = 'fail';
+        note = `打发过度（${Math.round(val)}%），蛋白霜结块呈粗糙棉絮状！`;
+        fatalIssues.push({
+          priority: 87,
+          failureId: 'meringue_overwhipped',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (val > step.idealMax) {
+        score = 84;
+        status = 'warn';
+        note = `略微偏硬了一点点（${Math.round(val)}%），还在安全区间边缘。`;
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
+    if (step.type === 'fold') {
+      const val = m.progress || 0;
+      const roughRatio = m.roughRatio || 0;
+      let score = 100;
+      let status = 'perfect';
+      let note = 'J 字轻柔翻拌均匀，完整保留了蓬松气泡！';
+
+      if (roughRatio > 0.42) {
+        score = 32;
+        status = 'fail';
+        note = '翻拌速度太快太猛，把辛苦打发的细腻蛋白霜搅消泡啦！';
+        fatalIssues.push({
+          priority: 88,
+          failureId: 'meringue_deflated',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (val < step.idealMin) {
+        score = Math.max(40, Math.round(val));
+        status = 'fail';
+        note = `翻拌仅完成 ${Math.round(val)}%，蛋白块与面糊还没拌匀！`;
+        fatalIssues.push({
+          priority: 72,
+          failureId: 'under_mixed',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
     if (step.type === 'shape') {
       const val = m.progress || 0;
       const coreAdded = step.needsCore ? !!m.coreAdded : true;
       let score = 100;
       let status = 'perfect';
-      let note = '手法利落收口紧实，面团轮廓圆润可爱！';
+      let note = '手法利落收口紧实，造型圆润漂亮！';
 
-      if (step.needsCore && !coreAdded) {
+      if (step.mode === 'tiramisu-dip') {
+        if (val > 102) {
+          score = 32;
+          status = 'fail';
+          note = '手指饼干在浓缩咖啡里泡太久啦，吸透液体直接软烂成咖啡泥！';
+          fatalIssues.push({
+            priority: 90,
+            failureId: 'soggy_tiramisu',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else if (val < 68) {
+          score = 45;
+          status = 'fail';
+          note = '手指饼干几乎没蘸到咖啡液，切开干巴巴没咖啡酒香！';
+          fatalIssues.push({
+            priority: 70,
+            failureId: 'poor_shaping',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else {
+          note = '手指饼干秒蘸浓缩咖啡恰到好处，双层马斯卡彭铺得平整丝滑！';
+        }
+      } else if (step.needsCore && !coreAdded) {
         score = 52;
         status = 'fail';
         note = step.mode === 'pineapple-crust'
-          ? '忘记盖上金黄菠萝酥皮啦，烤成了普通小餐包！'
-          : '海盐卷忘记包入核心黄油条，少了灵魂风味与造型支撑。';
+          ? '忘记盖上金黄菠萝酥皮/卡仕达馅啦！'
+          : step.mode === 'batter-pour'
+            ? '忘了垫揉皱油纸，烤完直接粘死在模具上啦！'
+            : '忘记放入核心内馅/黄油，少了这道甜点的灵魂风味！';
         fatalIssues.push({
           priority: 68,
           failureId: 'poor_shaping',
           reason: note,
           stageName: step.shortTitle
         });
-      } else if (val < 78) {
+      } else if (val < 74) {
         score = Math.max(38, Math.round(val));
         status = 'fail';
-        note = `整形仅完成 ${Math.round(val)}%，收口松散，入炉膨胀后会散开变形。`;
+        note = `整形仅完成 ${Math.round(val)}%，收口松散，入炉膨胀后会变形。`;
         fatalIssues.push({
           priority: 72,
           failureId: 'poor_shaping',
@@ -1594,14 +3979,46 @@ function evaluateBake(bread, metrics) {
         } else {
           note = `轻喷水雾并撒上 ${count} 粒海盐，咸香提味刚刚好！`;
         }
-      } else if (step.mode === 'egg-wash' || step.mode === 'cinnamon-spread') {
+      } else if (step.mode === 'lye-bath') {
+        const boiled = !!m.boiled;
+        const count = m.saltCount || 0;
+        if (!boiled) {
+          score = 34;
+          status = 'fail';
+          note = '忘记把冻硬的碱水结浸入 4% 冰碱水啦！没碱水反应烤不出枣红亮皮和碱香味。';
+          fatalIssues.push({
+            priority: 91,
+            failureId: 'lye_skipped_pale',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else if (count >= step.tooManyCount) {
+          score = 42;
+          status = 'fail';
+          note = `粗岩盐撒了足足 ${count} 粒，咸度爆表直接变盐巴刺客！`;
+          fatalIssues.push({
+            priority: 76,
+            failureId: 'too_much_topping',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else {
+          note = `4% 冰碱水浸泡到位并点缀 ${count} 粒粗岩盐，枣红亮皮预定！`;
+        }
+      } else if (step.mode === 'egg-wash' || step.mode === 'cinnamon-spread' || step.mode === 'coffee-pipe' || step.mode === 'pizza-top' || step.mode === 'cocoa-dust') {
         const val = m.progress || 0;
         if (val > step.overLimit) {
           score = 40;
           status = 'fail';
           note = step.mode === 'egg-wash'
-            ? '蛋液刷得太厚积在缝隙里，烘烤时把酥层粘住且局部发焦！'
-            : '肉桂红糖堆得太厚啦，甜度爆表且底部糖浆焦糊！';
+            ? '蛋液刷得太厚积在缝隙里，烘烤时粘住层次且局部发焦！'
+            : step.mode === 'coffee-pipe'
+              ? '咖啡酱挤得太多流满整个烤盘烤焦粘底啦！'
+              : step.mode === 'pizza-top'
+                ? '番茄酱和芝士堆太厚出水把披萨底泡烂啦！'
+                : step.mode === 'cocoa-dust'
+                  ? '可可粉堆得像煤山一样厚，一口下去直接呛咳！'
+                  : '肉桂红糖堆得太厚啦，甜度爆表且底部糖浆焦糊！';
           fatalIssues.push({
             priority: 76,
             failureId: 'too_much_topping',
@@ -1611,9 +4028,7 @@ function evaluateBake(bread, metrics) {
         } else if (val < step.idealMin) {
           score = 78;
           status = 'warn';
-          note = step.mode === 'egg-wash'
-            ? '蛋液刷得不够均匀，表皮光泽稍显斑驳。'
-            : '肉桂红糖抹得偏少，螺旋香甜感略有不足。';
+          note = '表面铺抹/涂刷略偏少，风味与色泽稍显清淡。';
         }
       } else if (step.mode === 'bagel-boil') {
         const boiled = !!m.boiled;
@@ -1692,7 +4107,11 @@ function evaluateBake(bread, metrics) {
       const steamOn = !!m.steamOn;
       let score = 100;
       let status = 'perfect';
-      let note = `${temp}°C 烘烤 ${time} 分钟${step.needsSteam ? '（含蒸汽）' : ''}，上色金黄酥香完美出炉！`;
+      let note = step.isChillSet
+        ? `${temp}°C 恒温冷藏 ${time} 小时，马斯卡彭丝绒凝固定型完美！`
+        : step.isFry
+          ? `${temp}°C 恒温油炸 ${time} 分钟，炸出金黄酥松与漂亮白腰线！`
+          : `${temp}°C 烘烤 ${time} 分钟${step.needsSteam ? '（含蒸汽）' : ''}${step.needsWaterBath ? '（水浴慢烤）' : ''}，完美出炉！`;
 
       const tempTooHigh = temp > step.idealTempMax;
       const tempWayTooHigh = temp > step.idealTempMax + 15;
@@ -1700,12 +4119,35 @@ function evaluateBake(bread, metrics) {
       const timeTooLong = time > step.idealTimeMax;
       const timeTooShort = time < step.idealTimeMin;
 
-      // 计算综合热负荷偏差
       const idealMidTemp = (step.idealTempMin + step.idealTempMax) / 2;
       const idealMidTime = (step.idealTimeMin + step.idealTimeMax) / 2;
-      const heatRatio = (temp / idealMidTemp) * (time / idealMidTime);
+      const heatRatio = (temp / Math.max(1, idealMidTemp)) * (time / Math.max(1, idealMidTime));
 
-      if (tempWayTooHigh && timeTooShort) {
+      if (step.isChillSet) {
+        if (temp > step.idealTempMax + 2 || time < step.idealTimeMin) {
+          score = 36;
+          status = 'fail';
+          note = `${temp}°C 仅冷藏 ${time} 小时（推荐 ${step.idealTempMin}–${step.idealTempMax}°C / ${step.idealTimeMin}–${step.idealTimeMax} 小时），马斯卡彭还没凝固定型，切开直接塌成糊！`;
+          fatalIssues.push({
+            priority: 96,
+            failureId: 'soggy_tiramisu',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        }
+      } else if (step.isFry) {
+        if (tempTooHigh || tempTooLow || timeTooLong || timeTooShort) {
+          score = 30;
+          status = 'fail';
+          note = `油温 ${temp}°C 炸了 ${time} 分钟（黄金油温 ${step.idealTempMin}–${step.idealTempMax}°C / ${step.idealTimeMin}–${step.idealTimeMax} 分钟），不是吸油发腻就是炸黑夹生！`;
+          fatalIssues.push({
+            priority: 98,
+            failureId: 'oil_wrong_temp',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        }
+      } else if (tempWayTooHigh && timeTooShort) {
         score = 28;
         status = 'fail';
         note = `设定 ${temp}°C 猛火却只烤了 ${time} 分钟，直接烤成外焦里生！`;
@@ -1735,10 +4177,20 @@ function evaluateBake(bread, metrics) {
           reason: note,
           stageName: step.shortTitle
         });
+      } else if (step.needsWaterBath && !steamOn) {
+        score = 40;
+        status = 'fail';
+        note = '轻乳酪/棉花蛋糕忘记在烤盘注水做“水浴法”烘烤，娇嫩表皮直接开裂成大峡谷！';
+        fatalIssues.push({
+          priority: 90,
+          failureId: 'no_water_bath_crack',
+          reason: note,
+          stageName: step.shortTitle
+        });
       } else if (step.needsSteam && !steamOn) {
         score = 45;
         status = 'fail';
-        note = '烤欧包忘记开启蒸汽喷雾，表皮过早结硬壳无法充分膨胀！';
+        note = '烤硬欧/法棍忘记开启蒸汽喷雾，表皮过早结硬壳无法充分膨胀！';
         fatalIssues.push({
           priority: 89,
           failureId: 'no_steam_dry',
@@ -2262,7 +4714,7 @@ function drawBreadIcon(ctx, cx, cy, scale, breadId, options = {}) {
       ctx.stroke();
     }
     ctx.restore();
-  } else if (breadId === 'bagel') {
+  } else if (breadId === 'bagel' || breadId === 'wholewheat-cheese-bagel') {
     // 纽约原味贝果：油亮糖水红棕圆环 + 烘烤白芝麻
     const mainCol = crustTone('#F6E9D0', '#CC7328');
     const deepCol = crustTone('#D8C098', '#833C0E');
@@ -2380,6 +4832,306 @@ function drawBreadIcon(ctx, cx, cy, scale, breadId, options = {}) {
         ctx.fill();
       }
     });
+    ctx.restore();
+  } else if (breadId === 'basque-cheesecake') {
+    // 巴斯克烧芝士蛋糕：皱褶烘焙纸 + 乳酪厚体 + 焦糖虎皮黑顶
+    ctx.fillStyle = '#F3E7D1';
+    ctx.beginPath();
+    ctx.moveTo(-48, 22);
+    ctx.lineTo(-44, -22);
+    ctx.lineTo(-26, -30);
+    ctx.lineTo(0, -24);
+    ctx.lineTo(28, -30);
+    ctx.lineTo(44, -22);
+    ctx.lineTo(48, 22);
+    ctx.closePath();
+    ctx.fill();
+    const sideG = ctx.createLinearGradient(-38, 0, 38, 0);
+    sideG.addColorStop(0, crustTone('#F4E5BF', '#C78E45'));
+    sideG.addColorStop(0.5, crustTone('#FFF6DC', '#F2C679'));
+    sideG.addColorStop(1, crustTone('#E7D1A4', '#B57830'));
+    ctx.fillStyle = sideG;
+    roundRectPath(ctx, -38, -14, 76, 40, 12);
+    ctx.fill();
+    const topG = ctx.createRadialGradient(-8, -16, 4, 0, -14, 38);
+    topG.addColorStop(0, crustTone('#E2BA78', '#7A3512'));
+    topG.addColorStop(0.65, crustTone('#BA8A4A', '#4B1D08'));
+    topG.addColorStop(1, crustTone('#8A5C28', '#2C0F04'));
+    ctx.fillStyle = topG;
+    ctx.beginPath();
+    ctx.ellipse(0, -14, 38, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#3A1708';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+  } else if (breadId === 'japanese-cheesecake' || breadId === 'cotton-cake' || breadId === 'chiffon-cake') {
+    // 轻乳酪 / 古早棉花 / 戚风蛋糕：鹅黄嫩滑圆蛋糕体 + 琥珀浅金顶
+    const bodyG = ctx.createLinearGradient(-42, 0, 42, 0);
+    bodyG.addColorStop(0, crustTone('#F5E6B8', '#E7C878'));
+    bodyG.addColorStop(0.45, crustTone('#FFF8DC', '#FFF0B8'));
+    bodyG.addColorStop(1, crustTone('#EAD69E', '#D9B462'));
+    ctx.fillStyle = bodyG;
+    roundRectPath(ctx, -40, -12, 80, 40, 14);
+    ctx.fill();
+    ctx.strokeStyle = crustTone('#D8C085', '#B98A3C');
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    const domeG = ctx.createRadialGradient(-10, -18, 4, 0, -12, 42);
+    domeG.addColorStop(0, crustTone('#FFF3C6', '#F4C46A'));
+    domeG.addColorStop(0.7, crustTone('#F0D493', '#D99438'));
+    domeG.addColorStop(1, crustTone('#D9B66D', '#B06A1E'));
+    ctx.fillStyle = domeG;
+    ctx.beginPath();
+    ctx.ellipse(0, -12, 40, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    if (breadId === 'chiffon-cake') {
+      ctx.fillStyle = '#E5D5BE';
+      ctx.beginPath();
+      ctx.ellipse(0, -12, 11, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#B06A1E';
+      ctx.stroke();
+    }
+  } else if (breadId === 'tiramisu') {
+    // 意式提拉米苏：马斯卡彭乳酪 + 咖啡手指饼分层 + 丝绒可可粉顶
+    ctx.fillStyle = '#F7EFE0';
+    roundRectPath(ctx, -42, -14, 84, 42, 8);
+    ctx.fill();
+    ctx.fillStyle = '#5D3A22';
+    ctx.fillRect(-42, 4, 84, 8);
+    ctx.fillRect(-42, 18, 84, 6);
+    ctx.fillStyle = '#FFFDF7';
+    ctx.fillRect(-42, -8, 84, 12);
+    ctx.fillStyle = '#5A2E14';
+    roundRectPath(ctx, -43, -22, 86, 16, 7);
+    ctx.fill();
+    for (let i = 0; i < 18; i++) {
+      ctx.fillStyle = 'rgba(130, 74, 38, 0.45)';
+      ctx.beginPath();
+      ctx.arc(-34 + (i * 19) % 68, -17 + (i % 3) * 3, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (breadId === 'fudge-brownie') {
+    // 美式浓巧布朗尼：深可可方砖 + 裂纹脆皮
+    const bG = ctx.createLinearGradient(-42, -20, 42, 26);
+    bG.addColorStop(0, '#5A2D18');
+    bG.addColorStop(0.5, '#3E1C0E');
+    bG.addColorStop(1, '#261008');
+    ctx.fillStyle = bG;
+    roundRectPath(ctx, -42, -16, 84, 44, 10);
+    ctx.fill();
+    ctx.strokeStyle = '#1E0B04';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(182, 134, 104, 0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-26, -8); ctx.lineTo(-4, -2); ctx.lineTo(14, -10);
+    ctx.moveTo(-18, 8); ctx.lineTo(6, 4); ctx.lineTo(28, 12);
+    ctx.stroke();
+  } else if (breadId === 'german-pretzel') {
+    // 德国布雷兹碱水结：深枣红双扭环 + 洁白粗海盐粒
+    const col = crustTone('#EBD8B7', '#6E2F10');
+    const hi = crustTone('#FFF6E3', '#A65222');
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 13;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-28, 22);
+    ctx.bezierCurveTo(-56, -8, -32, -34, 0, -24);
+    ctx.bezierCurveTo(32, -34, 56, -8, 28, 22);
+    ctx.bezierCurveTo(8, 34, -8, 34, -28, 22);
+    ctx.stroke();
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(-28, 12);
+    ctx.quadraticCurveTo(0, -10, 28, 12);
+    ctx.moveTo(-22, -16);
+    ctx.quadraticCurveTo(0, 6, 22, -16);
+    ctx.stroke();
+    ctx.strokeStyle = hi;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(0, -18, 22, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.stroke();
+    if (showToppings) {
+      ctx.fillStyle = '#FFFFFF';
+      [[-24, -14], [-6, -24], [14, -22], [28, -8], [0, 6], [-18, 18]].forEach(([sx, sy]) => {
+        ctx.fillRect(sx - 2, sy - 2, 4, 4);
+      });
+    }
+  } else if (breadId === 'pistachio-donut') {
+    // 开心果奶油多拿滋：蓬松白糖边金黄胖圆 + 爆浆翠绿开心果奶油
+    const dG = ctx.createRadialGradient(-10, -12, 6, 0, 4, 48);
+    dG.addColorStop(0, crustTone('#FFF5DC', '#F5C16A'));
+    dG.addColorStop(0.62, crustTone('#ECD6AA', '#D68934'));
+    dG.addColorStop(1, crustTone('#CCA974', '#985016'));
+    ctx.fillStyle = dG;
+    ctx.beginPath();
+    ctx.ellipse(0, 6, 46, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 250, 238, 0.78)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(0, 6, 44, 10, 0, 0.1, Math.PI - 0.1);
+    ctx.stroke();
+    // 爆浆开心果奶油花
+    ctx.fillStyle = '#8FB969';
+    ctx.beginPath();
+    ctx.arc(0, -14, 15, 0, Math.PI * 2);
+    ctx.arc(-10, -8, 10, 0, Math.PI * 2);
+    ctx.arc(10, -8, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#4B7432';
+    [[-6, -15], [4, -18], [9, -10], [-2, -9]].forEach(([px, py]) => {
+      ctx.fillRect(px, py, 3.5, 2.5);
+    });
+  } else if (breadId === 'neapolitan-pizza') {
+    // 意式玛格丽特披萨：豹纹蓬松边 + 红番茄酱 + 马苏里拉 + 罗勒叶
+    ctx.fillStyle = crustTone('#F3E4C6', '#D4914A');
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 52, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = crustTone('#D2BA94', '#8A4718');
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#C93824';
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 41, 25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFF9E8';
+    [[-18, -2, 10, 7], [14, -4, 11, 7], [-4, 12, 11, 6], [18, 11, 8, 5]].forEach(([mx, my, rx, ry]) => {
+      ctx.beginPath();
+      ctx.ellipse(mx, my, rx, ry, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.fillStyle = '#3E8A3A';
+    [[-8, -6], [6, 4], [20, 2]].forEach(([bx, by]) => {
+      ctx.beginPath();
+      ctx.ellipse(bx, by, 7, 3.5, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  } else if (breadId === 'matcha-shio-pan') {
+    // 宇治抹茶海盐卷
+    const mCol = crustTone('#C9D9A7', '#7A994E');
+    const mDeep = crustTone('#9AB074', '#4B632B');
+    const mHi = crustTone('#E5F0CB', '#A4BF74');
+    [-1, 1].forEach((dir) => {
+      ctx.save();
+      ctx.scale(dir, 1);
+      ctx.fillStyle = mCol;
+      ctx.beginPath();
+      ctx.ellipse(30, 8, 22, 15, 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = mDeep;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    });
+    const mg = ctx.createRadialGradient(-8, -12, 4, 0, 4, 34);
+    mg.addColorStop(0, mHi);
+    mg.addColorStop(0.6, mCol);
+    mg.addColorStop(1, mDeep);
+    ctx.fillStyle = mg;
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 28, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = mDeep;
+    ctx.stroke();
+    if (showToppings) {
+      ctx.fillStyle = '#FFFFFF';
+      [[-8, -10], [4, -13], [12, -4]].forEach(([sx, sy]) => ctx.fillRect(sx, sy, 3.5, 3.5));
+    }
+  } else if (breadId === 'rotiboy-coffee' || breadId === 'red-bean-anpan' || breadId === 'custard-cream-pan' || breadId === 'ham-cheese-bun') {
+    // 咖啡烤包 / 日式红豆包 / 卡仕达包 / 火腿芝士包
+    const isCoffee = breadId === 'rotiboy-coffee';
+    const mainCol = isCoffee ? crustTone('#D9B996', '#945224') : crustTone('#F8EBD2', '#D98C3E');
+    const deepCol = isCoffee ? crustTone('#A8815B', '#58290C') : crustTone('#D8BC8E', '#8F4C16');
+    const hiCol = isCoffee ? crustTone('#EED6B8', '#C67B42') : crustTone('#FFF9EC', '#F8CC74');
+    const bG = ctx.createRadialGradient(-12, -16, 6, 0, 2, 50);
+    bG.addColorStop(0, hiCol);
+    bG.addColorStop(0.62, mainCol);
+    bG.addColorStop(1, deepCol);
+    ctx.fillStyle = bG;
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 48, 32, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    if (isCoffee) {
+      ctx.strokeStyle = 'rgba(255, 224, 184, 0.45)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let a = 0; a < Math.PI * 4; a += 0.16) {
+        const r = (a / (Math.PI * 4)) * 34;
+        const px = Math.cos(a) * r;
+        const py = 2 + Math.sin(a) * r * 0.62;
+        if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    } else if (breadId === 'red-bean-anpan') {
+      ctx.fillStyle = '#2B221D';
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.ellipse(Math.cos(a) * 8, 2 + Math.sin(a) * 5, 2.2, 1.3, a, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (breadId === 'custard-cream-pan') {
+      ctx.strokeStyle = deepCol;
+      ctx.lineWidth = 2.2;
+      [-18, 0, 18].forEach((ox) => {
+        ctx.beginPath();
+        ctx.moveTo(ox, 12);
+        ctx.lineTo(ox + ox * 0.15, 32);
+        ctx.stroke();
+      });
+    } else if (breadId === 'ham-cheese-bun') {
+      ctx.fillStyle = '#F6B93B';
+      roundRectPath(ctx, -30, -10, 60, 22, 8);
+      ctx.fill();
+      ctx.fillStyle = '#E06D6D';
+      [[-14, -2], [8, 2], [-2, 6], [16, -4]].forEach(([hx, hy]) => ctx.fillRect(hx, hy, 8, 5));
+    }
+  } else if (breadId === 'vienna-cream' || breadId === 'nut-energy-stick') {
+    // 维也纳奶油条 / 全麦坚果能量棒
+    const isNut = breadId === 'nut-energy-stick';
+    const mainCol = isNut ? crustTone('#D9C09B', '#9D6231') : crustTone('#F6E8CC', '#D6893A');
+    const deepCol = isNut ? crustTone('#A88C67', '#5E3414') : crustTone('#D6BC92', '#8B4916');
+    const hiCol = isNut ? crustTone('#EFE0C4', '#C68C52') : crustTone('#FFF9EC', '#F6C770');
+    ctx.save();
+    ctx.rotate(-0.14);
+    const bg = ctx.createLinearGradient(0, -16, 0, 18);
+    bg.addColorStop(0, hiCol);
+    bg.addColorStop(0.55, mainCol);
+    bg.addColorStop(1, deepCol);
+    ctx.fillStyle = bg;
+    roundRectPath(ctx, -56, -15, 112, 30, 15);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    if (!isNut) {
+      ctx.fillStyle = '#FFFDF5';
+      roundRectPath(ctx, -44, -4, 88, 7, 3.5);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = '#6B3E26';
+      [[-32, -3], [-10, 4], [12, -5], [32, 3]].forEach(([nx, ny]) => {
+        ctx.beginPath();
+        ctx.arc(nx, ny, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.fillStyle = '#9E2A3A';
+      [[-20, 4], [4, 2], [22, -3]].forEach(([cx2, cy2]) => {
+        ctx.beginPath();
+        ctx.arc(cx2, cy2, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
     ctx.restore();
   } else {
     // 脆皮乡村欧包 (country-boule)：自然石炉烤色 + 真实面粉雾 + 霸气焦脆割包耳朵 + 表皮气泡
@@ -2819,6 +5571,10 @@ function drawBakeStage(ctx, w, h, bread, step, state, t) {
     drawMixStage(ctx, w, h, cx, cy, step, state, t);
   } else if (step.type === 'knead') {
     drawKneadStage(ctx, w, h, cx, cy, step, state, t);
+  } else if (step.type === 'whip') {
+    drawWhipStage(ctx, w, h, cx, cy, step, state, t);
+  } else if (step.type === 'fold') {
+    drawFoldStage(ctx, w, h, cx, cy, bread, step, state, t);
   } else if (step.type === 'ferment') {
     drawFermentStage(ctx, w, h, cx, cy, bread, step, state, t);
   } else if (step.type === 'roll') {
@@ -3086,6 +5842,45 @@ function drawRealisticBowlIngredient(ctx, ing, idx, bowlR, stir, t) {
       roundRectPath(ctx, -c.s / 2 + 2, -c.s / 2 + 2, c.s * 0.45, c.s * 0.25, 1.5);
       ctx.fill();
       ctx.restore();
+    });
+  } else if (ing.id === 'matcha' || ing.id === 'cocoa') {
+    const isMatcha = ing.id === 'matcha';
+    const ox = -bowlR * 0.14;
+    const oy = -bowlR * 0.12;
+    const r = bowlR * 0.34;
+    const g = ctx.createRadialGradient(ox - 5, oy - 5, 2, ox, oy, r);
+    g.addColorStop(0, isMatcha ? '#88B44E' : '#70422B');
+    g.addColorStop(0.7, isMatcha ? '#5D882E' : '#4A2616');
+    g.addColorStop(1, 'rgba(60, 40, 20, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(ox, oy, r, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (ing.id === 'creamcheese' || ing.id === 'cream') {
+    const ox = bowlR * 0.08;
+    const oy = bowlR * 0.04;
+    const r = bowlR * 0.44;
+    const g = ctx.createRadialGradient(ox - 8, oy - 8, 4, ox, oy, r);
+    g.addColorStop(0, '#FFFFFF');
+    g.addColorStop(0.68, '#FAF3E5');
+    g.addColorStop(1, 'rgba(232, 220, 198, 0.35)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(ox, oy, r, r * 0.82, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (ing.id === 'oil' || ing.id === 'coffee') {
+    const isOil = ing.id === 'oil';
+    const r = bowlR * 0.68;
+    ctx.fillStyle = isOil ? 'rgba(244, 204, 72, 0.56)' : 'rgba(62, 32, 16, 0.65)';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0.1 * Math.PI, 1.05 * Math.PI);
+    ctx.closePath();
+    ctx.fill();
+  } else if (ing.id === 'chocolate') {
+    [[-16, 10], [18, 16], [2, -12], [-22, -8]].forEach(([ox, oy]) => {
+      ctx.fillStyle = '#3B1D0E';
+      roundRectPath(ctx, ox - 7, oy - 5, 14, 10, 2.5);
+      ctx.fill();
     });
   } else if (ing.id === 'egg') {
     // 真实磕入的新鲜鸡蛋：半透明光泽蛋清 + 饱满琥珀金蛋黄 + 柔光窗影反光
@@ -3789,6 +6584,158 @@ function drawSteppedRawDoughRoll(ctx, cy, prog, rollAngle, options = {}) {
   }
 }
 
+/**
+ * 蛋糕专属步骤：不锈钢打蛋盆高速打发蛋白霜（大弯钩/小尖角/全蛋亮面）
+ */
+function drawWhipStage(ctx, w, h, cx, cy, step, state, t) {
+  drawBakeryTable(ctx, w, h, false);
+  const bowlR = Math.min(w, h) * 0.39;
+  const prog = Math.max(0, state.progress || 0);
+  const norm = Math.min(1, prog / 100);
+  const over = step.overLimit && prog > step.overLimit;
+  const isBrownie = step.mode === 'egg-sugar-ribbon';
+
+  ctx.fillStyle = 'rgba(92, 58, 28, 0.22)';
+  ctx.beginPath();
+  ctx.arc(cx + 4, cy + 8, bowlR + 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  const steelRim = ctx.createLinearGradient(cx - bowlR, cy - bowlR, cx + bowlR, cy + bowlR);
+  steelRim.addColorStop(0, '#F5F7FA');
+  steelRim.addColorStop(0.5, '#CFD7DF');
+  steelRim.addColorStop(1, '#9BA5B0');
+  ctx.fillStyle = steelRim;
+  ctx.beginPath();
+  ctx.arc(cx, cy, bowlR, 0, Math.PI * 2);
+  ctx.fill();
+
+  const innerR = bowlR * 0.87;
+  const innerG = ctx.createRadialGradient(cx, cy, innerR * 0.15, cx, cy, innerR);
+  if (isBrownie) {
+    innerG.addColorStop(0, lerpColor('#542A16', '#7A4224', norm));
+    innerG.addColorStop(1, '#33170A');
+  } else if (over) {
+    innerG.addColorStop(0, '#F4F1EA');
+    innerG.addColorStop(1, '#DCD6CA');
+  } else {
+    innerG.addColorStop(0, '#FFFFFF');
+    innerG.addColorStop(0.7, lerpColor('#F8F2DF', '#FFFFFF', norm));
+    innerG.addColorStop(1, lerpColor('#E9DFC5', '#EAE6DE', norm));
+  }
+  ctx.fillStyle = innerG;
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(state.stirAngle || t * 0.8);
+  const swirls = isBrownie ? 5 : Math.max(2, Math.round(norm * 7));
+  ctx.strokeStyle = isBrownie ? 'rgba(182, 122, 82, 0.45)' : over ? 'rgba(190, 184, 174, 0.7)' : 'rgba(218, 212, 200, 0.65)';
+  ctx.lineWidth = over ? 4 : 2.6;
+  ctx.lineCap = 'round';
+  for (let s = 0; s < swirls; s++) {
+    const a = (s / swirls) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, innerR * (0.28 + (s % 3) * 0.18), a, a + 1.25);
+    ctx.stroke();
+  }
+  if (over && !isBrownie) {
+    for (let i = 0; i < 18; i++) {
+      const a = seededRand(i * 4.7) * Math.PI * 2;
+      const d = seededRand(i * 3.1) * innerR * 0.65;
+      ctx.fillStyle = 'rgba(225, 220, 210, 0.85)';
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * d, Math.sin(a) * d, 4 + seededRand(i) * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+
+  const wx = state.pointer ? state.pointer.x : cx + Math.cos(t * 5) * 28;
+  const wy = state.pointer ? state.pointer.y : cy + Math.sin(t * 5) * 24;
+  ctx.save();
+  ctx.translate(wx, wy);
+  ctx.rotate(t * 8);
+  ctx.strokeStyle = '#7E8894';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 4; i++) {
+    ctx.rotate(Math.PI / 4);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 18, 6, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#E58E44';
+  ctx.beginPath();
+  ctx.arc(0, 0, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * 蛋糕专属步骤：J 字轻柔翻拌蛋白霜与蛋黄糊（太快会消泡！）
+ */
+function drawFoldStage(ctx, w, h, cx, cy, bread, step, state, t) {
+  drawBakeryTable(ctx, w, h, false);
+  const bowlR = Math.min(w, h) * 0.39;
+  const prog = Math.min(100, state.progress || 0) / 100;
+  const isChoc = bread.id === 'fudge-brownie';
+
+  ctx.fillStyle = 'rgba(92, 58, 28, 0.2)';
+  ctx.beginPath();
+  ctx.arc(cx + 4, cy + 8, bowlR + 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#FFFDF8';
+  ctx.strokeStyle = '#D9C2A6';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(cx, cy, bowlR, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  const innerR = bowlR * 0.86;
+  const baseCol = isChoc ? '#4B2412' : '#F6D988';
+  const foamCol = isChoc ? '#FAF1DF' : '#FFFFFF';
+  const mergedCol = isChoc ? '#572C16' : '#FDF1C8';
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+  ctx.clip();
+
+  ctx.fillStyle = lerpColor(baseCol, mergedCol, prog);
+  ctx.fillRect(cx - innerR, cy - innerR, innerR * 2, innerR * 2);
+
+  if (prog < 0.92) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(state.stirAngle || 0);
+    ctx.globalAlpha = 1 - prog * 0.88;
+    ctx.fillStyle = foamCol;
+    for (let i = 0; i < 4; i++) {
+      const a = i * 1.55;
+      ctx.beginPath();
+      ctx.ellipse(Math.cos(a) * innerR * 0.36, Math.sin(a) * innerR * 0.36, innerR * 0.38, innerR * 0.24, a, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+
+  if (prog < 0.86) {
+    ctx.strokeStyle = 'rgba(196, 108, 42, 0.52)';
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.moveTo(cx + 12, cy - 42);
+    ctx.lineTo(cx + 12, cy + 26);
+    ctx.arc(cx - 10, cy + 26, 22, 0, Math.PI * 0.9);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+
 function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
   drawBakeryTable(ctx, w, h, true);
   drawFlourDustPatch(ctx, cx, cy, 114, 84, 41, 0.48);
@@ -4242,6 +7189,147 @@ function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
       ctx.textAlign = 'center';
       ctx.fillText('← 左右来回轻搓拉长法棍坯 →', 0, 68);
     }
+  } else if (step.mode === 'batter-pour') {
+    ctx.fillStyle = 'rgba(95, 56, 26, 0.22)';
+    ctx.beginPath();
+    ctx.arc(3, 6, 70, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#3E3632';
+    ctx.beginPath();
+    ctx.arc(0, 0, 68, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (state.coreAdded) {
+      ctx.fillStyle = '#FAF2E1';
+      ctx.strokeStyle = '#DFCEB2';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        const rr = 64 + Math.sin(a * 12) * 5;
+        const px = Math.cos(a) * rr;
+        const py = Math.sin(a) * rr;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      if (prog > 0.04) {
+        const r = lerp(22, 56, prog);
+        const cg = ctx.createRadialGradient(-10, -10, 4, 0, 0, r);
+        cg.addColorStop(0, '#FFFDF7');
+        cg.addColorStop(0.7, '#F9EED2');
+        cg.addColorStop(1, '#E6D4AA');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (prog < 0.85) {
+        ctx.fillStyle = '#B05B20';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('↓ 滑动过筛倒入巴斯克芝士糊并震泡 ↓', 0, 86);
+      }
+    } else {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('先点下方铺上揉皱烘焙油纸 ↓', 0, 86);
+    }
+  } else if (step.mode === 'tiramisu-dip') {
+    ctx.fillStyle = 'rgba(95, 56, 26, 0.16)';
+    roundRectPath(ctx, -90, -56, 184, 120, 14);
+    ctx.fill();
+
+    ctx.fillStyle = '#FFFDF9';
+    ctx.strokeStyle = '#C9BBA8';
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, -92, -60, 184, 120, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    const soggy = (state.progress || 0) > 102;
+    const count = Math.min(6, Math.floor(prog * 7));
+    for (let i = 0; i < count; i++) {
+      const bx = -72 + i * 28;
+      ctx.fillStyle = soggy ? '#4A2814' : '#B98249';
+      roundRectPath(ctx, bx - 10, -44, 20, 88, 9);
+      ctx.fill();
+    }
+
+    if (prog > 0.45) {
+      const mAlpha = Math.min(0.92, (prog - 0.45) * 1.9);
+      ctx.fillStyle = soggy ? `rgba(196, 166, 134, ${mAlpha})` : `rgba(255, 250, 238, ${mAlpha})`;
+      roundRectPath(ctx, -84, -52, 168, 104, 10);
+      ctx.fill();
+    }
+    if (prog < 0.85) {
+      ctx.fillStyle = '#8F4D22';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('👆 轻滑秒蘸浓缩咖啡并铺平（别泡过头！）', 0, 82);
+    }
+  } else if (step.mode === 'pretzel-twist') {
+    ctx.strokeStyle = '#DFC69E';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.arc(0, 12, 48, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+    ctx.strokeStyle = '#FBF2E0';
+    ctx.lineWidth = 17;
+    ctx.stroke();
+
+    if (prog > 0.15) {
+      ctx.strokeStyle = '#DFC69E';
+      ctx.lineWidth = 13;
+      ctx.beginPath();
+      ctx.moveTo(-42, 34);
+      ctx.bezierCurveTo(-70, -18, -22, -62, lerp(-20, 28, prog), lerp(-22, 10, prog));
+      ctx.moveTo(42, 34);
+      ctx.bezierCurveTo(70, -18, 22, -62, lerp(20, -28, prog), lerp(-22, 10, prog));
+      ctx.stroke();
+      ctx.strokeStyle = '#FBF2E0';
+      ctx.lineWidth = 9;
+      ctx.stroke();
+    }
+    if (prog < 0.85) {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('∞ 交叉拧两圈贴合打成巴伐利亚碱水结 ∞', 0, 84);
+    }
+  } else if (step.mode === 'pizza-stretch') {
+    const outerR = lerp(46, 78, prog);
+    ctx.fillStyle = 'rgba(105, 64, 28, 0.16)';
+    ctx.beginPath();
+    ctx.arc(3, 5, outerR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#F9EED7';
+    ctx.strokeStyle = '#D5BC94';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, outerR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#EFE1C4';
+    ctx.beginPath();
+    ctx.arc(0, 0, outerR * 0.76, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (prog < 0.85) {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↻ 绕圈手拍推开薄底，留出蓬松外圈气鼓边 ↻', 0, 92);
+    }
   } else {
     // 乡村欧包掌心滚圆：带真实随手转动的褶皱与表皮张力拉紧效果
     const r = lerp(66, 58, prog);
@@ -4452,6 +7540,103 @@ function drawToppingStage(ctx, w, h, cx, cy, bread, step, state, t) {
       ctx.restore();
     });
     ctx.restore();
+  } else if (step.mode === 'lye-bath') {
+    const dipped = !!state.boiled;
+    ctx.fillStyle = '#C9D6DE';
+    ctx.beginPath();
+    ctx.arc(cx, cy + 4, 86, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = dipped ? '#DDEBF2' : '#EBF4F8';
+    ctx.beginPath();
+    ctx.arc(cx, cy + 4, 78, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, cy + 4);
+    ctx.strokeStyle = dipped ? '#D9A75A' : '#F3E5CA';
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 8, 44, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    ctx.moveTo(-38, 28);
+    ctx.bezierCurveTo(-64, -18, -18, -56, 26, 8);
+    ctx.moveTo(38, 28);
+    ctx.bezierCurveTo(64, -18, 18, -56, -26, 8);
+    ctx.stroke();
+    ctx.restore();
+
+    (state.saltPoints || []).forEach((pt) => {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#BAC8D2';
+      ctx.lineWidth = 1;
+      roundRectPath(ctx, pt.x - 3.5, pt.y - 3.5, 7, 7, 1.5);
+      ctx.fill();
+      ctx.stroke();
+    });
+  } else if (step.mode === 'coffee-pipe' || step.mode === 'pizza-top' || step.mode === 'cocoa-dust') {
+    const isPizza = step.mode === 'pizza-top';
+    const isCocoa = step.mode === 'cocoa-dust';
+    ctx.save();
+    ctx.translate(cx, cy + 4);
+    if (isCocoa) {
+      ctx.fillStyle = '#FFF9EC';
+      ctx.strokeStyle = '#D5C3AA';
+      ctx.lineWidth = 3;
+      roundRectPath(ctx, -86, -56, 172, 112, 14);
+      ctx.fill();
+      ctx.stroke();
+    } else if (isPizza) {
+      ctx.fillStyle = '#F7EAD2';
+      ctx.strokeStyle = '#D5BC94';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 76, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      const dg = ctx.createRadialGradient(-14, -14, 6, 0, 0, 68);
+      dg.addColorStop(0, '#FFFDF7');
+      dg.addColorStop(1, '#DFC79E');
+      ctx.fillStyle = dg;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 68, 52, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    (state.brushStrokes || []).forEach((pt, idx) => {
+      if (isPizza) {
+        ctx.fillStyle = 'rgba(204, 52, 34, 0.58)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 17, 0, Math.PI * 2);
+        ctx.fill();
+        if (idx % 3 === 0) {
+          ctx.fillStyle = '#FFFDF5';
+          ctx.beginPath();
+          ctx.arc(pt.x + 5, pt.y - 3, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (idx % 5 === 0) {
+          ctx.fillStyle = '#4B823B';
+          ctx.beginPath();
+          ctx.ellipse(pt.x - 4, pt.y + 4, 6, 3.2, 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (isCocoa) {
+        ctx.fillStyle = 'rgba(84, 42, 22, 0.42)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 18, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(138, 86, 46, 0.72)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
   } else if (step.mode === 'egg-wash') {
     const prog = Math.min(120, state.progress || 0);
     drawBreadIcon(ctx, cx, cy + 4, 1.36, bread.id === 'pineapple-bun' ? 'pineapple-bun' : 'croissant', {
@@ -4632,10 +7817,13 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
   ctx.fillStyle = '#573620';
   ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'center';
+  const unit = step.isChillSet ? '小时' : '分钟';
+  const modePrefix = step.isChillSet ? '❄️ 冷藏定型' : step.isFry ? '🍳 恒温油炸' : '🔥 炉内烘烤';
+  const extraTag = state.steamOn ? (step.needsWaterBath ? ' · ♨️水浴开启' : ' · 💨蒸汽开启') : '';
   ctx.fillText(
     baking
-      ? `🔥 炉内烘烤 ${temp}°C · ${Math.round(bakeProgress * time)}/${time} 分钟`
-      : `预设 ${temp}°C · ${time} 分钟${state.steamOn ? ' · 💨蒸汽开启' : ''}`,
+      ? `${modePrefix} ${temp}°C · ${Math.round(bakeProgress * time)}/${time} ${unit}`
+      : `预设 ${temp}°C · ${time} ${unit}${extraTag}`,
     cx + 6,
     oy + 29
   );
@@ -4686,8 +7874,17 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
   });
 
   if (baking && state.steamOn) {
-    ctx.fillStyle = `rgba(255, 255, 255, ${0.18 + 0.07 * Math.sin(t * 3.8)})`;
-    roundRectPath(ctx, winX + 4, winY + 4, winW - 8, winH - 8, 10);
+    ctx.fillStyle = step.needsWaterBath
+      ? 'rgba(165, 218, 248, 0.35)'
+      : `rgba(255, 255, 255, ${0.18 + 0.07 * Math.sin(t * 3.8)})`;
+    roundRectPath(
+      ctx,
+      winX + 4,
+      step.needsWaterBath ? winY + winH - 36 : winY + 4,
+      winW - 8,
+      step.needsWaterBath ? 30 : winH - 8,
+      10
+    );
     ctx.fill();
   }
 

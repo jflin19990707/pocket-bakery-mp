@@ -1,20 +1,24 @@
 /**
- * 麦香小馆 · 8款热门主流手作面包完整数据
- * 涵盖酥香黄油、松软甜包、欧式脆壳三大分类，完整复刻真实工艺、专属勋章与家庭厨房制作指南
+ * 麦香小馆 · 全 26 款经典手作面包（20款）+ 经典人气蛋糕（6款）统一数据入口
+ * 全部配方配比、温度与工艺均经真实权威食谱校验并标注参考来源
  */
+const { EXTRA_BREADS } = require('./breads_extra');
+const { CAKES } = require('./cakes');
 
 const CATEGORIES = [
-  { id: 'all', name: '全部 8 款' },
-  { id: 'butter', name: '酥香黄油' },
-  { id: 'sweet', name: '松软甜包' },
-  { id: 'artisan', name: '欧式脆壳' }
+  { id: 'all', name: '全部 26 款' },
+  { id: 'cake', name: '🍰 经典蛋糕 (6)' },
+  { id: 'butter', name: '🥐 酥香黄油' },
+  { id: 'sweet', name: '🥯 软甜调理' },
+  { id: 'artisan', name: '🥖 欧包/贝果/碱水' }
 ];
 
-const BREADS = [
+const CORE_BREADS = [
   {
     id: 'shio-pan',
     category: 'butter',
     photo: '/assets/images/breads/shio-pan.jpg',
+    source: '参考日本爱媛县 Pain Maison 元祖海盐面包卷（Shio Pan）经典工艺',
     name: '日式海盐面包卷',
     enName: 'Shio Pan',
     tagline: '黄油脆底 · 蓬松盐香',
@@ -166,6 +170,7 @@ const BREADS = [
     id: 'croissant',
     category: 'butter',
     photo: '/assets/images/breads/croissant.jpg',
+    source: '参考法国经典 27 层三折发酵黄油可颂（Croissant au Beurre）标准工艺',
     name: '法式牛角可颂',
     enName: 'French Croissant',
     tagline: '27层酥皮 · 蜂窝奶香',
@@ -318,6 +323,7 @@ const BREADS = [
     id: 'pineapple-bun',
     category: 'sweet',
     photo: '/assets/images/breads/pineapple-bun.jpg',
+    source: '参考港式传统冰火菠萝包（酥皮 1:1 黄油糖粉配比）茶餐厅标准',
     name: '港式冰火菠萝包',
     enName: 'Pineapple Bun',
     tagline: '金黄脆裂酥皮 · 柔软奶香',
@@ -456,6 +462,7 @@ const BREADS = [
     id: 'cinnamon-roll',
     category: 'sweet',
     photo: '/assets/images/breads/cinnamon-roll.jpg',
+    source: '参考美式/北欧锡兰肉桂卷（Cinnamon Roll）高蛋奶甜面团标准配方',
     name: '焦糖肉桂卷',
     enName: 'Cinnamon Roll',
     tagline: '暖香肉桂 · 奶酪糖霜',
@@ -608,6 +615,7 @@ const BREADS = [
     id: 'shokupan',
     category: 'sweet',
     photo: '/assets/images/breads/shokupan.jpg',
+    source: '参考日本北海道浓奶淡奶油手撕生吐司（450g 山形模标准配方）',
     name: '北海道手撕生吐司',
     enName: 'Hokkaido Shokupan',
     tagline: '云朵拉丝 · 浓郁奶香',
@@ -745,6 +753,7 @@ const BREADS = [
     id: 'bagel',
     category: 'artisan',
     photo: '/assets/images/breads/bagel.jpg',
+    source: '参考纽约传统水煮贝果（54% 低水合 + 90°C 糖水烫煮标准工艺）',
     name: '纽约原味贝果',
     enName: 'Classic Bagel',
     tagline: '糖水煮皮 · 弹韧嚼劲',
@@ -881,6 +890,7 @@ const BREADS = [
     id: 'country-boule',
     category: 'artisan',
     photo: '/assets/images/breads/country-boule.jpg',
+    source: '参考法式传统高水合乡村欧包（Pain de Campagne 73% 水合蒸汽石板工艺）',
     name: '脆皮乡村欧包',
     enName: 'Country Boule',
     tagline: '高水合气孔 · 蒸汽割包耳',
@@ -1015,6 +1025,7 @@ const BREADS = [
     id: 'garlic-baguette',
     category: 'artisan',
     photo: '/assets/images/breads/garlic-baguette.jpg',
+    source: '参考法国传统 T65 法棍（Baguette de Tradition 69% 水合蒸汽法）',
     name: '法式蒜香脆法棍',
     enName: 'Garlic Baguette',
     tagline: '焦脆麦香壳 · 蒜蓉欧芹油',
@@ -1143,12 +1154,24 @@ const BREADS = [
   }
 ];
 
+const BREADS = [
+  ...CORE_BREADS.map((b) => ({ itemType: 'bread', ...b })),
+  ...EXTRA_BREADS,
+  ...CAKES
+];
+
 function getBreadById(id) {
   return BREADS.find((b) => b.id === id) || BREADS[0];
 }
 
 function getAllBreads() {
   return BREADS;
+}
+
+function getBreadsByCategory(catId) {
+  if (!catId || catId === 'all') return BREADS;
+  if (catId === 'cake') return BREADS.filter((b) => b.itemType === 'cake');
+  return BREADS.filter((b) => b.category === catId);
 }
 
 function getCategories() {
@@ -1160,5 +1183,6 @@ module.exports = {
   BREADS,
   getBreadById,
   getAllBreads,
+  getBreadsByCategory,
   getCategories
 };

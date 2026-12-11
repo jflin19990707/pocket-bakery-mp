@@ -276,6 +276,10 @@ Page({
       patch.nextBtnLabel = '搅拌成团，下一步 →';
     } else if (step.type === 'knead') {
       patch.nextBtnLabel = '面筋到位，下一步 →';
+    } else if (step.type === 'whip') {
+      patch.nextBtnLabel = '打发到位，下一步 →';
+    } else if (step.type === 'fold') {
+      patch.nextBtnLabel = '翻拌均匀，下一步 →';
     } else if (step.type === 'ferment') {
       this._state.temp = step.defaultTemp;
       patch.fermentTemp = step.defaultTemp;
@@ -363,6 +367,57 @@ Page({
         feedbackText = '⚠️ 揉过头升温断筋啦！面团开始发黏出油';
       }
       idealHintText = `绿色区间（${step.idealMin}%–${step.idealMax}%）为最佳收手点`;
+    } else if (step.type === 'whip') {
+      const maxScale = 120;
+      const p = Math.round(st.progress);
+      meterLabel = step.mode === 'egg-sugar-ribbon' ? '全蛋砂糖乳化度' : '蛋白霜打发状态';
+      meterPercent = Math.min(100, (p / maxScale) * 100);
+      idealZoneLeft = (step.idealMin / maxScale) * 100;
+      idealZoneWidth = ((step.idealMax - step.idealMin) / maxScale) * 100;
+      if (p < step.idealMin * 0.6) {
+        meterValueText = `粗泡发白 (${p}%)`;
+        statusTone = 'normal';
+      } else if (p < step.idealMin) {
+        meterValueText = `细腻湿发 (${p}%)`;
+        statusTone = 'normal';
+      } else if (p <= step.idealMax) {
+        meterValueText = step.mode === 'soft-peak'
+          ? `✨ 丝滑大弯钩 (${p}%)`
+          : step.mode === 'stiff-peak'
+            ? `✨ 挺立小尖角 (${p}%)`
+            : `✨ 缎带乳化完成 (${p}%)`;
+        statusTone = 'good';
+        feedbackText = '✨ 状态晶莹有光泽！现在收手最完美';
+      } else if (!step.overLimit || p <= step.overLimit) {
+        meterValueText = `接近边界 (${p}%)`;
+        statusTone = 'normal';
+        feedbackText = '马上要打过头啦，快点击下一步！';
+      } else {
+        meterValueText = `⚠️ 打过头变渣 (${p}%)`;
+        statusTone = 'warn';
+        feedbackText = '⚠️ 打发过头呈棉絮水油分离啦！';
+      }
+      idealHintText = `快速画圈打发至绿色黄金区间（${step.idealMin}%–${step.idealMax}%）`;
+    } else if (step.type === 'fold') {
+      const maxScale = 105;
+      const p = Math.round(Math.min(105, st.progress));
+      meterLabel = 'J 字轻柔翻拌度';
+      meterPercent = Math.min(100, (p / maxScale) * 100);
+      idealZoneLeft = ((step.idealMin || 76) / maxScale) * 100;
+      idealZoneWidth = ((100 - (step.idealMin || 76)) / maxScale) * 100;
+      if (st.roughRatio > 0.36) {
+        meterValueText = '⚠️ 手法太快在消泡！';
+        statusTone = 'warn';
+        feedbackText = '⚠️ 放慢节奏画 J 字轻翻，太急会把蛋白霜消泡！';
+      } else if (p >= (step.idealMin || 76)) {
+        meterValueText = `✨ 蓬松丝滑 (${p}%)`;
+        statusTone = 'good';
+        feedbackText = '✨ 细腻无结块又保住了蓬松气泡！';
+      } else {
+        meterValueText = `轻柔翻拌中 (${p}%)`;
+        statusTone = 'normal';
+      }
+      idealHintText = '慢速画 J 字从盆底兜起翻拌，切忌狂转画圈！';
     } else if (step.type === 'ferment') {
       const maxScale = 120;
       const p = Math.round(st.progress);
@@ -415,16 +470,44 @@ Page({
         ? '请像抚摸猫咪一样轻柔上下滑动，太急会压破黄油层！'
         : '用手指上下拖拽擀面杖，延展至绿色理想区间';
     } else if (step.type === 'shape') {
-      const p = Math.round(Math.min(100, st.progress));
-      meterLabel = '整形完成度';
-      meterValueText = p >= 90 ? '✨ 造型完美！' : `${p}%`;
-      meterPercent = p;
-      idealZoneLeft = 80;
-      idealZoneWidth = 20;
-      statusTone = p >= 82 ? 'good' : 'normal';
-      idealHintText = step.mode === 'spiral-slice'
-        ? (p < 55 ? '先向上滑动卷成长筒，再沿虚线切出 4 个肉桂卷' : `已切 ${st.cutsDone}/3 刀`)
-        : '顺着画面箭头方向轻轻滑动，卷紧/收圆即可';
+      if (step.mode === 'tiramisu-dip') {
+        const maxScale = 118;
+        const p = Math.round(st.progress);
+        meterLabel = '手指饼干蘸咖啡度';
+        meterPercent = Math.min(100, (p / maxScale) * 100);
+        idealZoneLeft = (68 / maxScale) * 100;
+        idealZoneWidth = ((100 - 68) / maxScale) * 100;
+        if (p > 102) {
+          meterValueText = `⚠️ 泡烂成泥 (${p}%)`;
+          statusTone = 'warn';
+          feedbackText = '⚠️ 蘸太久啦！手指饼干吸透咖啡液要软烂塌掉！';
+        } else if (p >= 68) {
+          meterValueText = `✨ 秒蘸恰到好处 (${p}%)`;
+          statusTone = 'good';
+          feedbackText = '✨ 外润内脆刚好到位，铺好马斯卡彭就可以下一步啦！';
+        } else {
+          meterValueText = `组装蘸液中 (${p}%)`;
+          statusTone = 'normal';
+        }
+        idealHintText = '轻滑秒蘸浓缩咖啡与铺芝士糊，进入绿色区间立刻收手！';
+      } else {
+        const p = Math.round(Math.min(100, st.progress));
+        meterLabel = step.mode === 'batter-pour' ? '入模振泡进度' : '整形完成度';
+        meterValueText = p >= 90 ? '✨ 造型完美！' : `${p}%`;
+        meterPercent = p;
+        idealZoneLeft = 80;
+        idealZoneWidth = 20;
+        statusTone = p >= 82 ? 'good' : 'normal';
+        idealHintText = step.mode === 'spiral-slice'
+          ? (p < 55 ? '先向上滑动卷成长筒，再沿虚线切出 4 个肉桂卷' : `已切 ${st.cutsDone}/3 刀`)
+          : step.mode === 'batter-pour'
+            ? '倒入丝滑面糊并轻震模具消除大气泡'
+            : step.mode === 'pretzel-twist'
+              ? '按提示交叠双臂翻折成经典巴伐利亚碱水结'
+              : step.mode === 'pizza-stretch'
+                ? '从中心向外轻柔按压推开，留出一圈蓬松气边'
+                : '顺着画面箭头方向轻轻滑动，卷紧/收圆即可';
+      }
     } else if (step.type === 'topping') {
       if (step.mode === 'water-salt') {
         const c = st.saltPoints.length;
@@ -461,6 +544,24 @@ Page({
           statusTone = 'good';
         }
         idealHintText = '先点“糖水烫煮”，再轻点贝果撒上香烤白芝麻';
+      } else if (step.mode === 'lye-bath') {
+        const c = st.saltPoints.length;
+        meterLabel = st.boiled ? '粗粒岩盐点缀' : '待浸 4% 冰碱水';
+        meterPercent = st.boiled ? Math.min(100, 48 + (c / 14) * 52) : 15;
+        idealZoneLeft = 50;
+        idealZoneWidth = 42;
+        if (!st.boiled) {
+          meterValueText = '请先浸 4% 冰碱水 20 秒';
+          statusTone = 'normal';
+        } else if (c >= (step.tooManyCount || 13)) {
+          meterValueText = `⚠️ ${c} 粒（岩盐太咸啦！）`;
+          statusTone = 'warn';
+          feedbackText = '⚠️ 粗岩盐撒太多会咸到皱眉哦！';
+        } else {
+          meterValueText = `✨ 已浸碱 · ${c} 粒岩盐`;
+          statusTone = 'good';
+        }
+        idealHintText = '先点“浸 4% 碱水”，再轻点碱水结撒 4–9 粒粗岩盐';
       } else if (step.mode === 'dust-score' || step.mode === 'baguette-score') {
         const sp = Math.round(Math.min(100, st.scoreProgress));
         meterLabel = step.mode === 'baguette-score' ? '法棍斜割口进度' : '割包切口完整度';
@@ -475,23 +576,39 @@ Page({
       } else {
         const maxScale = 120;
         const p = Math.round(st.progress);
-        meterLabel = step.mode === 'egg-wash' ? '蛋液涂抹均匀度' : '肉桂红糖覆盖度';
+        meterLabel = step.mode === 'egg-wash'
+          ? '蛋液涂抹均匀度'
+          : step.mode === 'coffee-pipe'
+            ? '咖啡墨西哥酱螺旋覆盖度'
+            : step.mode === 'pizza-top'
+              ? '番茄酱与马苏里拉铺料度'
+              : step.mode === 'cocoa-dust'
+                ? '丝绒防潮可可粉过筛度'
+                : '肉桂红糖覆盖度';
         meterPercent = Math.min(100, (p / maxScale) * 100);
         idealZoneLeft = (step.idealMin / maxScale) * 100;
         idealZoneWidth = ((step.idealMax - step.idealMin) / maxScale) * 100;
         if (p > step.overLimit) {
-          meterValueText = `⚠️ 涂太厚了 (${p}%)`;
+          meterValueText = `⚠️ 铺太厚了 (${p}%)`;
           statusTone = 'warn';
-          feedbackText = step.mode === 'egg-wash' ? '⚠️ 蛋液太多积在缝隙里啦！' : '⚠️ 肉桂糖堆太厚会齁甜焦底！';
+          feedbackText = step.mode === 'egg-wash'
+            ? '⚠️ 蛋液太多积在缝隙里啦！'
+            : step.mode === 'coffee-pipe'
+              ? '⚠️ 咖啡酱挤太多烤时会流满烤盘焦底！'
+              : step.mode === 'pizza-top'
+                ? '⚠️ 酱汁铺太厚烤出来会出水软底！'
+                : step.mode === 'cocoa-dust'
+                  ? '⚠️ 可可粉堆成山啦，吃的时候会呛到！'
+                  : '⚠️ 肉桂糖堆太厚会齁甜焦底！';
         } else if (p >= step.idealMin) {
           meterValueText = `✨ 均匀完美 (${p}%)`;
           statusTone = 'good';
-          feedbackText = '✨ 涂抹得非常均匀，可以下一步啦！';
+          feedbackText = '✨ 铺抹均匀漂亮，可以下一步啦！';
         } else {
           meterValueText = `${p}%`;
           statusTone = 'normal';
         }
-        idealHintText = '来回轻刷至绿色黄金区间后即可收手';
+        idealHintText = '来回轻滑至绿色黄金区间后即可收手';
       }
     }
 
@@ -724,6 +841,24 @@ Page({
     );
   },
 
+  onDipLye() {
+    this._state.boiled = true;
+    sound.play('sprinkle', 0);
+    sound.vibrate('medium');
+    if (this._w && this._h) {
+      this.spawnParticles(this._w / 2, this._h / 2 - 14, 22, '#E5F2FF', 3.8);
+      this.spawnFloater(this._w / 2, this._h * 0.28, '🧪 4% 冰碱水浴 20s!', '#3C6E9C');
+    }
+    this.setData(
+      {
+        boiled: true,
+        feedbackText: '🧪 碱水浸泡到位！轻点碱水结撒 4–9 粒粗岩盐吧',
+        statusTone: 'good'
+      },
+      () => this.syncMeter()
+    );
+  },
+
   onBrushGarlic() {
     this._state.dusted = true;
     sound.play('roll', 0);
@@ -811,7 +946,7 @@ Page({
     const step = this._currentStep;
     if (step.type === 'ferment') {
       this.onPokeTest();
-    } else if (step.type === 'topping' && (step.mode === 'water-salt' || step.mode === 'bagel-boil')) {
+    } else if (step.type === 'topping' && (step.mode === 'water-salt' || step.mode === 'bagel-boil' || step.mode === 'lye-bath')) {
       this._state.saltPoints.push({
         x: pt.x + (Math.random() - 0.5) * 8,
         y: pt.y + (Math.random() - 0.5) * 8,
@@ -865,6 +1000,28 @@ Page({
       if (Math.random() < 0.4) this.spawnParticles(pt.x, pt.y, 3, '#FFFDF8', 2.2);
       sound.play('squish', 190);
       if (Math.random() < 0.12) sound.vibrate('light');
+      this.syncMeter();
+    } else if (step.type === 'whip') {
+      this._state.progress = Math.min(122, this._state.progress + dist * 0.095);
+      this._state.stirAngle += dist * 0.048;
+      if (Math.random() < 0.42) this.spawnParticles(pt.x, pt.y, 3, '#FFFDF7', 2.4);
+      sound.play('roll', 170);
+      if (Math.random() < 0.1) sound.vibrate('light');
+      this.syncMeter();
+    } else if (step.type === 'fold') {
+      this._state.progress = Math.min(105, this._state.progress + dist * 0.095);
+      this._state.stirAngle += dist * 0.016;
+      this._state.totalStrokes += 1;
+      if (speed > 1.38) {
+        this._state.roughStrokes += 1;
+        this.setData({
+          feedbackText: '⚠️ 慢一点画 J 字！翻得太猛蛋白霜会消泡哦',
+          statusTone: 'warn'
+        });
+      }
+      this._state.roughRatio = this._state.roughStrokes / Math.max(10, this._state.totalStrokes);
+      if (Math.random() < 0.3) this.spawnParticles(pt.x, pt.y, 2, '#FFF9EB', 1.8);
+      sound.play('squish', 220);
       this.syncMeter();
     } else if (step.type === 'roll') {
       if (step.needsButterSlab && !this._state.butterAdded) {
@@ -950,8 +1107,12 @@ Page({
       } else if (step.mode === 'pineapple-crust') {
         this._state.progress = Math.min(100, this._state.progress + dist * 0.16);
         sound.play('slice', 180);
+      } else if (step.mode === 'tiramisu-dip') {
+        this._state.progress = Math.min(118, this._state.progress + dist * 0.11);
+        if (Math.random() < 0.28) this.spawnParticles(pt.x, pt.y, 2, '#8B5A2B', 1.8);
+        sound.play('sprinkle', 200);
       } else {
-        // 欧包画圈收圆 / 贝果捏环
+        // 欧包画圈收圆 / 贝果捏环 / 碱水扭结 / 披萨手推 / 蛋糕糊入模
         this._state.progress = Math.min(100, this._state.progress + dist * 0.13);
         this._state.rollAngle = (this._state.rollAngle || 0) + dist * 0.055;
         if (Math.random() < 0.22) this.spawnParticles(pt.x, pt.y, 2, '#FFFDF7', 1.5);
@@ -959,7 +1120,7 @@ Page({
       }
       this.syncMeter();
     } else if (step.type === 'topping') {
-      if (step.mode === 'egg-wash' || step.mode === 'cinnamon-spread') {
+      if (step.mode === 'egg-wash' || step.mode === 'cinnamon-spread' || step.mode === 'coffee-pipe' || step.mode === 'pizza-top' || step.mode === 'cocoa-dust') {
         this._state.progress = Math.min(122, this._state.progress + dist * 0.11);
         this._state.brushStrokes.push({ x: pt.x, y: pt.y });
         if (this._state.brushStrokes.length > 75) this._state.brushStrokes.shift();
@@ -995,6 +1156,10 @@ Page({
       };
     } else if (step.type === 'knead') {
       this._metrics[step.id] = { progress: st.progress };
+    } else if (step.type === 'whip') {
+      this._metrics[step.id] = { progress: st.progress };
+    } else if (step.type === 'fold') {
+      this._metrics[step.id] = { progress: st.progress, roughRatio: st.roughRatio };
     } else if (step.type === 'ferment') {
       this._metrics[step.id] = { temp: st.temp, progress: st.progress };
     } else if (step.type === 'roll') {
@@ -1055,9 +1220,14 @@ Page({
 
     sound.play('tap', 0);
     sound.vibrate('medium');
+    const step = this._currentStep || {};
     this.setData({
       isBaking: true,
-      feedbackText: '🔥 炉灯亮起！面包正在里面慢慢膨胀上色...',
+      feedbackText: step.isChillSet
+        ? '❄️ 冷藏柜嗡嗡运转！马斯卡彭正在慢慢凝固定型...'
+        : step.isFry
+          ? '🍳 热油滋滋冒出细密小泡！多拿滋正在膨起金黄白腰线...'
+          : '🔥 炉灯亮起！美味正在烤箱里慢慢膨胀上色...',
       statusTone: 'normal'
     });
 

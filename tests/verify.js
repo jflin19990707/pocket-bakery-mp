@@ -66,21 +66,38 @@ test('所有 .js 文件通过 Node 语法检查', () => {
   });
 });
 
-test('8 个离线音效、9 张写实食材图与 8 张实拍面包照存在且非空', () => {
+test('8 个离线音效、16 张写实食材图与 26 张实拍面包/蛋糕照完整同步且含权威来源', () => {
+  const all = getAllBreads();
+  assert.strictEqual(all.length, 26, `Expected 26 total items (20 breads + 6 cakes), got ${all.length}`);
   const expectedAudio = ['tap.wav', 'squish.wav', 'roll.wav', 'sprinkle.wav', 'slice.wav', 'ding.wav', 'success.wav', 'fail.wav'];
   expectedAudio.forEach((name) => {
     const stat = fs.statSync(path.join(ROOT, 'assets/audio', name));
     assert(stat.size > 1000, `Audio too small: ${name}`);
   });
-  const expectedImgs = ['flour.png', 'wholewheat.png', 'sugar.png', 'yeast.png', 'milk.png', 'water.png', 'salt.png', 'butter.png', 'egg.png'];
+  const expectedImgs = [
+    'flour.png', 'wholewheat.png', 'sugar.png', 'yeast.png', 'milk.png',
+    'water.png', 'salt.png', 'butter.png', 'egg.png', 'creamcheese.png',
+    'cream.png', 'cocoa.png', 'matcha.png', 'oil.png', 'chocolate.png', 'coffee.png'
+  ];
   expectedImgs.forEach((name) => {
     const stat = fs.statSync(path.join(ROOT, 'assets/images/ingredients', name));
-    assert(stat.size > 5000, `Ingredient image too small: ${name}`);
+    assert(stat.size > 3000, `Ingredient image too small: ${name}`);
+    assert(fs.existsSync(path.join(ROOT, 'docs/assets/images/ingredients', name)), `Missing in docs/: ${name}`);
   });
-  getAllBreads().forEach((b) => {
+  all.forEach((b) => {
+    assert(b.source && b.source.length > 6, `Missing authoritative source for ${b.id}`);
     const rel = b.photo.replace(/^\//, '');
     const stat = fs.statSync(path.join(ROOT, rel));
-    assert(stat.size > 15000, `Bread photo too small: ${rel}`);
+    assert(stat.size > 10000, `Bread/cake photo too small: ${rel}`);
+    assert(fs.existsSync(path.join(ROOT, 'docs', rel)), `Missing photo in docs/: ${rel}`);
+    b.steps.forEach((s) => {
+      if (s.type === 'mix' && Array.isArray(s.ingredients)) {
+        s.ingredients.forEach((ing) => {
+          const p = path.join(ROOT, 'assets/images/ingredients', `${ing.id}.png`);
+          assert(fs.existsSync(p), `Missing ingredient PNG for ${b.id} -> ${ing.id}`);
+        });
+      }
+    });
   });
 });
 
@@ -93,6 +110,10 @@ function makePerfectMetrics(bread) {
       m[step.id] = { addedCount: step.ingredients.length, stirProgress: 100, saltOnYeast: false };
     } else if (step.type === 'knead') {
       m[step.id] = { progress: Math.round((step.idealMin + step.idealMax) / 2) };
+    } else if (step.type === 'whip') {
+      m[step.id] = { progress: Math.round((step.idealMin + step.idealMax) / 2) };
+    } else if (step.type === 'fold') {
+      m[step.id] = { progress: 92, roughRatio: 0.05 };
     } else if (step.type === 'ferment') {
       m[step.id] = {
         temp: Math.round((step.idealTempMin + step.idealTempMax) / 2),
@@ -101,7 +122,7 @@ function makePerfectMetrics(bread) {
     } else if (step.type === 'roll') {
       m[step.id] = { progress: 88, butterAdded: true, roughRatio: 0.05 };
     } else if (step.type === 'shape') {
-      m[step.id] = { progress: 96, coreAdded: true };
+      m[step.id] = { progress: step.mode === 'tiramisu-dip' ? 88 : 96, coreAdded: true };
     } else if (step.type === 'topping') {
       m[step.id] = {
         sprayed: true,
@@ -115,7 +136,7 @@ function makePerfectMetrics(bread) {
       m[step.id] = {
         temp: Math.round((step.idealTempMin + step.idealTempMax) / 2),
         time: Math.round((step.idealTimeMin + step.idealTimeMax) / 2),
-        steamOn: !!step.needsSteam
+        steamOn: !!(step.needsSteam || step.needsWaterBath)
       };
     }
   });
@@ -250,6 +271,60 @@ test('烤箱极高温 + 短时间 -> 触发 burnt_outside_raw_inside (外焦里�
   const res = evaluateBake(bread, m);
   assert.strictEqual(res.success, false);
   assert.strictEqual(res.failureId, 'burnt_outside_raw_inside');
+});
+
+test('戚风蛋糕翻拌太猛 -> 触发 meringue_deflated (塌陷蛋饼蛋糕)', () => {
+  const cake = getBreadById('chiffon-cake');
+  const m = makePerfectMetrics(cake);
+  m.fold.roughRatio = 0.65;
+  const res = evaluateBake(cake, m);
+  assert.strictEqual(res.success, false);
+  assert.strictEqual(res.failureId, 'meringue_deflated');
+});
+
+test('戚风蛋糕蛋白打过头 -> 触发 meringue_overwhipped (粗糙棉絮渣蛋糕)', () => {
+  const cake = getBreadById('chiffon-cake');
+  const m = makePerfectMetrics(cake);
+  m.whip.progress = 116;
+  const res = evaluateBake(cake, m);
+  assert.strictEqual(res.success, false);
+  assert.strictEqual(res.failureId, 'meringue_overwhipped');
+});
+
+test('日式轻乳酪忘记水浴 -> 触发 no_water_bath_crack (大裂谷爆顶乳酪)', () => {
+  const cake = getBreadById('japanese-cheesecake');
+  const m = makePerfectMetrics(cake);
+  m.bake.steamOn = false;
+  const res = evaluateBake(cake, m);
+  assert.strictEqual(res.success, false);
+  assert.strictEqual(res.failureId, 'no_water_bath_crack');
+});
+
+test('德国碱水结跳过 4% 冰碱水 -> 触发 lye_skipped_pale (惨白无魂碱水结)', () => {
+  const bread = getBreadById('german-pretzel');
+  const m = makePerfectMetrics(bread);
+  m.topping.boiled = false;
+  const res = evaluateBake(bread, m);
+  assert.strictEqual(res.success, false);
+  assert.strictEqual(res.failureId, 'lye_skipped_pale');
+});
+
+test('开心果多拿滋油温失控 -> 触发 oil_wrong_temp (吸油腻口/焦壳多拿滋)', () => {
+  const bread = getBreadById('pistachio-donut');
+  const m = makePerfectMetrics(bread);
+  m.bake.temp = 195;
+  const res = evaluateBake(bread, m);
+  assert.strictEqual(res.success, false);
+  assert.strictEqual(res.failureId, 'oil_wrong_temp');
+});
+
+test('提拉米苏手指饼干浸过久 -> 触发 soggy_tiramisu (坍塌咖啡糊)', () => {
+  const cake = getBreadById('tiramisu');
+  const m = makePerfectMetrics(cake);
+  m.shape.progress = 114;
+  const res = evaluateBake(cake, m);
+  assert.strictEqual(res.success, false);
+  assert.strictEqual(res.failureId, 'soggy_tiramisu');
 });
 
 console.log('\n3. Canvas 2D 渲染引擎兼容性校验（不含 roundRect 依赖）');

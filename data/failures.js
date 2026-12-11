@@ -167,6 +167,72 @@ const FAILURES = {
     artType: 'cracked',
     summary: '贝果进烤箱前忘了在微沸糖水里烫面！表皮失去淀粉糊化光泽，烤成干巴巴的普通面包圈。',
     tip: '贝果弹韧发亮的灵魂就在入炉前 90°C 糖水里两面各煮 30 秒，千万别偷懒跳过这一步哦！'
+  },
+  meringue_deflated: {
+    id: 'meringue_deflated',
+    title: '消泡塌腰发糕',
+    tag: '打发不足/消泡',
+    emoji: '🥞',
+    color: '#B5894C',
+    bgColor: '#FAF2E4',
+    artType: 'flat',
+    summary: '蛋白霜没打发到位或翻拌时画圈搅拌消泡，蛋糕进炉长不高、出炉瞬间塌成实心鸡蛋饼！',
+    tip: '打蛋盆必须无油无水！翻拌时用刮刀像写“J”字一样从底部抄起轻柔翻拌，切忌画圈搅打。'
+  },
+  meringue_overwhipped: {
+    id: 'meringue_overwhipped',
+    title: '棉絮粗糙裂糕',
+    tag: '蛋白打过头',
+    emoji: '☁️',
+    color: '#A97848',
+    bgColor: '#F9EFE4',
+    artType: 'cracked',
+    summary: '蛋白打发过度变成粗糙干燥的棉花渣，很难与蛋黄糊拌匀，烤出来满是大气孔且干涩掉渣。',
+    tip: '轻乳酪与棉花蛋糕只需打到“湿性大弯钩”，戚风打到“小尖角”就要立刻停手哦！'
+  },
+  no_water_bath_crack: {
+    id: 'no_water_bath_crack',
+    title: '东非大裂谷蛋糕',
+    tag: '忘了水浴烤',
+    emoji: '🌋',
+    color: '#9E5C2E',
+    bgColor: '#F8ECE3',
+    artType: 'burst',
+    summary: '轻乳酪/棉花蛋糕忘了在烤盘注入温水做水浴烘烤！干热炉温让娇嫩表皮直接炸开大裂口。',
+    tip: '水浴法（烤盘注入 1.5cm 深温水）能恒定底部温度并增加水汽，烤出婴儿肌般零裂纹表面！'
+  },
+  lye_skipped_pale: {
+    id: 'lye_skipped_pale',
+    title: '惨白假碱水结',
+    tag: '忘了泡碱水',
+    emoji: '🥨',
+    color: '#B89E7C',
+    bgColor: '#FAF4EA',
+    artType: 'undercooked',
+    summary: '做德国碱水结忘了浸入 4% 烘焙碱水！没有美拉德强碱反应，烤出来苍白无光也没碱香味。',
+    tip: '佩戴手套用 4% 食品级氢氧化钠冷碱水浸泡生胚 20 秒，才能烤出正宗枣红亮皮与独特碱香！'
+  },
+  oil_wrong_temp: {
+    id: 'oil_wrong_temp',
+    title: '吸油黑壳甜甜圈',
+    tag: '油温失控',
+    emoji: '🍩',
+    color: '#5C3B28',
+    bgColor: '#F5EAE4',
+    artType: 'burnt',
+    summary: '油炸多拿滋油温偏离 165–170°C！要么低温吸饱油脂腻到发慌，要么高温外皮焦黑中心夹生。',
+    tip: '用探针温度计稳定控制在 165°C–170°C 中小火，每面炸 90–120 秒就能炸出标志性漂亮白腰线！'
+  },
+  soggy_tiramisu: {
+    id: 'soggy_tiramisu',
+    title: '咖啡泥浆汤糕',
+    tag: '饼干泡太久',
+    emoji: '☕',
+    color: '#6E4730',
+    bgColor: '#F4EBE5',
+    artType: 'oily',
+    summary: '手指饼干在浓缩咖啡液里泡得太久啦！吸饱水分直接烂成一摊软泥，完全切不出漂亮层次。',
+    tip: '意式手指饼干吸水极快，在冷咖啡酒液里两面“秒蘸（各约 1 秒）”立刻拿起刚刚好！'
   }
 };
 

@@ -129,6 +129,34 @@
   color: #C25E1D;
 }
 
+.source-banner {
+  margin-top: 16rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 16rpx;
+  background: #F6F0E4;
+  border: 2rpx dashed #DEC49F;
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+}
+
+.source-tag {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #7D4E24;
+  background: #EFE0C6;
+  padding: 4rpx 10rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+}
+
+.source-text {
+  flex: 1;
+  font-size: 22rpx;
+  color: #6B503B;
+  line-height: 1.45;
+}
+
 .section-card {
   padding: 24rpx;
   margin-bottom: 22rpx;

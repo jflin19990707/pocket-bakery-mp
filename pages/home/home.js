@@ -8,7 +8,7 @@ Page({
     activeCategory: 'all',
     allBreads: [],
     filteredBreads: [],
-    totalBreads: 8,
+    totalBreads: 26,
     badgeCount: 0,
     failCount: 0,
     rank: { title: '见习烘焙师', icon: '🌱', level: 0 },

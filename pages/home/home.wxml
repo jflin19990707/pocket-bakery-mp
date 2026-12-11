@@ -12,7 +12,7 @@
       <view class="shop-brand">
         <view class="shop-badge">🥐 手作烘焙体验馆</view>
         <text class="shop-title">麦香小馆</text>
-        <text class="shop-sub">8 款经典面包 · 从和面到出炉全流程亲手体验</text>
+        <text class="shop-sub">20 款人气面包 + 6 款经典蛋糕 · 权威配方全流程亲手体验</text>
       </view>
       <view class="sound-btn" bindtap="onToggleSound">
         <text class="sound-icon">{{soundEnabled ? '🔊' : '🔇'}}</text>
@@ -90,7 +90,7 @@
             <text>📖 指南</text>
           </view>
           <view class="btn-primary bake-btn" bindtap="onStartBake" data-id="{{item.id}}">
-            <text>👩‍🍳 开始制作</text>
+            <text>👩‍🍳 开始手作</text>
           </view>
         </view>
       </view>

@@ -25,6 +25,8 @@ function copyDir(src, dst) {
 
 const modules = [
   { id: 'data/failures.js', file: path.join(ROOT, 'data/failures.js') },
+  { id: 'data/breads_extra.js', file: path.join(ROOT, 'data/breads_extra.js') },
+  { id: 'data/cakes.js', file: path.join(ROOT, 'data/cakes.js') },
   { id: 'data/breads.js', file: path.join(ROOT, 'data/breads.js') },
   { id: 'utils/evaluator.js', file: path.join(ROOT, 'utils/evaluator.js') },
   { id: 'utils/renderer.js', file: path.join(ROOT, 'utils/renderer.js') }

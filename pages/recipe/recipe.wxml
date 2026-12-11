@@ -30,17 +30,22 @@
 
     <view class="spec-grid">
       <view class="spec-item">
-        <text class="spec-k">⏱ 揉面整形</text>
+        <text class="spec-k">⏱ 准备与手法</text>
         <text class="spec-v">{{bread.guide.prepTime}}</text>
       </view>
       <view class="spec-item">
-        <text class="spec-k">🌡 发酵总时</text>
+        <text class="spec-k">🌡 发酵/静置</text>
         <text class="spec-v">{{bread.guide.proofTime}}</text>
       </view>
       <view class="spec-item full">
-        <text class="spec-k">🔥 烤箱烘烤参考</text>
+        <text class="spec-k">🔥 烤制/冷藏参考</text>
         <text class="spec-v highlight">{{bread.guide.bakeSpec}}</text>
       </view>
+    </view>
+
+    <view class="source-banner" wx:if="{{bread.source}}">
+      <text class="source-tag">📚 权威考据</text>
+      <text class="source-text">{{bread.source}}</text>
     </view>
   </view>
 

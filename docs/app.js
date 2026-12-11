@@ -90,10 +90,10 @@
       return all[breadId];
     },
     getBakerRank(badgeCount) {
-      if (badgeCount >= 8) return { title: '金牌面包大满贯', icon: '👑', level: 5 };
-      if (badgeCount >= 6) return { title: '暖炉明星主厨', icon: '👨‍🍳', level: 4 };
-      if (badgeCount >= 4) return { title: '开酥烘焙匠人', icon: '🥐', level: 3 };
-      if (badgeCount >= 2) return { title: '揉面小能手', icon: '🥖', level: 2 };
+      if (badgeCount >= 26) return { title: '传奇烘焙大满贯', icon: '👑', level: 5 };
+      if (badgeCount >= 18) return { title: '暖炉明星主厨', icon: '👨‍🍳', level: 4 };
+      if (badgeCount >= 10) return { title: '全能烘焙匠人', icon: '🍰', level: 3 };
+      if (badgeCount >= 5) return { title: '揉面打发能手', icon: '🥐', level: 2 };
       if (badgeCount >= 1) return { title: '甜香学徒', icon: '🌾', level: 1 };
       return { title: '见习烘焙师', icon: '🌱', level: 0 };
     }
@@ -264,7 +264,7 @@
             <div class="shop-brand">
               <span class="shop-badge">🥐 手作烘焙体验馆</span>
               <span class="shop-title">麦香小馆</span>
-              <span class="shop-sub">${allBreads.length} 款人气经典面包 · 全流程亲手揉烤</span>
+              <span class="shop-sub">20 款人气面包 + 6 款经典蛋糕 · 权威配方亲手揉烤</span>
             </div>
             <button class="sound-btn" id="toggleSoundBtn" type="button">
               <span class="sound-icon">${soundOn ? '🔊' : '🔇'}</span>
@@ -322,7 +322,7 @@
                   </div>
                   <div class="card-actions">
                     <button class="btn-secondary recipe-btn" data-recipe="${b.id}" type="button">📖 指南</button>
-                    <button class="btn-primary bake-btn" data-start="${b.id}" type="button">👩‍🍳 开始制作</button>
+                    <button class="btn-primary bake-btn" data-start="${b.id}" type="button">👩‍🍳 开始手作</button>
                   </div>
                 </div>
               </div>
@@ -525,6 +525,49 @@
           feedbackText = '⚠️ 揉过头升温断筋啦！面团开始发黏出油';
         }
         hint = `绿色区间（${step.idealMin}%–${step.idealMax}%）为最佳收手点`;
+      } else if (step.type === 'whip') {
+        const maxScale = 120;
+        const p = Math.round(state.progress);
+        label = step.mode === 'egg-sugar-ribbon' ? '全蛋砂糖乳化度' : '蛋白霜打发状态';
+        percent = Math.min(100, (p / maxScale) * 100);
+        idealLeft = (step.idealMin / maxScale) * 100;
+        idealWidth = ((step.idealMax - step.idealMin) / maxScale) * 100;
+        if (p < step.idealMin * 0.6) valueText = `粗泡发白 (${p}%)`;
+        else if (p < step.idealMin) valueText = `细腻湿发 (${p}%)`;
+        else if (p <= step.idealMax) {
+          valueText = step.mode === 'soft-peak'
+            ? `✨ 丝滑大弯钩 (${p}%)`
+            : step.mode === 'stiff-peak'
+              ? `✨ 挺立小尖角 (${p}%)`
+              : `✨ 缎带乳化完成 (${p}%)`;
+          tone = 'good';
+          feedbackText = '✨ 状态晶莹有光泽！现在收手最完美';
+        } else if (!step.overLimit || p <= step.overLimit) {
+          valueText = `接近边界 (${p}%)`;
+          feedbackText = '马上要打过头啦，快点击下一步！';
+        } else {
+          valueText = `⚠️ 打过头变渣 (${p}%)`;
+          tone = 'warn';
+          feedbackText = '⚠️ 打发过头呈棉絮水油分离啦！';
+        }
+        hint = `快速画圈打发至绿色黄金区间（${step.idealMin}%–${step.idealMax}%）`;
+      } else if (step.type === 'fold') {
+        const maxScale = 105;
+        const p = Math.round(Math.min(105, state.progress));
+        label = 'J 字轻柔翻拌度';
+        percent = Math.min(100, (p / maxScale) * 100);
+        idealLeft = ((step.idealMin || 76) / maxScale) * 100;
+        idealWidth = ((100 - (step.idealMin || 76)) / maxScale) * 100;
+        if (state.roughRatio > 0.36) {
+          valueText = '⚠️ 手法太快在消泡！';
+          tone = 'warn';
+          feedbackText = '⚠️ 放慢节奏画 J 字轻翻，太急会把蛋白霜消泡！';
+        } else if (p >= (step.idealMin || 76)) {
+          valueText = `✨ 蓬松丝滑 (${p}%)`;
+          tone = 'good';
+          feedbackText = '✨ 细腻无结块又保住了蓬松气泡！';
+        } else valueText = `轻柔翻拌中 (${p}%)`;
+        hint = '慢速画 J 字从盆底兜起翻拌，切忌狂转画圈！';
       } else if (step.type === 'ferment') {
         const maxScale = 120;
         const p = Math.round(state.progress);
@@ -571,16 +614,41 @@
           ? '请轻柔上下滑动，太急会压破黄油层！'
           : '用手指上下拖拽擀面杖，延展至绿色理想区间';
       } else if (step.type === 'shape') {
-        const p = Math.round(Math.min(100, state.progress));
-        label = '整形完成度';
-        valueText = p >= 90 ? '✨ 造型完美！' : `${p}%`;
-        percent = p;
-        idealLeft = 80;
-        idealWidth = 20;
-        tone = p >= 82 ? 'good' : 'normal';
-        hint = step.mode === 'spiral-slice'
-          ? (p < 55 ? '先向上滚动卷成长筒，再沿虚线切出 4 个肉桂卷' : `已切 ${state.cutsDone}/3 刀`)
-          : '顺着画面指引方向轻轻滑动即可';
+        if (step.mode === 'tiramisu-dip') {
+          const maxScale = 118;
+          const p = Math.round(state.progress);
+          label = '手指饼干蘸咖啡度';
+          percent = Math.min(100, (p / maxScale) * 100);
+          idealLeft = (68 / maxScale) * 100;
+          idealWidth = ((100 - 68) / maxScale) * 100;
+          if (p > 102) {
+            valueText = `⚠️ 泡烂成泥 (${p}%)`;
+            tone = 'warn';
+            feedbackText = '⚠️ 蘸太久啦！手指饼干吸透咖啡液要软烂塌掉！';
+          } else if (p >= 68) {
+            valueText = `✨ 秒蘸恰到好处 (${p}%)`;
+            tone = 'good';
+            feedbackText = '✨ 外润内脆刚好到位，铺好马斯卡彭就可以下一步啦！';
+          } else valueText = `组装蘸液中 (${p}%)`;
+          hint = '轻滑秒蘸浓缩咖啡与铺芝士糊，进入绿色区间立刻收手！';
+        } else {
+          const p = Math.round(Math.min(100, state.progress));
+          label = step.mode === 'batter-pour' ? '入模振泡进度' : '整形完成度';
+          valueText = p >= 90 ? '✨ 造型完美！' : `${p}%`;
+          percent = p;
+          idealLeft = 80;
+          idealWidth = 20;
+          tone = p >= 82 ? 'good' : 'normal';
+          hint = step.mode === 'spiral-slice'
+            ? (p < 55 ? '先向上滚动卷成长筒，再沿虚线切出 4 个肉桂卷' : `已切 ${state.cutsDone}/3 刀`)
+            : step.mode === 'batter-pour'
+              ? '倒入丝滑面糊并轻震模具消除大气泡'
+              : step.mode === 'pretzel-twist'
+                ? '按提示交叠双臂翻折成经典巴伐利亚碱水结'
+                : step.mode === 'pizza-stretch'
+                  ? '从中心向外轻柔按压推开，留出一圈蓬松气边'
+                  : '顺着画面指引方向轻轻滑动即可';
+        }
       } else if (step.type === 'topping') {
         if (step.mode === 'water-salt') {
           const c = state.saltPoints.length;
@@ -607,6 +675,16 @@
           else if (c >= step.tooManyCount) { valueText = `⚠️ ${c} 撮（太多啦）`; tone = 'warn'; }
           else { valueText = `✨ 已烫煮 · ${c} 撮芝麻`; tone = 'good'; }
           hint = '先点“糖水烫煮”，再轻点贝果撒上白芝麻';
+        } else if (step.mode === 'lye-bath') {
+          const c = state.saltPoints.length;
+          label = state.boiled ? '粗粒岩盐点缀' : '待浸 4% 冰碱水';
+          percent = state.boiled ? Math.min(100, 48 + (c / 14) * 52) : 15;
+          idealLeft = 50;
+          idealWidth = 42;
+          if (!state.boiled) valueText = '请先浸 4% 冰碱水 20 秒';
+          else if (c >= (step.tooManyCount || 13)) { valueText = `⚠️ ${c} 粒（太咸啦！）`; tone = 'warn'; feedbackText = '⚠️ 粗岩盐撒太多会咸到皱眉哦！'; }
+          else { valueText = `✨ 已浸碱 · ${c} 粒岩盐`; tone = 'good'; }
+          hint = '先点“浸 4% 碱水”，再轻点碱水结撒 4–9 粒粗岩盐';
         } else if (step.mode === 'dust-score' || step.mode === 'baguette-score') {
           const sp = Math.round(Math.min(100, state.scoreProgress));
           label = step.mode === 'baguette-score' ? '法棍斜割口进度' : '割包切口完整度';
@@ -621,20 +699,36 @@
         } else {
           const maxScale = 120;
           const p = Math.round(state.progress);
-          label = step.mode === 'egg-wash' ? '蛋液涂抹均匀度' : '肉桂红糖覆盖度';
+          label = step.mode === 'egg-wash'
+            ? '蛋液涂抹均匀度'
+            : step.mode === 'coffee-pipe'
+              ? '咖啡墨西哥酱螺旋覆盖度'
+              : step.mode === 'pizza-top'
+                ? '番茄酱与马苏里拉铺料度'
+                : step.mode === 'cocoa-dust'
+                  ? '丝绒防潮可可粉过筛度'
+                  : '肉桂红糖覆盖度';
           percent = Math.min(100, (p / maxScale) * 100);
           idealLeft = (step.idealMin / maxScale) * 100;
           idealWidth = ((step.idealMax - step.idealMin) / maxScale) * 100;
           if (p > step.overLimit) {
-            valueText = `⚠️ 涂太厚了 (${p}%)`;
+            valueText = `⚠️ 铺太厚了 (${p}%)`;
             tone = 'warn';
-            feedbackText = step.mode === 'egg-wash' ? '⚠️ 蛋液太多积在缝隙里啦！' : '⚠️ 肉桂糖堆太厚会齁甜焦底！';
+            feedbackText = step.mode === 'egg-wash'
+              ? '⚠️ 蛋液太多积在缝隙里啦！'
+              : step.mode === 'coffee-pipe'
+                ? '⚠️ 咖啡酱挤太多烤时会流满烤盘焦底！'
+                : step.mode === 'pizza-top'
+                  ? '⚠️ 酱汁铺太厚烤出来会出水软底！'
+                  : step.mode === 'cocoa-dust'
+                    ? '⚠️ 可可粉堆成山啦，吃的时候会呛到！'
+                    : '⚠️ 肉桂糖堆太厚会齁甜焦底！';
           } else if (p >= step.idealMin) {
             valueText = `✨ 均匀完美 (${p}%)`;
             tone = 'good';
-            feedbackText = '✨ 涂抹得非常均匀，可以下一步啦！';
+            feedbackText = '✨ 铺抹均匀漂亮，可以下一步啦！';
           } else valueText = `${p}%`;
-          hint = '来回轻刷至绿色黄金区间后即可收手';
+          hint = '来回轻滑至绿色黄金区间后即可收手';
         }
       }
       statusTone = tone;
@@ -684,6 +778,8 @@
       const nextLabels = {
         mix: '搅拌成团，下一步 →',
         knead: '面筋到位，下一步 →',
+        whip: '打发到位，下一步 →',
+        fold: '翻拌均匀，下一步 →',
         ferment: '结束发酵，下一步 →',
         roll: '擀面完成，下一步 →',
         shape: '造型完成，下一步 →',
@@ -800,6 +896,20 @@
             </div>
           </div>
         `;
+      } else if (step.type === 'topping' && step.mode === 'lye-bath') {
+        panelHTML = `
+          <div class="panel card">
+            <div class="tool-row">
+              <div class="tool-info">
+                <span class="tool-title">🧪 4% 冰烘焙碱水浴 + 粗岩盐</span>
+                <span class="tool-sub" id="lyeSub">${state.boiled ? '碱水浴完成！轻点碱水结撒 4–9 粒粗岩盐' : '巴伐利亚灵魂工序！先浸冰碱水 20 秒再撒岩盐'}</span>
+              </div>
+              <button class="btn-secondary small-tool-btn ${state.boiled ? 'done-pill' : ''}" id="lyeBtn" type="button">
+                ${state.boiled ? '已浸碱 ✓' : '浸 4% 碱水'}
+              </button>
+            </div>
+          </div>
+        `;
       } else if (step.type === 'topping' && step.mode === 'baguette-score') {
         panelHTML = `
           <div class="panel card">
@@ -815,23 +925,25 @@
           </div>
         `;
       } else if (step.type === 'bake') {
+        const tempStep = step.isChillSet ? 1 : 5;
+        const unit = step.isChillSet ? '小时' : '分钟';
         panelHTML = `
           <div class="panel card">
             <div class="control-row">
-              <span class="ctrl-label">🔥 上下火温度</span>
+              <span class="ctrl-label">${step.isChillSet ? '❄️ 冷藏柜温度' : step.isFry ? '🍳 恒温油锅温度' : '🔥 上下火温度'}</span>
               <div class="stepper-btns">
-                <button class="mini-btn" id="oTempMinus" type="button">-5</button>
+                <button class="mini-btn" id="oTempMinus" type="button">-${tempStep}</button>
                 <span class="ctrl-num" id="oTempNum">${state.temp}°C</span>
-                <button class="mini-btn" id="oTempPlus" type="button">+5</button>
+                <button class="mini-btn" id="oTempPlus" type="button">+${tempStep}</button>
               </div>
             </div>
-            <input class="bakery-range" id="oTempRange" type="range" step="5" min="${step.minTemp}" max="${step.maxTemp}" value="${state.temp}" />
+            <input class="bakery-range" id="oTempRange" type="range" step="${tempStep}" min="${step.minTemp}" max="${step.maxTemp}" value="${state.temp}" />
 
             <div class="control-row mt-12">
-              <span class="ctrl-label">⏰ 烘烤时间</span>
+              <span class="ctrl-label">${step.isChillSet ? '⏰ 冷藏定型时长' : step.isFry ? '⏰ 油炸时间' : '⏰ 烘烤时间'}</span>
               <div class="stepper-btns">
                 <button class="mini-btn" id="oTimeMinus" type="button">-1</button>
-                <span class="ctrl-num" id="oTimeNum">${state.time} 分钟</span>
+                <span class="ctrl-num" id="oTimeNum">${state.time} ${unit}</span>
                 <button class="mini-btn" id="oTimePlus" type="button">+1</button>
               </div>
             </div>
@@ -845,6 +957,18 @@
                 </div>
                 <button class="steam-switch ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
                   ${state.steamOn ? '已开启 💨' : '未开启'}
+                </button>
+              </div>
+            ` : ''}
+
+            ${step.needsWaterBath ? `
+              <div class="steam-row">
+                <div class="tool-info">
+                  <span class="tool-title">♨️ 水浴烤盘注入温热水</span>
+                  <span class="tool-sub">底部注入 2cm 温水，锁住嫩滑绵密不开裂</span>
+                </div>
+                <button class="steam-switch ${state.steamOn ? 'on' : ''}" id="steamBtn" type="button">
+                  ${state.steamOn ? '已注水 ♨️' : '未注水'}
                 </button>
               </div>
             ` : ''}
@@ -892,7 +1016,7 @@
           <div>
             ${step.type !== 'bake'
               ? `<button class="btn-primary next-btn" id="nextStepBtn" type="button">${nextLabels[step.type] || '下一步 →'}</button>`
-              : `<button class="btn-primary next-btn" id="startOvenBtn" type="button">🔥 关上炉门 · 开始烘烤</button>`
+              : `<button class="btn-primary next-btn" id="startOvenBtn" type="button">${step.isChillSet ? '❄️ 放进冷藏柜 · 开始定型' : step.isFry ? '🍳 下锅恒温油炸' : '🔥 关上炉门 · 开始烘烤'}</button>`
             }
           </div>
         </div>
@@ -1074,6 +1198,25 @@
         });
       }
 
+      if (step.type === 'topping' && step.mode === 'lye-bath') {
+        document.getElementById('lyeBtn').addEventListener('click', (ev) => {
+          state.boiled = true;
+          Sound.play('sprinkle', 0);
+          Sound.vibrate(18);
+          ev.currentTarget.textContent = '已浸碱 ✓';
+          ev.currentTarget.classList.add('done-pill');
+          document.getElementById('lyeSub').textContent = '碱水浴完成！轻点碱水结撒 4–9 粒粗岩盐';
+          const c = document.getElementById('stageCanvas');
+          if (c) {
+            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 12, 22, '#E5F2FF', 3.8);
+            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.26, '🧪 4% 冰碱水浴 20s!', '#3C6E9C');
+          }
+          feedbackText = '🧪 碱水浸泡到位！轻点碱水结撒 4–9 粒粗岩盐吧';
+          statusTone = 'good';
+          updateHUD();
+        });
+      }
+
       if (step.type === 'topping' && step.mode === 'baguette-score') {
         document.getElementById('garlicBtn').addEventListener('click', (ev) => {
           state.dusted = true;
@@ -1097,6 +1240,8 @@
         const oTempN = document.getElementById('oTempNum');
         const oTimeR = document.getElementById('oTimeRange');
         const oTimeN = document.getElementById('oTimeNum');
+        const tempStep = step.isChillSet ? 1 : 5;
+        const unit = step.isChillSet ? '小时' : '分钟';
         const setOTemp = (v) => {
           if (state.isBaking) return;
           state.temp = Math.max(step.minTemp, Math.min(step.maxTemp, v));
@@ -1108,11 +1253,11 @@
           if (state.isBaking) return;
           state.time = Math.max(step.minTime, Math.min(step.maxTime, v));
           oTimeR.value = state.time;
-          oTimeN.textContent = `${state.time} 分钟`;
+          oTimeN.textContent = `${state.time} ${unit}`;
           Sound.play('tap', 60);
         };
-        document.getElementById('oTempMinus').addEventListener('click', () => setOTemp(state.temp - 5));
-        document.getElementById('oTempPlus').addEventListener('click', () => setOTemp(state.temp + 5));
+        document.getElementById('oTempMinus').addEventListener('click', () => setOTemp(state.temp - tempStep));
+        document.getElementById('oTempPlus').addEventListener('click', () => setOTemp(state.temp + tempStep));
         oTempR.addEventListener('input', () => setOTemp(Number(oTempR.value)));
         document.getElementById('oTimeMinus').addEventListener('click', () => setOTime(state.time - 1));
         document.getElementById('oTimePlus').addEventListener('click', () => setOTime(state.time + 1));
@@ -1125,7 +1270,9 @@
             state.steamOn = !state.steamOn;
             Sound.play('sprinkle', 0);
             steamBtn.classList.toggle('on', state.steamOn);
-            steamBtn.textContent = state.steamOn ? '已开启 💨' : '未开启';
+            steamBtn.textContent = step.needsWaterBath
+              ? (state.steamOn ? '已注水 ♨️' : '未注水')
+              : (state.steamOn ? '已开启 💨' : '未开启');
           });
         }
 
@@ -1135,8 +1282,16 @@
           state.isBaking = true;
           state.bakeProgress = 0;
           ev.currentTarget.classList.add('disabled');
-          ev.currentTarget.textContent = '🔥 正在炉中滋滋烘烤，请稍候...';
-          feedbackText = '🔥 炉灯亮起！面包正在里面慢慢膨胀上色...';
+          ev.currentTarget.textContent = step.isChillSet
+            ? '❄️ 正在冷藏定型中，请稍候...'
+            : step.isFry
+              ? '🍳 正在恒温油炸中，请稍候...'
+              : '🔥 正在炉中滋滋烘烤，请稍候...';
+          feedbackText = step.isChillSet
+            ? '❄️ 冷藏柜嗡嗡运转！马斯卡彭正在慢慢凝固定型...'
+            : step.isFry
+              ? '🍳 热油滋滋冒出细密小泡！多拿滋正在膨起金黄白腰线...'
+              : '🔥 炉灯亮起！美味正在烤箱里慢慢膨胀上色...';
           statusTone = 'normal';
           Sound.play('tap', 0);
           Sound.vibrate(20);
@@ -1220,7 +1375,7 @@
 
         if (step.type === 'ferment') {
           doPokeTest(step);
-        } else if (step.type === 'topping' && (step.mode === 'water-salt' || step.mode === 'bagel-boil')) {
+        } else if (step.type === 'topping' && (step.mode === 'water-salt' || step.mode === 'bagel-boil' || step.mode === 'lye-bath')) {
           state.saltPoints.push({
             x: pt.x + (Math.random() - 0.5) * 8,
             y: pt.y + (Math.random() - 0.5) * 8,
@@ -1270,6 +1425,25 @@
           state.squishY = Math.max(-0.22, Math.min(0.22, dy * 0.018));
           if (Math.random() < 0.4) spawnParticles(pt.x, pt.y, 3, '#FFFDF8', 2.2);
           Sound.play('squish', 190);
+          updateHUD();
+        } else if (step.type === 'whip') {
+          state.progress = Math.min(122, state.progress + dist * 0.095);
+          state.stirAngle += dist * 0.048;
+          if (Math.random() < 0.42) spawnParticles(pt.x, pt.y, 3, '#FFFDF7', 2.4);
+          Sound.play('roll', 170);
+          updateHUD();
+        } else if (step.type === 'fold') {
+          state.progress = Math.min(105, state.progress + dist * 0.095);
+          state.stirAngle += dist * 0.016;
+          state.totalStrokes += 1;
+          if (speed > 1.38) {
+            state.roughStrokes += 1;
+            feedbackText = '⚠️ 慢一点画 J 字！翻得太猛蛋白霜会消泡哦';
+            statusTone = 'warn';
+          }
+          state.roughRatio = state.roughStrokes / Math.max(10, state.totalStrokes);
+          if (Math.random() < 0.3) spawnParticles(pt.x, pt.y, 2, '#FFF9EB', 1.8);
+          Sound.play('squish', 220);
           updateHUD();
         } else if (step.type === 'roll') {
           if (step.needsButterSlab && !state.butterAdded) {
@@ -1341,6 +1515,10 @@
                 spawnFloater(pt.x, pt.y - 16, `✂️ 第 ${state.cutsDone} 刀!`, '#B85D1E');
               }
             }
+          } else if (step.mode === 'tiramisu-dip') {
+            state.progress = Math.min(118, state.progress + dist * 0.11);
+            if (Math.random() < 0.28) spawnParticles(pt.x, pt.y, 2, '#8B5A2B', 1.8);
+            Sound.play('sprinkle', 200);
           } else {
             state.progress = Math.min(100, state.progress + dist * 0.13);
             state.rollAngle += dist * 0.055;
@@ -1349,7 +1527,7 @@
           }
           updateHUD();
         } else if (step.type === 'topping') {
-          if (step.mode === 'egg-wash' || step.mode === 'cinnamon-spread') {
+          if (step.mode === 'egg-wash' || step.mode === 'cinnamon-spread' || step.mode === 'coffee-pipe' || step.mode === 'pizza-top' || step.mode === 'cocoa-dust') {
             state.progress = Math.min(122, state.progress + dist * 0.11);
             state.brushStrokes.push({ x: pt.x, y: pt.y });
             if (state.brushStrokes.length > 75) state.brushStrokes.shift();
@@ -1409,6 +1587,10 @@
         };
       } else if (step.type === 'knead') {
         metrics[step.id] = { progress: state.progress };
+      } else if (step.type === 'whip') {
+        metrics[step.id] = { progress: state.progress };
+      } else if (step.type === 'fold') {
+        metrics[step.id] = { progress: state.progress, roughRatio: state.roughRatio };
       } else if (step.type === 'ferment') {
         metrics[step.id] = { temp: state.temp, progress: state.progress };
       } else if (step.type === 'roll') {
@@ -1646,10 +1828,11 @@
             </div>
           </div>
           <div class="spec-grid">
-            <div class="spec-item"><span class="spec-k">⏱ 揉面整形</span><span class="spec-v">${bread.guide.prepTime}</span></div>
-            <div class="spec-item"><span class="spec-k">🌡 发酵总时</span><span class="spec-v">${bread.guide.proofTime}</span></div>
-            <div class="spec-item full"><span class="spec-k">🔥 烤箱烘烤参考</span><span class="spec-v highlight">${bread.guide.bakeSpec}</span></div>
+            <div class="spec-item"><span class="spec-k">⏱ 准备与手法</span><span class="spec-v">${bread.guide.prepTime}</span></div>
+            <div class="spec-item"><span class="spec-k">🌡 发酵/静置</span><span class="spec-v">${bread.guide.proofTime}</span></div>
+            <div class="spec-item full"><span class="spec-k">🔥 烤制/冷藏参考</span><span class="spec-v highlight">${bread.guide.bakeSpec}</span></div>
           </div>
+          ${bread.source ? `<div class="source-banner"><span class="source-tag">📚 权威考据</span><span class="source-text">${bread.source}</span></div>` : ''}
         </div>
 
         <div class="section-card card">

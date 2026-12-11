@@ -22,8 +22,8 @@
 
   <!-- 全收集皇冠横幅 -->
   <view class="crown-card card" wx:if="{{badgeCount >= badgeSlots.length}}">
-    <text class="crown-title">👑 麦香小馆 · 金牌面包大师达成！</text>
-    <text class="crown-sub">你已完美点亮全部 4 款招牌面包的珐琅勋章，太厉害啦！</text>
+    <text class="crown-title">👑 麦香小馆 · 金牌烘焙大师达成！</text>
+    <text class="crown-sub">你已完美点亮全部 {{badgeSlots.length}} 款招牌面包与蛋糕的珐琅勋章，太厉害啦！</text>
   </view>
 
   <!-- 2x2 丝绒木质勋章陈列柜 -->

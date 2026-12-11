@@ -23,6 +23,13 @@ INGREDIENTS = [
     "salt",
     "butter",
     "egg",
+    "creamcheese",
+    "cream",
+    "cocoa",
+    "matcha",
+    "oil",
+    "chocolate",
+    "coffee",
 ]
 
 HTML_TEMPLATE = r"""<!doctype html>
@@ -654,6 +661,160 @@ function drawEgg() {
   ctx.fill();
 }
 
+function drawPowderVariant(kind) {
+  seed = kind === 'matcha' ? 1111 : 1212;
+  const isMatcha = kind === 'matcha';
+  const spill = ctx.createRadialGradient(CX - 10, CY + 26, 20, CX - 10, CY + 26, 155);
+  spill.addColorStop(0, isMatcha ? 'rgba(116, 158, 76, 0.45)' : 'rgba(96, 56, 36, 0.42)');
+  spill.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = spill;
+  ctx.beginPath();
+  ctx.ellipse(CX - 10, CY + 26, 150, 108, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  softShadow(CX + 2, CY + 42, 118, 66, 0.22, 16);
+  drawWoodScoop(CX + 14, CY + 12, -0.32);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(CX - 110, CY + 46);
+  ctx.bezierCurveTo(CX - 94, CY - 22, CX - 40, CY - 92, CX - 4, CY - 98);
+  ctx.bezierCurveTo(CX + 36, CY - 90, CX + 84, CY - 14, CX + 100, CY + 46);
+  ctx.bezierCurveTo(CX + 52, CY + 78, CX - 58, CY + 78, CX - 110, CY + 46);
+  ctx.closePath();
+
+  const mg = ctx.createRadialGradient(CX - 30, CY - 40, 12, CX, CY + 4, 126);
+  if (isMatcha) {
+    mg.addColorStop(0, '#96BF5E');
+    mg.addColorStop(0.55, '#6F9B3D');
+    mg.addColorStop(1, '#496E23');
+  } else {
+    mg.addColorStop(0, '#7D4B32');
+    mg.addColorStop(0.55, '#59311E');
+    mg.addColorStop(1, '#3B1E11');
+  }
+  ctx.fillStyle = mg;
+  ctx.fill();
+  ctx.clip();
+
+  for (let i = 0; i < 700; i++) {
+    const px = CX - 112 + rand() * 220;
+    const py = CY - 100 + rand() * 185;
+    ctx.fillStyle = isMatcha
+      ? (rand() < 0.5 ? 'rgba(176, 212, 118, 0.35)' : 'rgba(52, 82, 24, 0.35)')
+      : (rand() < 0.5 ? 'rgba(138, 86, 58, 0.35)' : 'rgba(40, 18, 8, 0.4)');
+    ctx.beginPath();
+    ctx.arc(px, py, 0.9 + rand() * 1.9, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawCreamCheese() {
+  seed = 1313;
+  drawCeramicDish(CX, CY + 20, 126, 96, '#D8C8B4');
+  // Smooth whipped/softened ivory cream cheese swirl mound
+  const cg = ctx.createRadialGradient(CX - 26, CY - 18, 10, CX, CY + 8, 98);
+  cg.addColorStop(0, '#FFFFFF');
+  cg.addColorStop(0.58, '#FCF6E8');
+  cg.addColorStop(1, '#DFD2BC');
+  ctx.fillStyle = cg;
+  ctx.beginPath();
+  ctx.ellipse(CX, CY + 10, 88, 62, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Spatula swoop ridges
+  ctx.strokeStyle = 'rgba(208, 194, 170, 0.7)';
+  ctx.lineWidth = 3.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(CX - 4, CY + 8, 52, Math.PI * 0.95, Math.PI * 1.95);
+  ctx.stroke();
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 4.5;
+  ctx.beginPath();
+  ctx.arc(CX - 4, CY + 5, 48, Math.PI * 1.0, Math.PI * 1.85);
+  ctx.stroke();
+}
+
+function drawLiquidCup(kind) {
+  seed = kind === 'oil' ? 1414 : kind === 'coffee' ? 1515 : 1616;
+  softShadow(CX + 6, CY + 112, 92, 26, 0.22, 15);
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(CX - 72, CY - 78, 144, 188, [12, 12, 54, 54]);
+  const gBg = ctx.createLinearGradient(CX - 72, 0, CX + 72, 0);
+  gBg.addColorStop(0, 'rgba(206, 224, 236, 0.45)');
+  gBg.addColorStop(0.5, 'rgba(255, 255, 255, 0.25)');
+  gBg.addColorStop(1, 'rgba(182, 204, 220, 0.48)');
+  ctx.fillStyle = gBg;
+  ctx.fill();
+  ctx.clip();
+
+  const topY = CY - 18;
+  const lg = ctx.createLinearGradient(0, topY, 0, CY + 110);
+  if (kind === 'oil') {
+    lg.addColorStop(0, '#FCE992');
+    lg.addColorStop(0.6, '#F2CA4B');
+    lg.addColorStop(1, '#D8A422');
+  } else if (kind === 'coffee') {
+    lg.addColorStop(0, '#BA7B43'); // golden espresso crema
+    lg.addColorStop(0.18, '#4E2814');
+    lg.addColorStop(1, '#241006');
+  } else {
+    // heavy cream
+    lg.addColorStop(0, '#FFFDF7');
+    lg.addColorStop(0.6, '#F8EFE0');
+    lg.addColorStop(1, '#E5D6BE');
+  }
+  ctx.fillStyle = lg;
+  ctx.fillRect(CX - 80, topY, 160, 140);
+
+  ctx.fillStyle = kind === 'oil' ? '#FFF4B8' : kind === 'coffee' ? '#C98A4B' : '#FFFFFF';
+  ctx.beginPath();
+  ctx.ellipse(CX, topY, 68, 16, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  ctx.beginPath();
+  ctx.roundRect(CX - 56, CY - 62, 14, 150, 7);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.strokeStyle = 'rgba(166, 192, 210, 0.85)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(CX - 72, CY - 78, 144, 188, [12, 12, 54, 54]);
+  ctx.stroke();
+}
+
+function drawChocolate() {
+  seed = 1717;
+  drawCeramicDish(CX, CY + 22, 124, 94, '#D3C2AE');
+  const chunks = [
+    [-36, 12, 44, 32, -0.25], [28, 8, 42, 30, 0.32], [-4, -12, 46, 34, 0.12],
+    [-22, 32, 38, 28, 0.45], [22, 30, 40, 28, -0.18]
+  ];
+  chunks.forEach(([ox, oy, w, h, rot]) => {
+    ctx.save();
+    ctx.translate(CX + ox, CY + oy);
+    ctx.rotate(rot);
+    softShadow(3, 8, w * 0.55, h * 0.5, 0.28, 6);
+    const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+    g.addColorStop(0, '#5E341E');
+    g.addColorStop(0.5, '#3D1E0F');
+    g.addColorStop(1, '#261006');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.roundRect(-w / 2, -h / 2, w, h, 5);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(148, 96, 68, 0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(-w * 0.34, -h * 0.3, w * 0.68, h * 0.6);
+    ctx.restore();
+  });
+}
+
 drawStudioBg();
 const TARGET = "__TARGET__";
 if (TARGET === 'flour') drawFlour(false);
@@ -665,6 +826,13 @@ else if (TARGET === 'butter') drawButter();
 else if (TARGET === 'milk') drawGlassPitcher(true);
 else if (TARGET === 'water') drawGlassPitcher(false);
 else if (TARGET === 'egg') drawEgg();
+else if (TARGET === 'matcha') drawPowderVariant('matcha');
+else if (TARGET === 'cocoa') drawPowderVariant('cocoa');
+else if (TARGET === 'creamcheese') drawCreamCheese();
+else if (TARGET === 'cream') drawLiquidCup('cream');
+else if (TARGET === 'oil') drawLiquidCup('oil');
+else if (TARGET === 'coffee') drawLiquidCup('coffee');
+else if (TARGET === 'chocolate') drawChocolate();
 </script>
 </body>
 </html>

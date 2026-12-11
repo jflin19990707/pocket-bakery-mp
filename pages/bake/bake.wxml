@@ -140,7 +140,7 @@
     </view>
   </view>
 
-  <view class="panel card" wx:if="{{currentStep.type === 'topping' && (currentStep.mode === 'water-salt' || currentStep.mode === 'dust-score' || currentStep.mode === 'bagel-boil' || currentStep.mode === 'baguette-score')}}">
+  <view class="panel card" wx:if="{{currentStep.type === 'topping' && (currentStep.mode === 'water-salt' || currentStep.mode === 'dust-score' || currentStep.mode === 'bagel-boil' || currentStep.mode === 'baguette-score' || currentStep.mode === 'lye-bath')}}">
     <view class="tool-row" wx:if="{{currentStep.mode === 'water-salt'}}">
       <view class="tool-info">
         <text class="tool-title">💧 清水喷雾 + 马尔顿海盐</text>
@@ -168,6 +168,15 @@
         <text>{{boiled ? '已烫煮 ✓' : '糖水烫煮'}}</text>
       </view>
     </view>
+    <view class="tool-row" wx:if="{{currentStep.mode === 'lye-bath'}}">
+      <view class="tool-info">
+        <text class="tool-title">🧪 4% 冰烘焙碱水浴 + 粗岩盐</text>
+        <text class="tool-sub">{{boiled ? '碱水浴完成！轻点碱水结撒上粗粒岩盐' : '巴伐利亚灵魂工序！先浸冰碱水 20 秒再撒岩盐'}}</text>
+      </view>
+      <view class="btn-secondary small-tool-btn {{boiled ? 'done-pill' : ''}}" bindtap="onDipLye">
+        <text>{{boiled ? '已浸碱 ✓' : '浸 4% 碱水'}}</text>
+      </view>
+    </view>
     <view class="tool-row" wx:if="{{currentStep.mode === 'baguette-score'}}">
       <view class="tool-info">
         <text class="tool-title">🧄 蒜蓉欧芹黄油 + 斜割口</text>
@@ -181,20 +190,20 @@
 
   <view class="panel card" wx:if="{{currentStep.type === 'bake'}}">
     <view class="control-row">
-      <text class="ctrl-label">🔥 上下火温度</text>
+      <text class="ctrl-label">{{currentStep.isChillSet ? '❄️ 冷藏柜温度' : currentStep.isFry ? '🍳 恒温油锅温度' : '🔥 上下火温度'}}</text>
       <view class="stepper-btns">
-        <view class="mini-btn" bindtap="onAdjustOvenTemp" data-delta="-5">-5</view>
+        <view class="mini-btn" bindtap="onAdjustOvenTemp" data-delta="{{currentStep.isChillSet ? -1 : -5}}">{{currentStep.isChillSet ? '-1' : '-5'}}</view>
         <text class="ctrl-num">{{ovenTemp}}°C</text>
-        <view class="mini-btn" bindtap="onAdjustOvenTemp" data-delta="5">+5</view>
+        <view class="mini-btn" bindtap="onAdjustOvenTemp" data-delta="{{currentStep.isChillSet ? 1 : 5}}">{{currentStep.isChillSet ? '+1' : '+5'}}</view>
       </view>
     </view>
     <slider
       min="{{currentStep.minTemp}}"
       max="{{currentStep.maxTemp}}"
-      step="5"
+      step="{{currentStep.isChillSet ? 1 : 5}}"
       value="{{ovenTemp}}"
       disabled="{{isBaking}}"
-      activeColor="#E07535"
+      activeColor="{{currentStep.isChillSet ? '#5697C7' : '#E07535'}}"
       backgroundColor="#EFE0CB"
       block-size="22"
       bindchange="onOvenTempChange"
@@ -202,10 +211,10 @@
     />
 
     <view class="control-row mt-16">
-      <text class="ctrl-label">⏰ 烘烤时间</text>
+      <text class="ctrl-label">{{currentStep.isChillSet ? '⏰ 冷藏定型时长' : currentStep.isFry ? '⏰ 油炸时间' : '⏰ 烘烤时间'}}</text>
       <view class="stepper-btns">
         <view class="mini-btn" bindtap="onAdjustOvenTime" data-delta="-1">-1</view>
-        <text class="ctrl-num">{{ovenTime}} 分钟</text>
+        <text class="ctrl-num">{{ovenTime}} {{currentStep.isChillSet ? '小时' : '分钟'}}</text>
         <view class="mini-btn" bindtap="onAdjustOvenTime" data-delta="1">+1</view>
       </view>
     </view>
@@ -215,7 +224,7 @@
       step="1"
       value="{{ovenTime}}"
       disabled="{{isBaking}}"
-      activeColor="#E07535"
+      activeColor="{{currentStep.isChillSet ? '#5697C7' : '#E07535'}}"
       backgroundColor="#EFE0CB"
       block-size="22"
       bindchange="onOvenTimeChange"
@@ -231,6 +240,16 @@
         <text>{{steamOn ? '已开启 💨' : '未开启'}}</text>
       </view>
     </view>
+
+    <view class="steam-row" wx:if="{{currentStep.needsWaterBath}}">
+      <view class="tool-info">
+        <text class="tool-title">♨️ 水浴烤盘注入温热水</text>
+        <text class="tool-sub">底部注入 2cm 温水，锁住嫩滑绵密不开裂</text>
+      </view>
+      <view class="steam-switch {{steamOn ? 'on' : ''}}" bindtap="onToggleSteam">
+        <text>{{steamOn ? '已注水 ♨️' : '未注水'}}</text>
+      </view>
+    </view>
   </view>
 
   <view class="bottom-cta">
@@ -238,7 +257,7 @@
       <text>{{nextBtnLabel}}</text>
     </view>
     <view wx:else class="btn-primary next-btn {{isBaking ? 'disabled' : ''}}" bindtap="onStartBakeOven">
-      <text>{{isBaking ? '🔥 正在炉中滋滋烘烤，请稍候...' : '🔥 关上炉门 · 开始烘烤'}}</text>
+      <text>{{isBaking ? (currentStep.isChillSet ? '❄️ 正在冷藏定型中，请稍候...' : currentStep.isFry ? '🍳 正在恒温油炸中，请稍候...' : '🔥 正在炉中滋滋烘烤，请稍候...') : (currentStep.isChillSet ? '❄️ 放进冷藏柜 · 开始定型' : currentStep.isFry ? '🍳 下锅恒温油炸' : '🔥 关上炉门 · 开始烘烤')}}</text>
     </view>
   </view>
 </view>

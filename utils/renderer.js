@@ -460,7 +460,7 @@ function drawBreadIcon(ctx, cx, cy, scale, breadId, options = {}) {
       ctx.stroke();
     }
     ctx.restore();
-  } else if (breadId === 'bagel') {
+  } else if (breadId === 'bagel' || breadId === 'wholewheat-cheese-bagel') {
     // 纽约原味贝果：油亮糖水红棕圆环 + 烘烤白芝麻
     const mainCol = crustTone('#F6E9D0', '#CC7328');
     const deepCol = crustTone('#D8C098', '#833C0E');
@@ -578,6 +578,306 @@ function drawBreadIcon(ctx, cx, cy, scale, breadId, options = {}) {
         ctx.fill();
       }
     });
+    ctx.restore();
+  } else if (breadId === 'basque-cheesecake') {
+    // 巴斯克烧芝士蛋糕：皱褶烘焙纸 + 乳酪厚体 + 焦糖虎皮黑顶
+    ctx.fillStyle = '#F3E7D1';
+    ctx.beginPath();
+    ctx.moveTo(-48, 22);
+    ctx.lineTo(-44, -22);
+    ctx.lineTo(-26, -30);
+    ctx.lineTo(0, -24);
+    ctx.lineTo(28, -30);
+    ctx.lineTo(44, -22);
+    ctx.lineTo(48, 22);
+    ctx.closePath();
+    ctx.fill();
+    const sideG = ctx.createLinearGradient(-38, 0, 38, 0);
+    sideG.addColorStop(0, crustTone('#F4E5BF', '#C78E45'));
+    sideG.addColorStop(0.5, crustTone('#FFF6DC', '#F2C679'));
+    sideG.addColorStop(1, crustTone('#E7D1A4', '#B57830'));
+    ctx.fillStyle = sideG;
+    roundRectPath(ctx, -38, -14, 76, 40, 12);
+    ctx.fill();
+    const topG = ctx.createRadialGradient(-8, -16, 4, 0, -14, 38);
+    topG.addColorStop(0, crustTone('#E2BA78', '#7A3512'));
+    topG.addColorStop(0.65, crustTone('#BA8A4A', '#4B1D08'));
+    topG.addColorStop(1, crustTone('#8A5C28', '#2C0F04'));
+    ctx.fillStyle = topG;
+    ctx.beginPath();
+    ctx.ellipse(0, -14, 38, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#3A1708';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+  } else if (breadId === 'japanese-cheesecake' || breadId === 'cotton-cake' || breadId === 'chiffon-cake') {
+    // 轻乳酪 / 古早棉花 / 戚风蛋糕：鹅黄嫩滑圆蛋糕体 + 琥珀浅金顶
+    const bodyG = ctx.createLinearGradient(-42, 0, 42, 0);
+    bodyG.addColorStop(0, crustTone('#F5E6B8', '#E7C878'));
+    bodyG.addColorStop(0.45, crustTone('#FFF8DC', '#FFF0B8'));
+    bodyG.addColorStop(1, crustTone('#EAD69E', '#D9B462'));
+    ctx.fillStyle = bodyG;
+    roundRectPath(ctx, -40, -12, 80, 40, 14);
+    ctx.fill();
+    ctx.strokeStyle = crustTone('#D8C085', '#B98A3C');
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    const domeG = ctx.createRadialGradient(-10, -18, 4, 0, -12, 42);
+    domeG.addColorStop(0, crustTone('#FFF3C6', '#F4C46A'));
+    domeG.addColorStop(0.7, crustTone('#F0D493', '#D99438'));
+    domeG.addColorStop(1, crustTone('#D9B66D', '#B06A1E'));
+    ctx.fillStyle = domeG;
+    ctx.beginPath();
+    ctx.ellipse(0, -12, 40, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    if (breadId === 'chiffon-cake') {
+      ctx.fillStyle = '#E5D5BE';
+      ctx.beginPath();
+      ctx.ellipse(0, -12, 11, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#B06A1E';
+      ctx.stroke();
+    }
+  } else if (breadId === 'tiramisu') {
+    // 意式提拉米苏：马斯卡彭乳酪 + 咖啡手指饼分层 + 丝绒可可粉顶
+    ctx.fillStyle = '#F7EFE0';
+    roundRectPath(ctx, -42, -14, 84, 42, 8);
+    ctx.fill();
+    ctx.fillStyle = '#5D3A22';
+    ctx.fillRect(-42, 4, 84, 8);
+    ctx.fillRect(-42, 18, 84, 6);
+    ctx.fillStyle = '#FFFDF7';
+    ctx.fillRect(-42, -8, 84, 12);
+    ctx.fillStyle = '#5A2E14';
+    roundRectPath(ctx, -43, -22, 86, 16, 7);
+    ctx.fill();
+    for (let i = 0; i < 18; i++) {
+      ctx.fillStyle = 'rgba(130, 74, 38, 0.45)';
+      ctx.beginPath();
+      ctx.arc(-34 + (i * 19) % 68, -17 + (i % 3) * 3, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (breadId === 'fudge-brownie') {
+    // 美式浓巧布朗尼：深可可方砖 + 裂纹脆皮
+    const bG = ctx.createLinearGradient(-42, -20, 42, 26);
+    bG.addColorStop(0, '#5A2D18');
+    bG.addColorStop(0.5, '#3E1C0E');
+    bG.addColorStop(1, '#261008');
+    ctx.fillStyle = bG;
+    roundRectPath(ctx, -42, -16, 84, 44, 10);
+    ctx.fill();
+    ctx.strokeStyle = '#1E0B04';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(182, 134, 104, 0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-26, -8); ctx.lineTo(-4, -2); ctx.lineTo(14, -10);
+    ctx.moveTo(-18, 8); ctx.lineTo(6, 4); ctx.lineTo(28, 12);
+    ctx.stroke();
+  } else if (breadId === 'german-pretzel') {
+    // 德国布雷兹碱水结：深枣红双扭环 + 洁白粗海盐粒
+    const col = crustTone('#EBD8B7', '#6E2F10');
+    const hi = crustTone('#FFF6E3', '#A65222');
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 13;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-28, 22);
+    ctx.bezierCurveTo(-56, -8, -32, -34, 0, -24);
+    ctx.bezierCurveTo(32, -34, 56, -8, 28, 22);
+    ctx.bezierCurveTo(8, 34, -8, 34, -28, 22);
+    ctx.stroke();
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(-28, 12);
+    ctx.quadraticCurveTo(0, -10, 28, 12);
+    ctx.moveTo(-22, -16);
+    ctx.quadraticCurveTo(0, 6, 22, -16);
+    ctx.stroke();
+    ctx.strokeStyle = hi;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(0, -18, 22, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.stroke();
+    if (showToppings) {
+      ctx.fillStyle = '#FFFFFF';
+      [[-24, -14], [-6, -24], [14, -22], [28, -8], [0, 6], [-18, 18]].forEach(([sx, sy]) => {
+        ctx.fillRect(sx - 2, sy - 2, 4, 4);
+      });
+    }
+  } else if (breadId === 'pistachio-donut') {
+    // 开心果奶油多拿滋：蓬松白糖边金黄胖圆 + 爆浆翠绿开心果奶油
+    const dG = ctx.createRadialGradient(-10, -12, 6, 0, 4, 48);
+    dG.addColorStop(0, crustTone('#FFF5DC', '#F5C16A'));
+    dG.addColorStop(0.62, crustTone('#ECD6AA', '#D68934'));
+    dG.addColorStop(1, crustTone('#CCA974', '#985016'));
+    ctx.fillStyle = dG;
+    ctx.beginPath();
+    ctx.ellipse(0, 6, 46, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 250, 238, 0.78)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(0, 6, 44, 10, 0, 0.1, Math.PI - 0.1);
+    ctx.stroke();
+    // 爆浆开心果奶油花
+    ctx.fillStyle = '#8FB969';
+    ctx.beginPath();
+    ctx.arc(0, -14, 15, 0, Math.PI * 2);
+    ctx.arc(-10, -8, 10, 0, Math.PI * 2);
+    ctx.arc(10, -8, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#4B7432';
+    [[-6, -15], [4, -18], [9, -10], [-2, -9]].forEach(([px, py]) => {
+      ctx.fillRect(px, py, 3.5, 2.5);
+    });
+  } else if (breadId === 'neapolitan-pizza') {
+    // 意式玛格丽特披萨：豹纹蓬松边 + 红番茄酱 + 马苏里拉 + 罗勒叶
+    ctx.fillStyle = crustTone('#F3E4C6', '#D4914A');
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 52, 34, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = crustTone('#D2BA94', '#8A4718');
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#C93824';
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 41, 25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFF9E8';
+    [[-18, -2, 10, 7], [14, -4, 11, 7], [-4, 12, 11, 6], [18, 11, 8, 5]].forEach(([mx, my, rx, ry]) => {
+      ctx.beginPath();
+      ctx.ellipse(mx, my, rx, ry, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.fillStyle = '#3E8A3A';
+    [[-8, -6], [6, 4], [20, 2]].forEach(([bx, by]) => {
+      ctx.beginPath();
+      ctx.ellipse(bx, by, 7, 3.5, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  } else if (breadId === 'matcha-shio-pan') {
+    // 宇治抹茶海盐卷
+    const mCol = crustTone('#C9D9A7', '#7A994E');
+    const mDeep = crustTone('#9AB074', '#4B632B');
+    const mHi = crustTone('#E5F0CB', '#A4BF74');
+    [-1, 1].forEach((dir) => {
+      ctx.save();
+      ctx.scale(dir, 1);
+      ctx.fillStyle = mCol;
+      ctx.beginPath();
+      ctx.ellipse(30, 8, 22, 15, 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = mDeep;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    });
+    const mg = ctx.createRadialGradient(-8, -12, 4, 0, 4, 34);
+    mg.addColorStop(0, mHi);
+    mg.addColorStop(0.6, mCol);
+    mg.addColorStop(1, mDeep);
+    ctx.fillStyle = mg;
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 28, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = mDeep;
+    ctx.stroke();
+    if (showToppings) {
+      ctx.fillStyle = '#FFFFFF';
+      [[-8, -10], [4, -13], [12, -4]].forEach(([sx, sy]) => ctx.fillRect(sx, sy, 3.5, 3.5));
+    }
+  } else if (breadId === 'rotiboy-coffee' || breadId === 'red-bean-anpan' || breadId === 'custard-cream-pan' || breadId === 'ham-cheese-bun') {
+    // 咖啡烤包 / 日式红豆包 / 卡仕达包 / 火腿芝士包
+    const isCoffee = breadId === 'rotiboy-coffee';
+    const mainCol = isCoffee ? crustTone('#D9B996', '#945224') : crustTone('#F8EBD2', '#D98C3E');
+    const deepCol = isCoffee ? crustTone('#A8815B', '#58290C') : crustTone('#D8BC8E', '#8F4C16');
+    const hiCol = isCoffee ? crustTone('#EED6B8', '#C67B42') : crustTone('#FFF9EC', '#F8CC74');
+    const bG = ctx.createRadialGradient(-12, -16, 6, 0, 2, 50);
+    bG.addColorStop(0, hiCol);
+    bG.addColorStop(0.62, mainCol);
+    bG.addColorStop(1, deepCol);
+    ctx.fillStyle = bG;
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 48, 32, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    if (isCoffee) {
+      ctx.strokeStyle = 'rgba(255, 224, 184, 0.45)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let a = 0; a < Math.PI * 4; a += 0.16) {
+        const r = (a / (Math.PI * 4)) * 34;
+        const px = Math.cos(a) * r;
+        const py = 2 + Math.sin(a) * r * 0.62;
+        if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    } else if (breadId === 'red-bean-anpan') {
+      ctx.fillStyle = '#2B221D';
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.ellipse(Math.cos(a) * 8, 2 + Math.sin(a) * 5, 2.2, 1.3, a, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (breadId === 'custard-cream-pan') {
+      ctx.strokeStyle = deepCol;
+      ctx.lineWidth = 2.2;
+      [-18, 0, 18].forEach((ox) => {
+        ctx.beginPath();
+        ctx.moveTo(ox, 12);
+        ctx.lineTo(ox + ox * 0.15, 32);
+        ctx.stroke();
+      });
+    } else if (breadId === 'ham-cheese-bun') {
+      ctx.fillStyle = '#F6B93B';
+      roundRectPath(ctx, -30, -10, 60, 22, 8);
+      ctx.fill();
+      ctx.fillStyle = '#E06D6D';
+      [[-14, -2], [8, 2], [-2, 6], [16, -4]].forEach(([hx, hy]) => ctx.fillRect(hx, hy, 8, 5));
+    }
+  } else if (breadId === 'vienna-cream' || breadId === 'nut-energy-stick') {
+    // 维也纳奶油条 / 全麦坚果能量棒
+    const isNut = breadId === 'nut-energy-stick';
+    const mainCol = isNut ? crustTone('#D9C09B', '#9D6231') : crustTone('#F6E8CC', '#D6893A');
+    const deepCol = isNut ? crustTone('#A88C67', '#5E3414') : crustTone('#D6BC92', '#8B4916');
+    const hiCol = isNut ? crustTone('#EFE0C4', '#C68C52') : crustTone('#FFF9EC', '#F6C770');
+    ctx.save();
+    ctx.rotate(-0.14);
+    const bg = ctx.createLinearGradient(0, -16, 0, 18);
+    bg.addColorStop(0, hiCol);
+    bg.addColorStop(0.55, mainCol);
+    bg.addColorStop(1, deepCol);
+    ctx.fillStyle = bg;
+    roundRectPath(ctx, -56, -15, 112, 30, 15);
+    ctx.fill();
+    ctx.strokeStyle = deepCol;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    if (!isNut) {
+      ctx.fillStyle = '#FFFDF5';
+      roundRectPath(ctx, -44, -4, 88, 7, 3.5);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = '#6B3E26';
+      [[-32, -3], [-10, 4], [12, -5], [32, 3]].forEach(([nx, ny]) => {
+        ctx.beginPath();
+        ctx.arc(nx, ny, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.fillStyle = '#9E2A3A';
+      [[-20, 4], [4, 2], [22, -3]].forEach(([cx2, cy2]) => {
+        ctx.beginPath();
+        ctx.arc(cx2, cy2, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
     ctx.restore();
   } else {
     // 脆皮乡村欧包 (country-boule)：自然石炉烤色 + 真实面粉雾 + 霸气焦脆割包耳朵 + 表皮气泡
@@ -1017,6 +1317,10 @@ function drawBakeStage(ctx, w, h, bread, step, state, t) {
     drawMixStage(ctx, w, h, cx, cy, step, state, t);
   } else if (step.type === 'knead') {
     drawKneadStage(ctx, w, h, cx, cy, step, state, t);
+  } else if (step.type === 'whip') {
+    drawWhipStage(ctx, w, h, cx, cy, step, state, t);
+  } else if (step.type === 'fold') {
+    drawFoldStage(ctx, w, h, cx, cy, bread, step, state, t);
   } else if (step.type === 'ferment') {
     drawFermentStage(ctx, w, h, cx, cy, bread, step, state, t);
   } else if (step.type === 'roll') {
@@ -1284,6 +1588,45 @@ function drawRealisticBowlIngredient(ctx, ing, idx, bowlR, stir, t) {
       roundRectPath(ctx, -c.s / 2 + 2, -c.s / 2 + 2, c.s * 0.45, c.s * 0.25, 1.5);
       ctx.fill();
       ctx.restore();
+    });
+  } else if (ing.id === 'matcha' || ing.id === 'cocoa') {
+    const isMatcha = ing.id === 'matcha';
+    const ox = -bowlR * 0.14;
+    const oy = -bowlR * 0.12;
+    const r = bowlR * 0.34;
+    const g = ctx.createRadialGradient(ox - 5, oy - 5, 2, ox, oy, r);
+    g.addColorStop(0, isMatcha ? '#88B44E' : '#70422B');
+    g.addColorStop(0.7, isMatcha ? '#5D882E' : '#4A2616');
+    g.addColorStop(1, 'rgba(60, 40, 20, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(ox, oy, r, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (ing.id === 'creamcheese' || ing.id === 'cream') {
+    const ox = bowlR * 0.08;
+    const oy = bowlR * 0.04;
+    const r = bowlR * 0.44;
+    const g = ctx.createRadialGradient(ox - 8, oy - 8, 4, ox, oy, r);
+    g.addColorStop(0, '#FFFFFF');
+    g.addColorStop(0.68, '#FAF3E5');
+    g.addColorStop(1, 'rgba(232, 220, 198, 0.35)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(ox, oy, r, r * 0.82, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (ing.id === 'oil' || ing.id === 'coffee') {
+    const isOil = ing.id === 'oil';
+    const r = bowlR * 0.68;
+    ctx.fillStyle = isOil ? 'rgba(244, 204, 72, 0.56)' : 'rgba(62, 32, 16, 0.65)';
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0.1 * Math.PI, 1.05 * Math.PI);
+    ctx.closePath();
+    ctx.fill();
+  } else if (ing.id === 'chocolate') {
+    [[-16, 10], [18, 16], [2, -12], [-22, -8]].forEach(([ox, oy]) => {
+      ctx.fillStyle = '#3B1D0E';
+      roundRectPath(ctx, ox - 7, oy - 5, 14, 10, 2.5);
+      ctx.fill();
     });
   } else if (ing.id === 'egg') {
     // 真实磕入的新鲜鸡蛋：半透明光泽蛋清 + 饱满琥珀金蛋黄 + 柔光窗影反光
@@ -1987,6 +2330,158 @@ function drawSteppedRawDoughRoll(ctx, cy, prog, rollAngle, options = {}) {
   }
 }
 
+/**
+ * 蛋糕专属步骤：不锈钢打蛋盆高速打发蛋白霜（大弯钩/小尖角/全蛋亮面）
+ */
+function drawWhipStage(ctx, w, h, cx, cy, step, state, t) {
+  drawBakeryTable(ctx, w, h, false);
+  const bowlR = Math.min(w, h) * 0.39;
+  const prog = Math.max(0, state.progress || 0);
+  const norm = Math.min(1, prog / 100);
+  const over = step.overLimit && prog > step.overLimit;
+  const isBrownie = step.mode === 'egg-sugar-ribbon';
+
+  ctx.fillStyle = 'rgba(92, 58, 28, 0.22)';
+  ctx.beginPath();
+  ctx.arc(cx + 4, cy + 8, bowlR + 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  const steelRim = ctx.createLinearGradient(cx - bowlR, cy - bowlR, cx + bowlR, cy + bowlR);
+  steelRim.addColorStop(0, '#F5F7FA');
+  steelRim.addColorStop(0.5, '#CFD7DF');
+  steelRim.addColorStop(1, '#9BA5B0');
+  ctx.fillStyle = steelRim;
+  ctx.beginPath();
+  ctx.arc(cx, cy, bowlR, 0, Math.PI * 2);
+  ctx.fill();
+
+  const innerR = bowlR * 0.87;
+  const innerG = ctx.createRadialGradient(cx, cy, innerR * 0.15, cx, cy, innerR);
+  if (isBrownie) {
+    innerG.addColorStop(0, lerpColor('#542A16', '#7A4224', norm));
+    innerG.addColorStop(1, '#33170A');
+  } else if (over) {
+    innerG.addColorStop(0, '#F4F1EA');
+    innerG.addColorStop(1, '#DCD6CA');
+  } else {
+    innerG.addColorStop(0, '#FFFFFF');
+    innerG.addColorStop(0.7, lerpColor('#F8F2DF', '#FFFFFF', norm));
+    innerG.addColorStop(1, lerpColor('#E9DFC5', '#EAE6DE', norm));
+  }
+  ctx.fillStyle = innerG;
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(state.stirAngle || t * 0.8);
+  const swirls = isBrownie ? 5 : Math.max(2, Math.round(norm * 7));
+  ctx.strokeStyle = isBrownie ? 'rgba(182, 122, 82, 0.45)' : over ? 'rgba(190, 184, 174, 0.7)' : 'rgba(218, 212, 200, 0.65)';
+  ctx.lineWidth = over ? 4 : 2.6;
+  ctx.lineCap = 'round';
+  for (let s = 0; s < swirls; s++) {
+    const a = (s / swirls) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, innerR * (0.28 + (s % 3) * 0.18), a, a + 1.25);
+    ctx.stroke();
+  }
+  if (over && !isBrownie) {
+    for (let i = 0; i < 18; i++) {
+      const a = seededRand(i * 4.7) * Math.PI * 2;
+      const d = seededRand(i * 3.1) * innerR * 0.65;
+      ctx.fillStyle = 'rgba(225, 220, 210, 0.85)';
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * d, Math.sin(a) * d, 4 + seededRand(i) * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+
+  const wx = state.pointer ? state.pointer.x : cx + Math.cos(t * 5) * 28;
+  const wy = state.pointer ? state.pointer.y : cy + Math.sin(t * 5) * 24;
+  ctx.save();
+  ctx.translate(wx, wy);
+  ctx.rotate(t * 8);
+  ctx.strokeStyle = '#7E8894';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 4; i++) {
+    ctx.rotate(Math.PI / 4);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 18, 6, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#E58E44';
+  ctx.beginPath();
+  ctx.arc(0, 0, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * 蛋糕专属步骤：J 字轻柔翻拌蛋白霜与蛋黄糊（太快会消泡！）
+ */
+function drawFoldStage(ctx, w, h, cx, cy, bread, step, state, t) {
+  drawBakeryTable(ctx, w, h, false);
+  const bowlR = Math.min(w, h) * 0.39;
+  const prog = Math.min(100, state.progress || 0) / 100;
+  const isChoc = bread.id === 'fudge-brownie';
+
+  ctx.fillStyle = 'rgba(92, 58, 28, 0.2)';
+  ctx.beginPath();
+  ctx.arc(cx + 4, cy + 8, bowlR + 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#FFFDF8';
+  ctx.strokeStyle = '#D9C2A6';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(cx, cy, bowlR, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  const innerR = bowlR * 0.86;
+  const baseCol = isChoc ? '#4B2412' : '#F6D988';
+  const foamCol = isChoc ? '#FAF1DF' : '#FFFFFF';
+  const mergedCol = isChoc ? '#572C16' : '#FDF1C8';
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+  ctx.clip();
+
+  ctx.fillStyle = lerpColor(baseCol, mergedCol, prog);
+  ctx.fillRect(cx - innerR, cy - innerR, innerR * 2, innerR * 2);
+
+  if (prog < 0.92) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(state.stirAngle || 0);
+    ctx.globalAlpha = 1 - prog * 0.88;
+    ctx.fillStyle = foamCol;
+    for (let i = 0; i < 4; i++) {
+      const a = i * 1.55;
+      ctx.beginPath();
+      ctx.ellipse(Math.cos(a) * innerR * 0.36, Math.sin(a) * innerR * 0.36, innerR * 0.38, innerR * 0.24, a, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+
+  if (prog < 0.86) {
+    ctx.strokeStyle = 'rgba(196, 108, 42, 0.52)';
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.moveTo(cx + 12, cy - 42);
+    ctx.lineTo(cx + 12, cy + 26);
+    ctx.arc(cx - 10, cy + 26, 22, 0, Math.PI * 0.9);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+
 function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
   drawBakeryTable(ctx, w, h, true);
   drawFlourDustPatch(ctx, cx, cy, 114, 84, 41, 0.48);
@@ -2440,6 +2935,147 @@ function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
       ctx.textAlign = 'center';
       ctx.fillText('← 左右来回轻搓拉长法棍坯 →', 0, 68);
     }
+  } else if (step.mode === 'batter-pour') {
+    ctx.fillStyle = 'rgba(95, 56, 26, 0.22)';
+    ctx.beginPath();
+    ctx.arc(3, 6, 70, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#3E3632';
+    ctx.beginPath();
+    ctx.arc(0, 0, 68, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (state.coreAdded) {
+      ctx.fillStyle = '#FAF2E1';
+      ctx.strokeStyle = '#DFCEB2';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        const rr = 64 + Math.sin(a * 12) * 5;
+        const px = Math.cos(a) * rr;
+        const py = Math.sin(a) * rr;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      if (prog > 0.04) {
+        const r = lerp(22, 56, prog);
+        const cg = ctx.createRadialGradient(-10, -10, 4, 0, 0, r);
+        cg.addColorStop(0, '#FFFDF7');
+        cg.addColorStop(0.7, '#F9EED2');
+        cg.addColorStop(1, '#E6D4AA');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (prog < 0.85) {
+        ctx.fillStyle = '#B05B20';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('↓ 滑动过筛倒入巴斯克芝士糊并震泡 ↓', 0, 86);
+      }
+    } else {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('先点下方铺上揉皱烘焙油纸 ↓', 0, 86);
+    }
+  } else if (step.mode === 'tiramisu-dip') {
+    ctx.fillStyle = 'rgba(95, 56, 26, 0.16)';
+    roundRectPath(ctx, -90, -56, 184, 120, 14);
+    ctx.fill();
+
+    ctx.fillStyle = '#FFFDF9';
+    ctx.strokeStyle = '#C9BBA8';
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, -92, -60, 184, 120, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    const soggy = (state.progress || 0) > 102;
+    const count = Math.min(6, Math.floor(prog * 7));
+    for (let i = 0; i < count; i++) {
+      const bx = -72 + i * 28;
+      ctx.fillStyle = soggy ? '#4A2814' : '#B98249';
+      roundRectPath(ctx, bx - 10, -44, 20, 88, 9);
+      ctx.fill();
+    }
+
+    if (prog > 0.45) {
+      const mAlpha = Math.min(0.92, (prog - 0.45) * 1.9);
+      ctx.fillStyle = soggy ? `rgba(196, 166, 134, ${mAlpha})` : `rgba(255, 250, 238, ${mAlpha})`;
+      roundRectPath(ctx, -84, -52, 168, 104, 10);
+      ctx.fill();
+    }
+    if (prog < 0.85) {
+      ctx.fillStyle = '#8F4D22';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('👆 轻滑秒蘸浓缩咖啡并铺平（别泡过头！）', 0, 82);
+    }
+  } else if (step.mode === 'pretzel-twist') {
+    ctx.strokeStyle = '#DFC69E';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.arc(0, 12, 48, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+    ctx.strokeStyle = '#FBF2E0';
+    ctx.lineWidth = 17;
+    ctx.stroke();
+
+    if (prog > 0.15) {
+      ctx.strokeStyle = '#DFC69E';
+      ctx.lineWidth = 13;
+      ctx.beginPath();
+      ctx.moveTo(-42, 34);
+      ctx.bezierCurveTo(-70, -18, -22, -62, lerp(-20, 28, prog), lerp(-22, 10, prog));
+      ctx.moveTo(42, 34);
+      ctx.bezierCurveTo(70, -18, 22, -62, lerp(20, -28, prog), lerp(-22, 10, prog));
+      ctx.stroke();
+      ctx.strokeStyle = '#FBF2E0';
+      ctx.lineWidth = 9;
+      ctx.stroke();
+    }
+    if (prog < 0.85) {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('∞ 交叉拧两圈贴合打成巴伐利亚碱水结 ∞', 0, 84);
+    }
+  } else if (step.mode === 'pizza-stretch') {
+    const outerR = lerp(46, 78, prog);
+    ctx.fillStyle = 'rgba(105, 64, 28, 0.16)';
+    ctx.beginPath();
+    ctx.arc(3, 5, outerR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#F9EED7';
+    ctx.strokeStyle = '#D5BC94';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, outerR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#EFE1C4';
+    ctx.beginPath();
+    ctx.arc(0, 0, outerR * 0.76, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (prog < 0.85) {
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↻ 绕圈手拍推开薄底，留出蓬松外圈气鼓边 ↻', 0, 92);
+    }
   } else {
     // 乡村欧包掌心滚圆：带真实随手转动的褶皱与表皮张力拉紧效果
     const r = lerp(66, 58, prog);
@@ -2650,6 +3286,103 @@ function drawToppingStage(ctx, w, h, cx, cy, bread, step, state, t) {
       ctx.restore();
     });
     ctx.restore();
+  } else if (step.mode === 'lye-bath') {
+    const dipped = !!state.boiled;
+    ctx.fillStyle = '#C9D6DE';
+    ctx.beginPath();
+    ctx.arc(cx, cy + 4, 86, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = dipped ? '#DDEBF2' : '#EBF4F8';
+    ctx.beginPath();
+    ctx.arc(cx, cy + 4, 78, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, cy + 4);
+    ctx.strokeStyle = dipped ? '#D9A75A' : '#F3E5CA';
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 8, 44, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    ctx.moveTo(-38, 28);
+    ctx.bezierCurveTo(-64, -18, -18, -56, 26, 8);
+    ctx.moveTo(38, 28);
+    ctx.bezierCurveTo(64, -18, 18, -56, -26, 8);
+    ctx.stroke();
+    ctx.restore();
+
+    (state.saltPoints || []).forEach((pt) => {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#BAC8D2';
+      ctx.lineWidth = 1;
+      roundRectPath(ctx, pt.x - 3.5, pt.y - 3.5, 7, 7, 1.5);
+      ctx.fill();
+      ctx.stroke();
+    });
+  } else if (step.mode === 'coffee-pipe' || step.mode === 'pizza-top' || step.mode === 'cocoa-dust') {
+    const isPizza = step.mode === 'pizza-top';
+    const isCocoa = step.mode === 'cocoa-dust';
+    ctx.save();
+    ctx.translate(cx, cy + 4);
+    if (isCocoa) {
+      ctx.fillStyle = '#FFF9EC';
+      ctx.strokeStyle = '#D5C3AA';
+      ctx.lineWidth = 3;
+      roundRectPath(ctx, -86, -56, 172, 112, 14);
+      ctx.fill();
+      ctx.stroke();
+    } else if (isPizza) {
+      ctx.fillStyle = '#F7EAD2';
+      ctx.strokeStyle = '#D5BC94';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 76, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      const dg = ctx.createRadialGradient(-14, -14, 6, 0, 0, 68);
+      dg.addColorStop(0, '#FFFDF7');
+      dg.addColorStop(1, '#DFC79E');
+      ctx.fillStyle = dg;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 68, 52, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    (state.brushStrokes || []).forEach((pt, idx) => {
+      if (isPizza) {
+        ctx.fillStyle = 'rgba(204, 52, 34, 0.58)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 17, 0, Math.PI * 2);
+        ctx.fill();
+        if (idx % 3 === 0) {
+          ctx.fillStyle = '#FFFDF5';
+          ctx.beginPath();
+          ctx.arc(pt.x + 5, pt.y - 3, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (idx % 5 === 0) {
+          ctx.fillStyle = '#4B823B';
+          ctx.beginPath();
+          ctx.ellipse(pt.x - 4, pt.y + 4, 6, 3.2, 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (isCocoa) {
+        ctx.fillStyle = 'rgba(84, 42, 22, 0.42)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 18, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(138, 86, 46, 0.72)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
   } else if (step.mode === 'egg-wash') {
     const prog = Math.min(120, state.progress || 0);
     drawBreadIcon(ctx, cx, cy + 4, 1.36, bread.id === 'pineapple-bun' ? 'pineapple-bun' : 'croissant', {
@@ -2830,10 +3563,13 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
   ctx.fillStyle = '#573620';
   ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'center';
+  const unit = step.isChillSet ? '小时' : '分钟';
+  const modePrefix = step.isChillSet ? '❄️ 冷藏定型' : step.isFry ? '🍳 恒温油炸' : '🔥 炉内烘烤';
+  const extraTag = state.steamOn ? (step.needsWaterBath ? ' · ♨️水浴开启' : ' · 💨蒸汽开启') : '';
   ctx.fillText(
     baking
-      ? `🔥 炉内烘烤 ${temp}°C · ${Math.round(bakeProgress * time)}/${time} 分钟`
-      : `预设 ${temp}°C · ${time} 分钟${state.steamOn ? ' · 💨蒸汽开启' : ''}`,
+      ? `${modePrefix} ${temp}°C · ${Math.round(bakeProgress * time)}/${time} ${unit}`
+      : `预设 ${temp}°C · ${time} ${unit}${extraTag}`,
     cx + 6,
     oy + 29
   );
@@ -2884,8 +3620,17 @@ function drawOvenStage(ctx, w, h, cx, cy, bread, step, state, t) {
   });
 
   if (baking && state.steamOn) {
-    ctx.fillStyle = `rgba(255, 255, 255, ${0.18 + 0.07 * Math.sin(t * 3.8)})`;
-    roundRectPath(ctx, winX + 4, winY + 4, winW - 8, winH - 8, 10);
+    ctx.fillStyle = step.needsWaterBath
+      ? 'rgba(165, 218, 248, 0.35)'
+      : `rgba(255, 255, 255, ${0.18 + 0.07 * Math.sin(t * 3.8)})`;
+    roundRectPath(
+      ctx,
+      winX + 4,
+      step.needsWaterBath ? winY + winH - 36 : winY + 4,
+      winW - 8,
+      step.needsWaterBath ? 30 : winH - 8,
+      10
+    );
     ctx.fill();
   }
 

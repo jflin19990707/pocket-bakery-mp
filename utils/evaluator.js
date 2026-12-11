@@ -174,29 +174,126 @@ function evaluateBake(bread, metrics) {
       totalScore += score;
     }
 
+    if (step.type === 'whip') {
+      const val = m.progress || 0;
+      let score = 100;
+      let status = 'perfect';
+      let note = step.mode === 'soft-peak'
+        ? '蛋白霜打至细腻丝滑的大弯钩，完美适合水浴慢烤！'
+        : step.mode === 'stiff-peak'
+          ? '蛋白霜打至挺立短小尖角，支撑力满分！'
+          : '全蛋与砂糖充分搅打乳化，烤出薄脆亮面糖壳预定！';
+
+      if (val < step.idealMin) {
+        score = Math.max(28, Math.round(70 - (step.idealMin - val)));
+        status = 'fail';
+        note = `打发仅达到 ${Math.round(val)}%（目标 ${step.idealMin}%–${step.idealMax}%），气泡支撑力不足！`;
+        fatalIssues.push({
+          priority: 86,
+          failureId: 'meringue_deflated',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (step.overLimit && val > step.overLimit) {
+        score = 34;
+        status = 'fail';
+        note = `打发过度（${Math.round(val)}%），蛋白霜结块呈粗糙棉絮状！`;
+        fatalIssues.push({
+          priority: 87,
+          failureId: 'meringue_overwhipped',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (val > step.idealMax) {
+        score = 84;
+        status = 'warn';
+        note = `略微偏硬了一点点（${Math.round(val)}%），还在安全区间边缘。`;
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
+    if (step.type === 'fold') {
+      const val = m.progress || 0;
+      const roughRatio = m.roughRatio || 0;
+      let score = 100;
+      let status = 'perfect';
+      let note = 'J 字轻柔翻拌均匀，完整保留了蓬松气泡！';
+
+      if (roughRatio > 0.42) {
+        score = 32;
+        status = 'fail';
+        note = '翻拌速度太快太猛，把辛苦打发的细腻蛋白霜搅消泡啦！';
+        fatalIssues.push({
+          priority: 88,
+          failureId: 'meringue_deflated',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      } else if (val < step.idealMin) {
+        score = Math.max(40, Math.round(val));
+        status = 'fail';
+        note = `翻拌仅完成 ${Math.round(val)}%，蛋白块与面糊还没拌匀！`;
+        fatalIssues.push({
+          priority: 72,
+          failureId: 'under_mixed',
+          reason: note,
+          stageName: step.shortTitle
+        });
+      }
+      stageReports.push({ id: step.id, name: step.shortTitle, score, status, note });
+      totalScore += score;
+    }
+
     if (step.type === 'shape') {
       const val = m.progress || 0;
       const coreAdded = step.needsCore ? !!m.coreAdded : true;
       let score = 100;
       let status = 'perfect';
-      let note = '手法利落收口紧实，面团轮廓圆润可爱！';
+      let note = '手法利落收口紧实，造型圆润漂亮！';
 
-      if (step.needsCore && !coreAdded) {
+      if (step.mode === 'tiramisu-dip') {
+        if (val > 102) {
+          score = 32;
+          status = 'fail';
+          note = '手指饼干在浓缩咖啡里泡太久啦，吸透液体直接软烂成咖啡泥！';
+          fatalIssues.push({
+            priority: 90,
+            failureId: 'soggy_tiramisu',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else if (val < 68) {
+          score = 45;
+          status = 'fail';
+          note = '手指饼干几乎没蘸到咖啡液，切开干巴巴没咖啡酒香！';
+          fatalIssues.push({
+            priority: 70,
+            failureId: 'poor_shaping',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else {
+          note = '手指饼干秒蘸浓缩咖啡恰到好处，双层马斯卡彭铺得平整丝滑！';
+        }
+      } else if (step.needsCore && !coreAdded) {
         score = 52;
         status = 'fail';
         note = step.mode === 'pineapple-crust'
-          ? '忘记盖上金黄菠萝酥皮啦，烤成了普通小餐包！'
-          : '海盐卷忘记包入核心黄油条，少了灵魂风味与造型支撑。';
+          ? '忘记盖上金黄菠萝酥皮/卡仕达馅啦！'
+          : step.mode === 'batter-pour'
+            ? '忘了垫揉皱油纸，烤完直接粘死在模具上啦！'
+            : '忘记放入核心内馅/黄油，少了这道甜点的灵魂风味！';
         fatalIssues.push({
           priority: 68,
           failureId: 'poor_shaping',
           reason: note,
           stageName: step.shortTitle
         });
-      } else if (val < 78) {
+      } else if (val < 74) {
         score = Math.max(38, Math.round(val));
         status = 'fail';
-        note = `整形仅完成 ${Math.round(val)}%，收口松散，入炉膨胀后会散开变形。`;
+        note = `整形仅完成 ${Math.round(val)}%，收口松散，入炉膨胀后会变形。`;
         fatalIssues.push({
           priority: 72,
           failureId: 'poor_shaping',
@@ -235,14 +332,46 @@ function evaluateBake(bread, metrics) {
         } else {
           note = `轻喷水雾并撒上 ${count} 粒海盐，咸香提味刚刚好！`;
         }
-      } else if (step.mode === 'egg-wash' || step.mode === 'cinnamon-spread') {
+      } else if (step.mode === 'lye-bath') {
+        const boiled = !!m.boiled;
+        const count = m.saltCount || 0;
+        if (!boiled) {
+          score = 34;
+          status = 'fail';
+          note = '忘记把冻硬的碱水结浸入 4% 冰碱水啦！没碱水反应烤不出枣红亮皮和碱香味。';
+          fatalIssues.push({
+            priority: 91,
+            failureId: 'lye_skipped_pale',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else if (count >= step.tooManyCount) {
+          score = 42;
+          status = 'fail';
+          note = `粗岩盐撒了足足 ${count} 粒，咸度爆表直接变盐巴刺客！`;
+          fatalIssues.push({
+            priority: 76,
+            failureId: 'too_much_topping',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        } else {
+          note = `4% 冰碱水浸泡到位并点缀 ${count} 粒粗岩盐，枣红亮皮预定！`;
+        }
+      } else if (step.mode === 'egg-wash' || step.mode === 'cinnamon-spread' || step.mode === 'coffee-pipe' || step.mode === 'pizza-top' || step.mode === 'cocoa-dust') {
         const val = m.progress || 0;
         if (val > step.overLimit) {
           score = 40;
           status = 'fail';
           note = step.mode === 'egg-wash'
-            ? '蛋液刷得太厚积在缝隙里，烘烤时把酥层粘住且局部发焦！'
-            : '肉桂红糖堆得太厚啦，甜度爆表且底部糖浆焦糊！';
+            ? '蛋液刷得太厚积在缝隙里，烘烤时粘住层次且局部发焦！'
+            : step.mode === 'coffee-pipe'
+              ? '咖啡酱挤得太多流满整个烤盘烤焦粘底啦！'
+              : step.mode === 'pizza-top'
+                ? '番茄酱和芝士堆太厚出水把披萨底泡烂啦！'
+                : step.mode === 'cocoa-dust'
+                  ? '可可粉堆得像煤山一样厚，一口下去直接呛咳！'
+                  : '肉桂红糖堆得太厚啦，甜度爆表且底部糖浆焦糊！';
           fatalIssues.push({
             priority: 76,
             failureId: 'too_much_topping',
@@ -252,9 +381,7 @@ function evaluateBake(bread, metrics) {
         } else if (val < step.idealMin) {
           score = 78;
           status = 'warn';
-          note = step.mode === 'egg-wash'
-            ? '蛋液刷得不够均匀，表皮光泽稍显斑驳。'
-            : '肉桂红糖抹得偏少，螺旋香甜感略有不足。';
+          note = '表面铺抹/涂刷略偏少，风味与色泽稍显清淡。';
         }
       } else if (step.mode === 'bagel-boil') {
         const boiled = !!m.boiled;
@@ -333,7 +460,11 @@ function evaluateBake(bread, metrics) {
       const steamOn = !!m.steamOn;
       let score = 100;
       let status = 'perfect';
-      let note = `${temp}°C 烘烤 ${time} 分钟${step.needsSteam ? '（含蒸汽）' : ''}，上色金黄酥香完美出炉！`;
+      let note = step.isChillSet
+        ? `${temp}°C 恒温冷藏 ${time} 小时，马斯卡彭丝绒凝固定型完美！`
+        : step.isFry
+          ? `${temp}°C 恒温油炸 ${time} 分钟，炸出金黄酥松与漂亮白腰线！`
+          : `${temp}°C 烘烤 ${time} 分钟${step.needsSteam ? '（含蒸汽）' : ''}${step.needsWaterBath ? '（水浴慢烤）' : ''}，完美出炉！`;
 
       const tempTooHigh = temp > step.idealTempMax;
       const tempWayTooHigh = temp > step.idealTempMax + 15;
@@ -341,12 +472,35 @@ function evaluateBake(bread, metrics) {
       const timeTooLong = time > step.idealTimeMax;
       const timeTooShort = time < step.idealTimeMin;
 
-      // 计算综合热负荷偏差
       const idealMidTemp = (step.idealTempMin + step.idealTempMax) / 2;
       const idealMidTime = (step.idealTimeMin + step.idealTimeMax) / 2;
-      const heatRatio = (temp / idealMidTemp) * (time / idealMidTime);
+      const heatRatio = (temp / Math.max(1, idealMidTemp)) * (time / Math.max(1, idealMidTime));
 
-      if (tempWayTooHigh && timeTooShort) {
+      if (step.isChillSet) {
+        if (temp > step.idealTempMax + 2 || time < step.idealTimeMin) {
+          score = 36;
+          status = 'fail';
+          note = `${temp}°C 仅冷藏 ${time} 小时（推荐 ${step.idealTempMin}–${step.idealTempMax}°C / ${step.idealTimeMin}–${step.idealTimeMax} 小时），马斯卡彭还没凝固定型，切开直接塌成糊！`;
+          fatalIssues.push({
+            priority: 96,
+            failureId: 'soggy_tiramisu',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        }
+      } else if (step.isFry) {
+        if (tempTooHigh || tempTooLow || timeTooLong || timeTooShort) {
+          score = 30;
+          status = 'fail';
+          note = `油温 ${temp}°C 炸了 ${time} 分钟（黄金油温 ${step.idealTempMin}–${step.idealTempMax}°C / ${step.idealTimeMin}–${step.idealTimeMax} 分钟），不是吸油发腻就是炸黑夹生！`;
+          fatalIssues.push({
+            priority: 98,
+            failureId: 'oil_wrong_temp',
+            reason: note,
+            stageName: step.shortTitle
+          });
+        }
+      } else if (tempWayTooHigh && timeTooShort) {
         score = 28;
         status = 'fail';
         note = `设定 ${temp}°C 猛火却只烤了 ${time} 分钟，直接烤成外焦里生！`;
@@ -376,10 +530,20 @@ function evaluateBake(bread, metrics) {
           reason: note,
           stageName: step.shortTitle
         });
+      } else if (step.needsWaterBath && !steamOn) {
+        score = 40;
+        status = 'fail';
+        note = '轻乳酪/棉花蛋糕忘记在烤盘注水做“水浴法”烘烤，娇嫩表皮直接开裂成大峡谷！';
+        fatalIssues.push({
+          priority: 90,
+          failureId: 'no_water_bath_crack',
+          reason: note,
+          stageName: step.shortTitle
+        });
       } else if (step.needsSteam && !steamOn) {
         score = 45;
         status = 'fail';
-        note = '烤欧包忘记开启蒸汽喷雾，表皮过早结硬壳无法充分膨胀！';
+        note = '烤硬欧/法棍忘记开启蒸汽喷雾，表皮过早结硬壳无法充分膨胀！';
         fatalIssues.push({
           priority: 89,
           failureId: 'no_steam_dry',
