@@ -166,11 +166,11 @@
         bindtouchend="onDragItemEnd"
         bindtouchcancel="onDragItemCancel"
         data-kind="boil"
-        data-label="糖水烫煮"
-        data-emoji="🫧"
+        data-label="生贝果下锅烫 30s"
+        data-emoji="🥯"
       >
-        <view class="table-prop-plate"><text class="prop-emoji">🫧</text></view>
-        <text class="table-prop-label">↖ 糖水烫煮</text>
+        <view class="table-prop-plate"><text class="prop-emoji">🥯</text></view>
+        <text class="table-prop-label">↖ 下锅烫煮 30s</text>
       </view>
 
       <view
@@ -181,11 +181,11 @@
         bindtouchend="onDragItemEnd"
         bindtouchcancel="onDragItemCancel"
         data-kind="lye"
-        data-label="4% 冰碱水"
-        data-emoji="🧪"
+        data-label="生碱水结浸碱 20s"
+        data-emoji="🥨"
       >
-        <view class="table-prop-plate"><text class="prop-emoji">🧪</text></view>
-        <text class="table-prop-label">↖ 4% 冰碱水</text>
+        <view class="table-prop-plate"><text class="prop-emoji">🥨</text></view>
+        <text class="table-prop-label">↖ 入盆浸 4% 碱水</text>
       </view>
 
       <view

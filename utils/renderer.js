@@ -2829,46 +2829,125 @@ function drawShapeStage(ctx, w, h, cx, cy, bread, step, state, t) {
       ctx.fillText('先点下方盖上冰凉菠萝酥皮 ↓', 0, 74);
     }
   } else if (step.mode === 'bagel-ring') {
-    ctx.fillStyle = 'rgba(105, 64, 28, 0.16)';
-    ctx.beginPath();
-    ctx.ellipse(2, 42, 68, 16, 0, 0, Math.PI * 2);
-    ctx.fill();
+    const needsCoreFirst = !!(step.needsCore && !state.coreAdded);
+    if (needsCoreFirst) {
+      // 全麦奶酪贝果：先平铺长方形面片，等待把右下角奶油奶酪拖上来
+      ctx.fillStyle = 'rgba(105, 64, 28, 0.16)';
+      roundRectPath(ctx, -84, -40, 168, 86, 18);
+      ctx.fill();
+      const sg = ctx.createLinearGradient(0, -44, 0, 42);
+      sg.addColorStop(0, '#F5E5CB');
+      sg.addColorStop(1, '#DFC49C');
+      ctx.fillStyle = sg;
+      ctx.strokeStyle = '#C7A579';
+      ctx.lineWidth = 1.8;
+      roundRectPath(ctx, -86, -44, 172, 84, 18);
+      ctx.fill();
+      ctx.stroke();
 
-    if (prog < 0.88) {
-      ctx.strokeStyle = 'rgba(198, 108, 42, 0.45)';
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = 'rgba(198, 108, 42, 0.55)';
+      ctx.lineWidth = 2;
       ctx.setLineDash([6, 5]);
-      ctx.beginPath();
-      ctx.arc(0, 0, 48, 0, Math.PI * 2);
+      roundRectPath(ctx, -64, -14, 128, 28, 12);
       ctx.stroke();
       ctx.setLineDash([]);
-    }
 
-    const span = lerp(Math.PI * 0.95, Math.PI * 2.02, prog);
-    ctx.strokeStyle = '#DFC69E';
-    ctx.lineWidth = 30;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.arc(0, 0, 46, -Math.PI / 2, -Math.PI / 2 + span);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#FBF2E0';
-    ctx.lineWidth = 24;
-    ctx.beginPath();
-    ctx.arc(0, -1.5, 46, -Math.PI / 2, -Math.PI / 2 + span);
-    ctx.stroke();
-
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.lineWidth = 7;
-    ctx.beginPath();
-    ctx.arc(0, -4, 46, -Math.PI / 2 + 0.15, -Math.PI / 2 + Math.max(0.2, span - 0.15));
-    ctx.stroke();
-
-    if (prog < 0.85) {
       ctx.fillStyle = '#B05B20';
       ctx.font = 'bold 12px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('↻ 沿圆环滑动将首尾包紧成贝果圈 ↻', 0, 84);
+      ctx.fillText('① 先把右下角内馅拖到面片上 ↖', 0, 74);
+    } else {
+      // 贝果经典包环过程：清晰展示“扁扇头 + 细尾”沿顺时针虚线轨迹绕圈包紧
+      ctx.fillStyle = 'rgba(105, 64, 28, 0.16)';
+      ctx.beginPath();
+      ctx.ellipse(2, 52, 76, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const ringR = 50;
+      const startA = -Math.PI / 2;
+      const span = lerp(Math.PI * 0.82, Math.PI * 2.02, prog);
+      const endA = startA + span;
+
+      // 剩余路径虚线导轨 + 动态旋转引导光点与箭头
+      if (prog < 0.92) {
+        ctx.strokeStyle = 'rgba(198, 108, 42, 0.48)';
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([7, 6]);
+        ctx.beginPath();
+        ctx.arc(0, 0, ringR, endA, startA + Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 顶部“扁扇头收口”闪烁目标圈
+        const pulse = 1 + 0.14 * Math.sin(t * 5);
+        ctx.strokeStyle = 'rgba(198, 108, 42, 0.72)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -ringR, 18 * pulse, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 沿剩余虚线弧线前进的引导手势光点
+        const rem = Math.max(0.15, startA + Math.PI * 2 - endA);
+        const guideA = endA + ((t * 0.75) % 1) * rem;
+        const gx = Math.cos(guideA) * ringR;
+        const gy = Math.sin(guideA) * ringR;
+        ctx.fillStyle = 'rgba(224, 122, 42, 0.92)';
+        ctx.beginPath();
+        ctx.arc(gx, gy, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(gx, gy, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 顶部按扁的“扇形接头”
+      if (prog < 0.95) {
+        ctx.fillStyle = '#F5E7CE';
+        ctx.strokeStyle = '#D4B68C';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(-4, -ringR, 20, 14, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // 贝果条面身（立体阴影 + 奶白面身 + 高光）
+      ctx.strokeStyle = '#DEC398';
+      ctx.lineWidth = 32;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, 1.5, ringR, startA, endA);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FBF2E0';
+      ctx.lineWidth = 25;
+      ctx.beginPath();
+      ctx.arc(0, -1, ringR, startA, endA);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.62)';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.arc(0, -4, ringR, startA + 0.15, Math.max(startA + 0.2, endA - 0.15));
+      ctx.stroke();
+
+      // 如包含奶酪夹心，显示一点柔和奶酪标志
+      if (step.needsCore && state.coreAdded && prog < 0.9) {
+        ctx.fillStyle = 'rgba(255, 248, 224, 0.85)';
+        ctx.beginPath();
+        ctx.arc(Math.cos(startA + span * 0.45) * ringR, Math.sin(startA + span * 0.45) * ringR, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = prog >= 0.85 ? '#4A8242' : '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        prog >= 0.85 ? '✨ 贝果环首尾已捏紧，圆润饱满！' : '↻ 顺着光点沿虚线画圈，把尾部包进头部 ↻',
+        0,
+        92
+      );
     }
   } else if (step.mode === 'shokupan-roll') {
     ctx.fillStyle = '#4A3C31';
@@ -3187,51 +3266,138 @@ function drawToppingStage(ctx, w, h, cx, cy, bread, step, state, t) {
       ctx.restore();
     });
   } else if (step.mode === 'bagel-boil') {
-    // 贝果专属：90°C 微沸糖水锅烫面 + 撒白芝麻
+    // 贝果专属清晰两步走：① 先把右下角生贝果拖入 90°C 糖水铜锅烫煮 → ② 捞出放在烤网上，点击表面撒白芝麻
     const boiled = !!state.boiled;
-    ctx.fillStyle = '#734F36';
-    ctx.beginPath();
-    ctx.arc(cx, cy + 4, 86, 0, Math.PI * 2);
-    ctx.fill();
-    const waterG = ctx.createRadialGradient(cx - 14, cy - 12, 8, cx, cy + 4, 78);
-    waterG.addColorStop(0, boiled ? '#FCEAC0' : '#F4E5C8');
-    waterG.addColorStop(1, boiled ? '#DFBA74' : '#D5C3A1');
-    ctx.fillStyle = waterG;
-    ctx.beginPath();
-    ctx.arc(cx, cy + 4, 78, 0, Math.PI * 2);
-    ctx.fill();
+    const saltCount = (state.saltPoints || []).length;
 
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2 + t * 0.4;
-      const r = 56 + (i % 3) * 6;
-      const br = 2 + Math.abs(Math.sin(t * 3 + i)) * 2.5;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-      ctx.lineWidth = 1.2;
+    if (!boiled) {
+      // 阶段 ①：90°C 微沸糖水铜锅居中，等待生贝果下锅烫煮！
+      // 铜锅双耳把手
+      ctx.strokeStyle = '#8C5B34';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.arc(cx + Math.cos(a) * r, cy + 4 + Math.sin(a) * r, br, 0, Math.PI * 2);
+      ctx.arc(cx - 92, cy - 4, 16, Math.PI * 0.6, Math.PI * 1.4);
       ctx.stroke();
-    }
-
-    drawBreadIcon(ctx, cx, cy + 4, 1.08, 'bagel', {
-      brownness: boiled ? 0.38 : 0.08,
-      showToppings: false,
-      steam: boiled,
-      t
-    });
-
-    (state.saltPoints || []).forEach((pt) => {
-      ctx.save();
-      ctx.translate(pt.x, pt.y);
-      ctx.rotate(pt.rot || 0.3);
-      ctx.fillStyle = '#FFF9E8';
-      ctx.strokeStyle = '#D5BC8E';
-      ctx.lineWidth = 0.9;
       ctx.beginPath();
-      ctx.ellipse(0, 0, 3.6, 1.8, 0, 0, Math.PI * 2);
+      ctx.arc(cx + 92, cy - 4, 16, -Math.PI * 0.4, Math.PI * 0.4);
+      ctx.stroke();
+
+      // 铜锅外沿与锅体落影
+      ctx.fillStyle = 'rgba(84, 48, 18, 0.22)';
+      ctx.beginPath();
+      ctx.arc(cx + 5, cy + 8, 92, 0, Math.PI * 2);
+      ctx.fill();
+
+      const rimG = ctx.createLinearGradient(cx - 90, cy - 90, cx + 90, cy + 90);
+      rimG.addColorStop(0, '#B97A46');
+      rimG.addColorStop(0.5, '#7D4E2B');
+      rimG.addColorStop(1, '#58341B');
+      ctx.fillStyle = rimG;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 4, 92, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 90°C 温热微沸糖水（琥珀蜜色）
+      const waterG = ctx.createRadialGradient(cx - 18, cy - 22, 10, cx, cy - 4, 82);
+      waterG.addColorStop(0, '#FFF1CA');
+      waterG.addColorStop(0.65, '#E9C77E');
+      waterG.addColorStop(1, '#C59A4E');
+      ctx.fillStyle = waterG;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 4, 82, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 锅边细密微沸小气泡
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2 + t * 0.45;
+        const r = 54 + (i % 3) * 8;
+        const br = 2 + Math.abs(Math.sin(t * 3.4 + i)) * 2.8;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(a) * r, cy - 4 + Math.sin(a) * r, br, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 锅内柔和蒸气
+      drawSteam(ctx, cx, cy - 58, 0.9, t);
+
+      // 锅中央脉动虚线目标圈（明确告诉用户：把贝果拖进锅里烫煮！）
+      const pulse = 1 + 0.05 * Math.sin(t * 4);
+      ctx.strokeStyle = 'rgba(130, 68, 18, 0.65)';
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([7, 6]);
+      ctx.beginPath();
+      ctx.arc(cx, cy - 4, 48 * pulse, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#754114';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('90°C 糖水锅', cx, cy - 10);
+      ctx.font = '11px sans-serif';
+      ctx.fillText('拖入右下角生贝果下锅', cx, cy + 10);
+
+      // 底部两步清晰提示胶囊
+      ctx.fillStyle = '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('① 先拖右下角「下锅烫煮」进锅 → ② 再点贝果撒芝麻', cx, cy + 114);
+    } else {
+      // 阶段 ②：已烫煮完成！贝果泛着糖水光泽放在沥水烘焙纸上，提示轻点表面撒白芝麻
+      ctx.fillStyle = 'rgba(255, 250, 240, 0.92)';
+      ctx.strokeStyle = '#DFC9AA';
+      ctx.lineWidth = 1.6;
+      roundRectPath(ctx, cx - 104, cy - 72, 208, 144, 16);
       ctx.fill();
       ctx.stroke();
-      ctx.restore();
-    });
+
+      // 烫亮饱满的贝果（带着微温热气）
+      drawBreadIcon(ctx, cx, cy - 2, 1.32, 'bagel', {
+        brownness: 0.42,
+        showToppings: false,
+        steam: true,
+        t
+      });
+
+      // 如果还没撒够芝麻，在贝果表面显示柔和点按引导涟漪
+      if (saltCount < 4) {
+        const rip = (t * 1.4) % 1;
+        ctx.strokeStyle = `rgba(224, 134, 46, ${(1 - rip) * 0.72})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx - 26, cy - 14, 8 + rip * 16, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx + 28, cy + 6, 8 + ((rip + 0.5) % 1) * 16, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 用户真实点击撒上的香白芝麻
+      (state.saltPoints || []).forEach((pt) => {
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(pt.rot || 0.3);
+        ctx.fillStyle = '#FFF9E8';
+        ctx.strokeStyle = '#C9A874';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 4.2, 2.0, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      ctx.fillStyle = saltCount >= 4 ? '#4A8242' : '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        saltCount >= 4 ? `✨ 烫煮发亮 · 已撒 ${saltCount} 撮白芝麻，可以入炉啦！` : '② 烫煮完成！直接轻点贝果表面撒上白芝麻 👆',
+        cx,
+        cy + 104
+      );
+    }
   } else if (step.mode === 'baguette-score') {
     ctx.save();
     ctx.translate(cx, cy + 4);
@@ -3290,41 +3456,90 @@ function drawToppingStage(ctx, w, h, cx, cy, bread, step, state, t) {
     });
     ctx.restore();
   } else if (step.mode === 'lye-bath') {
+    // 德国碱水结清晰两步走：① 拖右下角生碱水结浸入 4% 冰碱水盆 → ② 捞出放在烘焙纸上轻点撒粗粒岩盐
     const dipped = !!state.boiled;
-    ctx.fillStyle = '#C9D6DE';
-    ctx.beginPath();
-    ctx.arc(cx, cy + 4, 86, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = dipped ? '#DDEBF2' : '#EBF4F8';
-    ctx.beginPath();
-    ctx.arc(cx, cy + 4, 78, 0, Math.PI * 2);
-    ctx.fill();
+    const saltCount = (state.saltPoints || []).length;
 
-    ctx.save();
-    ctx.translate(cx, cy + 4);
-    ctx.strokeStyle = dipped ? '#D9A75A' : '#F3E5CA';
-    ctx.lineWidth = 18;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.arc(0, 8, 44, 0.15 * Math.PI, 0.85 * Math.PI);
-    ctx.stroke();
-    ctx.lineWidth = 11;
-    ctx.beginPath();
-    ctx.moveTo(-38, 28);
-    ctx.bezierCurveTo(-64, -18, -18, -56, 26, 8);
-    ctx.moveTo(38, 28);
-    ctx.bezierCurveTo(64, -18, 18, -56, -26, 8);
-    ctx.stroke();
-    ctx.restore();
+    if (!dipped) {
+      ctx.fillStyle = 'rgba(72, 92, 112, 0.16)';
+      ctx.beginPath();
+      ctx.arc(cx + 4, cy + 8, 90, 0, Math.PI * 2);
+      ctx.fill();
 
-    (state.saltPoints || []).forEach((pt) => {
-      ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = '#BAC8D2';
-      ctx.lineWidth = 1;
-      roundRectPath(ctx, pt.x - 3.5, pt.y - 3.5, 7, 7, 1.5);
+      ctx.fillStyle = '#B8CAD6';
+      ctx.beginPath();
+      ctx.arc(cx, cy - 4, 90, 0, Math.PI * 2);
+      ctx.fill();
+      const lyeG = ctx.createRadialGradient(cx - 16, cy - 20, 10, cx, cy - 4, 80);
+      lyeG.addColorStop(0, '#F3FAFD');
+      lyeG.addColorStop(1, '#CFE2EE');
+      ctx.fillStyle = lyeG;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 4, 80, 0, Math.PI * 2);
+      ctx.fill();
+
+      const pulse = 1 + 0.05 * Math.sin(t * 4);
+      ctx.strokeStyle = 'rgba(56, 108, 152, 0.62)';
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([7, 6]);
+      ctx.beginPath();
+      ctx.arc(cx, cy - 4, 48 * pulse, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#335E82';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('4% 冰烘焙碱水盆', cx, cy - 10);
+      ctx.font = '11px sans-serif';
+      ctx.fillText('拖入右下角生碱水结浸 20s', cx, cy + 10);
+
+      ctx.fillStyle = '#3B6A91';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('① 先拖右下角「浸 4% 碱水」入盆 → ② 再点表面撒粗岩盐', cx, cy + 114);
+    } else {
+      ctx.fillStyle = 'rgba(255, 250, 240, 0.92)';
+      ctx.strokeStyle = '#DFC9AA';
+      ctx.lineWidth = 1.6;
+      roundRectPath(ctx, cx - 106, cy - 72, 212, 144, 16);
       ctx.fill();
       ctx.stroke();
-    });
+
+      ctx.save();
+      ctx.translate(cx, cy + 4);
+      ctx.strokeStyle = '#D9A75A';
+      ctx.lineWidth = 18;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, 8, 44, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+      ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.moveTo(-38, 28);
+      ctx.bezierCurveTo(-64, -18, -18, -56, 26, 8);
+      ctx.moveTo(38, 28);
+      ctx.bezierCurveTo(64, -18, 18, -56, -26, 8);
+      ctx.stroke();
+      ctx.restore();
+
+      (state.saltPoints || []).forEach((pt) => {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#BAC8D2';
+        ctx.lineWidth = 1;
+        roundRectPath(ctx, pt.x - 3.8, pt.y - 3.8, 7.6, 7.6, 1.5);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = saltCount >= 4 ? '#4A8242' : '#B05B20';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        saltCount >= 4 ? `✨ 碱水浴完成 · 已撒 ${saltCount} 粒粗岩盐！` : '② 浸碱完成！轻点碱水结表面撒粗粒岩盐 👆',
+        cx,
+        cy + 104
+      );
+    }
   } else if (step.mode === 'coffee-pipe' || step.mode === 'pizza-top' || step.mode === 'cocoa-dust') {
     const isPizza = step.mode === 'pizza-top';
     const isCocoa = step.mode === 'cocoa-dust';

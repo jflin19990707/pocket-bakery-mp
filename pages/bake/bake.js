@@ -1268,6 +1268,15 @@ Page({
     if (step.type === 'ferment') {
       this.onPokeTest();
     } else if (step.type === 'topping' && (step.mode === 'water-salt' || step.mode === 'bagel-boil' || step.mode === 'lye-bath')) {
+      if ((step.mode === 'bagel-boil' || step.mode === 'lye-bath') && !this._state.boiled) {
+        this.setData({
+          feedbackText: step.mode === 'bagel-boil'
+            ? '① 请先把右下角「生贝果」拖进 90°C 糖水锅烫煮 🥯'
+            : '① 请先把右下角「生碱水结」拖进 4% 冰碱水盆 🥨',
+          statusTone: 'warn'
+        });
+        return;
+      }
       this._state.saltPoints.push({
         x: pt.x + (Math.random() - 0.5) * 8,
         y: pt.y + (Math.random() - 0.5) * 8,

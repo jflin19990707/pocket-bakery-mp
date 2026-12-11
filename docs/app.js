@@ -889,8 +889,8 @@
         tabletopHTML = `
           <div class="table-prop-dock">
             <button class="table-prop-obj ${state.boiled ? 'done-prop' : ''}" id="boilToolCard" type="button">
-              <div class="table-prop-plate"><span class="prop-emoji">🫧</span></div>
-              <span class="table-prop-label">↖ 糖水烫煮</span>
+              <div class="table-prop-plate"><span class="prop-emoji">🥯</span></div>
+              <span class="table-prop-label">↖ 下锅烫煮 30s</span>
             </button>
           </div>
         `;
@@ -898,8 +898,8 @@
         tabletopHTML = `
           <div class="table-prop-dock">
             <button class="table-prop-obj ${state.boiled ? 'done-prop' : ''}" id="lyeToolCard" type="button">
-              <div class="table-prop-plate"><span class="prop-emoji">🧪</span></div>
-              <span class="table-prop-label">↖ 4% 冰碱水</span>
+              <div class="table-prop-plate"><span class="prop-emoji">🥨</span></div>
+              <span class="table-prop-label">↖ 入盆浸 4% 碱水</span>
             </button>
           </div>
         `;
@@ -1298,20 +1298,18 @@
 
       if (step.type === 'topping' && step.mode === 'bagel-boil') {
         attachDragToCanvas(document.getElementById('boilToolCard'), {
-          label: '90°C 糖水锅',
-          emoji: '🫧',
+          label: '生贝果下锅烫 30s',
+          emoji: '🥯',
           isDone: () => state.boiled,
           onTrigger: (drop) => {
             state.boiled = true;
             Sound.play('sprinkle', 0);
             Sound.vibrate(18);
-            const btn = document.getElementById('boilBtn');
             const card = document.getElementById('boilToolCard');
-            if (btn) btn.textContent = '✓ 已烫煮 · 点画面撒芝麻';
             if (card) card.classList.add('done-prop');
-            spawnParticles(drop.x, drop.y, 22, '#FFF3C4', 3.8);
-            spawnFloater(drop.x, Math.max(36, drop.y - 14), '🫧 90°C 烫煮 30s!', '#B8641C');
-            feedbackText = '🫧 烫煮完成，轻点撒芝麻';
+            spawnParticles(drop.x, drop.y, 24, '#FFF3C4', 3.8);
+            spawnFloater(drop.x, Math.max(36, drop.y - 14), '🫧 90°C 烫煮 30s 完成!', '#B8641C');
+            feedbackText = '✨ 烫煮发亮！现在轻点贝果表面撒白芝麻';
             statusTone = 'good';
             updateHUD();
           }
@@ -1320,20 +1318,18 @@
 
       if (step.type === 'topping' && step.mode === 'lye-bath') {
         attachDragToCanvas(document.getElementById('lyeToolCard'), {
-          label: '4% 冰碱水浴',
-          emoji: '🧪',
+          label: '生碱水结浸碱 20s',
+          emoji: '🥨',
           isDone: () => state.boiled,
           onTrigger: (drop) => {
             state.boiled = true;
             Sound.play('sprinkle', 0);
             Sound.vibrate(18);
-            const btn = document.getElementById('lyeBtn');
             const card = document.getElementById('lyeToolCard');
-            if (btn) btn.textContent = '✓ 已浸碱 · 点画面撒岩盐';
             if (card) card.classList.add('done-prop');
-            spawnParticles(drop.x, drop.y, 22, '#E5F2FF', 3.8);
-            spawnFloater(drop.x, Math.max(36, drop.y - 14), '🧪 4% 冰碱水浴 20s!', '#3C6E9C');
-            feedbackText = '🧪 碱水浴完成，轻点撒岩盐';
+            spawnParticles(drop.x, drop.y, 24, '#E5F2FF', 3.8);
+            spawnFloater(drop.x, Math.max(36, drop.y - 14), '🧪 4% 冰碱水浴 20s 完成!', '#3C6E9C');
+            feedbackText = '✨ 浸碱完成！现在轻点表面撒粗岩盐';
             statusTone = 'good';
             updateHUD();
           }
@@ -1580,6 +1576,14 @@
         if (step.type === 'ferment') {
           doPokeTest(step);
         } else if (step.type === 'topping' && (step.mode === 'water-salt' || step.mode === 'bagel-boil' || step.mode === 'lye-bath')) {
+          if ((step.mode === 'bagel-boil' || step.mode === 'lye-bath') && !state.boiled) {
+            feedbackText = step.mode === 'bagel-boil'
+              ? '① 请先把右下角「生贝果」拖进 90°C 糖水锅烫煮 🥯'
+              : '① 请先把右下角「生碱水结」拖进 4% 冰碱水盆 🥨';
+            statusTone = 'warn';
+            updateHUD();
+            return;
+          }
           state.saltPoints.push({
             x: pt.x + (Math.random() - 0.5) * 8,
             y: pt.y + (Math.random() - 0.5) * 8,
