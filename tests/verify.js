@@ -66,11 +66,16 @@ test('所有 .js 文件通过 Node 语法检查', () => {
   });
 });
 
-test('8 个离线音效文件存在且非空', () => {
-  const expected = ['tap.wav', 'squish.wav', 'roll.wav', 'sprinkle.wav', 'slice.wav', 'ding.wav', 'success.wav', 'fail.wav'];
-  expected.forEach((name) => {
+test('8 个离线音效文件与 9 个写实食材图片资源存在且非空', () => {
+  const expectedAudio = ['tap.wav', 'squish.wav', 'roll.wav', 'sprinkle.wav', 'slice.wav', 'ding.wav', 'success.wav', 'fail.wav'];
+  expectedAudio.forEach((name) => {
     const stat = fs.statSync(path.join(ROOT, 'assets/audio', name));
     assert(stat.size > 1000, `Audio too small: ${name}`);
+  });
+  const expectedImgs = ['flour.png', 'wholewheat.png', 'sugar.png', 'yeast.png', 'milk.png', 'water.png', 'salt.png', 'butter.png', 'egg.png'];
+  expectedImgs.forEach((name) => {
+    const stat = fs.statSync(path.join(ROOT, 'assets/images/ingredients', name));
+    assert(stat.size > 5000, `Ingredient image too small: ${name}`);
   });
 });
 
@@ -255,6 +260,8 @@ function createMockCtx() {
     bezierCurveTo() {},
     fill() {},
     stroke() {},
+    clip() {},
+    strokeRect() {},
     setLineDash() {},
     fillText() {},
     createLinearGradient() { return grad; },

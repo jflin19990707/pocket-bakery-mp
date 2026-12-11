@@ -286,25 +286,52 @@
 .ing-chip {
   display: flex;
   align-items: center;
-  gap: 12rpx;
-  padding: 14rpx 16rpx;
-  border-radius: 20rpx;
-  background: #FFFBF3;
-  border: 2rpx solid #E7CEAA;
+  gap: 14rpx;
+  padding: 12rpx 14rpx;
+  border-radius: 22rpx;
+  background: #FFFDF8;
+  border: 2rpx solid #E8D2B2;
+  box-shadow: 0 4rpx 12rpx rgba(138, 86, 42, 0.06);
+  transition: transform 0.08s ease;
+}
+
+.ing-chip:active {
+  transform: scale(0.97);
 }
 
 .ing-chip.added {
-  background: #F1F8EE;
+  background: #F4FAF2;
   border-color: #B9D8B3;
   opacity: 0.78;
 }
 
-.ing-dot {
-  width: 28rpx;
-  height: 28rpx;
-  border-radius: 50%;
-  border: 2rpx solid #D4B891;
+.ing-thumb-wrap {
+  position: relative;
+  width: 78rpx;
+  height: 78rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  border: 2rpx solid #EFE0C8;
+  background: #FFFBF3;
   flex-shrink: 0;
+}
+
+.ing-thumb {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ing-done-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(93, 146, 84, 0.72);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .ing-meta {
@@ -314,20 +341,15 @@
 }
 
 .ing-name {
-  font-size: 24rpx;
-  font-weight: 700;
+  font-size: 25rpx;
+  font-weight: 800;
   color: #4A301F;
 }
 
 .ing-amt {
-  font-size: 20rpx;
+  font-size: 21rpx;
   color: #96775E;
-}
-
-.ing-check {
-  font-size: 26rpx;
-  font-weight: 800;
-  color: #558C4D;
+  margin-top: 2rpx;
 }
 
 /* 温度/时间控制行 */

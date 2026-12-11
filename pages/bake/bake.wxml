@@ -89,12 +89,18 @@
         bindtap="onAddIngredient"
         data-index="{{index}}"
       >
-        <view class="ing-dot" style="background: {{item.color}};"></view>
+        <view class="ing-thumb-wrap">
+          <image
+            class="ing-thumb"
+            src="/assets/images/ingredients/{{item.id}}.png"
+            mode="aspectFill"
+          />
+          <view class="ing-done-mask" wx:if="{{item.added}}">✓</view>
+        </view>
         <view class="ing-meta">
           <text class="ing-name">{{item.name}}</text>
           <text class="ing-amt">{{item.amount}}</text>
         </view>
-        <text class="ing-check" wx:if="{{item.added}}">✓</text>
       </view>
     </view>
   </view>

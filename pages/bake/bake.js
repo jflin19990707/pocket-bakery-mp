@@ -485,7 +485,14 @@ Page({
     sound.play('sprinkle', 60);
     sound.vibrate('light');
     if (this._w && this._h) {
-      this.spawnParticles(this._w / 2, this._h / 2 - 10, 14, ing.color, 3.2);
+      const particleColor = ing.id === 'wholewheat'
+        ? '#B78852'
+        : ing.id === 'egg'
+          ? '#F6B22B'
+          : ing.id === 'water'
+            ? '#BCE2F8'
+            : ing.color;
+      this.spawnParticles(this._w / 2, this._h / 2 - 12, 18, particleColor, 3.4);
     }
 
     this.setData({
