@@ -38,6 +38,15 @@ Page({
     dusted: false,
     boiled: false,
 
+    // 拖拽入操作台状态
+    dragActive: false,
+    dragOverCanvas: false,
+    dragX: 0,
+    dragY: 0,
+    dragLabel: '',
+    dragEmoji: '',
+    dragImg: '',
+
     // 烤箱
     ovenTemp: 200,
     ovenTime: 15,
@@ -144,7 +153,14 @@ Page({
         this._ctx = ctx;
         this._w = width;
         this._h = height;
-        this._rect = { left: res[0].left, top: res[0].top };
+        this._rect = {
+          left: res[0].left,
+          top: res[0].top,
+          right: res[0].left + width,
+          bottom: res[0].top + height,
+          width,
+          height
+        };
 
         this.startLoop();
       });
@@ -155,7 +171,14 @@ Page({
       .select('#stageCanvas')
       .boundingClientRect((rect) => {
         if (rect) {
-          this._rect = { left: rect.left, top: rect.top };
+          this._rect = {
+            left: rect.left,
+            top: rect.top,
+            right: rect.right,
+            bottom: rect.bottom,
+            width: rect.width,
+            height: rect.height
+          };
         }
       })
       .exec();
@@ -631,7 +654,125 @@ Page({
     });
   },
 
-  /* ================= 食材投料与辅助按钮 ================= */
+  /* ================= 食材投料与拖拽到操作台 ================= */
+
+  isDragKindDone(kind, idx) {
+    if (kind === 'ingredient') {
+      const list = this.data.ingredientList || [];
+      return !list[idx] || !!list[idx].added;
+    }
+    if (kind === 'butter') return !!this.data.butterAdded;
+    if (kind === 'core') return !!this.data.coreAdded;
+    if (kind === 'spray') return !!this.data.sprayed;
+    if (kind === 'dust' || kind === 'garlic') return !!this.data.dusted;
+    if (kind === 'boil' || kind === 'lye') return !!this.data.boiled;
+    return false;
+  },
+
+  onDragItemStart(e) {
+    const touch = e.touches && e.touches[0];
+    if (!touch) return;
+    const ds = (e.currentTarget && e.currentTarget.dataset) || {};
+    const kind = ds.kind;
+    const idx = ds.index !== undefined ? Number(ds.index) : -1;
+    if (this.isDragKindDone(kind, idx)) return;
+    this.refreshRect();
+    this._drag = {
+      kind,
+      index: idx,
+      id: ds.id || '',
+      label: ds.label || '配料',
+      emoji: ds.emoji || '🧈',
+      img: ds.img || '',
+      startX: touch.clientX,
+      startY: touch.clientY,
+      started: false,
+      lastRender: 0
+    };
+  },
+
+  onDragItemMove(e) {
+    const drag = this._drag;
+    const touch = e.touches && e.touches[0];
+    if (!drag || !touch) return;
+    const cx = touch.clientX;
+    const cy = touch.clientY;
+    if (!drag.started && Math.hypot(cx - drag.startX, cy - drag.startY) > 10) {
+      drag.started = true;
+      sound.vibrate('light');
+    }
+    if (!drag.started) return;
+    const now = Date.now();
+    if (now - drag.lastRender < 28) return;
+    drag.lastRender = now;
+    const r = this._rect || { left: 0, top: 0, right: 320, bottom: 260 };
+    const pad = 22;
+    const over = cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad;
+    this.setData({
+      dragActive: true,
+      dragOverCanvas: over,
+      dragX: Math.round(cx),
+      dragY: Math.round(cy),
+      dragLabel: drag.label,
+      dragEmoji: drag.emoji,
+      dragImg: drag.img
+    });
+  },
+
+  onDragItemEnd(e) {
+    const drag = this._drag;
+    this._drag = null;
+    const touch = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+    if (this.data.dragActive) {
+      this.setData({ dragActive: false, dragOverCanvas: false });
+    }
+    if (!drag || this.isDragKindDone(drag.kind, drag.index)) return;
+
+    const r = this._rect || { left: 0, top: 0, right: this._w || 320, bottom: this._h || 240, width: this._w || 320, height: this._h || 240 };
+    const cx = touch ? touch.clientX : (r.left + r.width / 2);
+    const cy = touch ? touch.clientY : (r.top + r.height / 2);
+    const pad = 22;
+    const over = cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad;
+
+    if (drag.started && !over) {
+      wx.showToast({ title: '拖到上方操作台松手放入，或直接轻点哦', icon: 'none', duration: 1400 });
+      return;
+    }
+
+    const dropX = drag.started
+      ? Math.max(24, Math.min((this._w || 320) - 24, cx - r.left))
+      : (this._w || 320) / 2;
+    const dropY = drag.started
+      ? Math.max(24, Math.min((this._h || 240) - 24, cy - r.top))
+      : (this._h || 240) / 2 - 12;
+
+    this._dropPt = { x: dropX, y: dropY, dragged: drag.started };
+    if (drag.kind === 'ingredient') {
+      this.onAddIngredient({ currentTarget: { dataset: { index: drag.index, id: drag.id } } });
+    } else if (drag.kind === 'butter') {
+      this.onPlaceButterSlab();
+    } else if (drag.kind === 'core') {
+      this.onPlaceCore();
+    } else if (drag.kind === 'spray') {
+      this.onSprayWater();
+    } else if (drag.kind === 'dust') {
+      this.onDustFlour();
+    } else if (drag.kind === 'boil') {
+      this.onBoilBagel();
+    } else if (drag.kind === 'lye') {
+      this.onDipLye();
+    } else if (drag.kind === 'garlic') {
+      this.onBrushGarlic();
+    }
+    this._dropPt = null;
+  },
+
+  onDragItemCancel() {
+    this._drag = null;
+    if (this.data.dragActive) {
+      this.setData({ dragActive: false, dragOverCanvas: false });
+    }
+  },
 
   onAddIngredient(e) {
     const ds = (e && e.currentTarget && e.currentTarget.dataset) || {};
@@ -661,6 +802,8 @@ Page({
     sound.play('sprinkle', 60);
     sound.vibrate('light');
     if (this._w && this._h) {
+      const px = this._dropPt ? this._dropPt.x : this._w / 2;
+      const py = this._dropPt ? this._dropPt.y : this._h / 2 - 12;
       const particleColor = ing.id === 'wholewheat'
         ? '#B78852'
         : ing.id === 'egg'
@@ -668,7 +811,8 @@ Page({
           : ing.id === 'water'
             ? '#BCE2F8'
             : ing.color;
-      this.spawnParticles(this._w / 2, this._h / 2 - 12, 18, particleColor, 3.4);
+      this.spawnParticles(px, py, 20, particleColor, 3.6);
+      this.spawnFloater(px, Math.max(36, py - 14), `+ ${ing.name}`, '#9C5A22');
     }
 
     this.setData(
@@ -775,6 +919,12 @@ Page({
     this._state.butterAdded = true;
     sound.play('tap', 0);
     sound.vibrate('light');
+    if (this._w && this._h) {
+      const px = this._dropPt ? this._dropPt.x : this._w / 2;
+      const py = this._dropPt ? this._dropPt.y : this._h / 2 - 10;
+      this.spawnParticles(px, py, 18, '#F6D365', 3.4);
+      this.spawnFloater(px, Math.max(36, py - 14), '🧈 冰黄油就位!', '#C48418');
+    }
     this.setData({
       butterAdded: true,
       feedbackText: '🧈 已放上冰片状黄油！请轻柔匀速上下擀开',
@@ -787,9 +937,15 @@ Page({
     this._state.coreAdded = true;
     sound.play('tap', 0);
     sound.vibrate('light');
+    if (this._w && this._h) {
+      const px = this._dropPt ? this._dropPt.x : this._w / 2;
+      const py = this._dropPt ? this._dropPt.y : this._h / 2 - 10;
+      this.spawnParticles(px, py, 18, '#F7D36A', 3.4);
+      this.spawnFloater(px, Math.max(36, py - 14), `✨ ${(this._currentStep && this._currentStep.coreName) || '配料'}就位!`, '#C48418');
+    }
     this.setData({
       coreAdded: true,
-      feedbackText: '🧈 黄油棒就位！手指从上往下卷起来吧',
+      feedbackText: '✨ 配料就位！按画面提示开始整形吧',
       statusTone: 'good'
     });
   },

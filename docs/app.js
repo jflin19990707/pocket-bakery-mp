@@ -791,12 +791,12 @@
       if (step.type === 'mix') {
         panelHTML = `
           <div class="panel card">
-            <div class="panel-title">🥣 点击写实食材依次倒入陶盆（<span id="addedCnt">${state.addedIngredients.length}</span>/${step.ingredients.length}）</div>
+            <div class="panel-title">🥣 按住拖拽食材进陶盆，或轻点倒入（<span id="addedCnt">${state.addedIngredients.length}</span>/${step.ingredients.length}）</div>
             <div class="ing-grid">
               ${ingredientList.map((ing, i) => `
                 <button class="ing-chip ${ing.added ? 'added' : ''}" data-ing-idx="${i}" type="button">
                   <div class="ing-thumb-wrap">
-                    <img class="ing-thumb" src="./assets/images/ingredients/${ing.id}.png" alt="${ing.name}" />
+                    <img class="ing-thumb" src="./assets/images/ingredients/${ing.id}.png" alt="${ing.name}" draggable="false" />
                     ${ing.added ? '<div class="ing-done-mask">✓</div>' : ''}
                   </div>
                   <div class="ing-meta">
@@ -829,39 +829,39 @@
         `;
       } else if (step.type === 'roll' && step.needsButterSlab) {
         panelHTML = `
-          <div class="panel card">
+          <div class="panel card drag-card ${state.butterAdded ? 'done-card' : ''}" id="butterToolCard">
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">🧈 冰凉片状发酵黄油 (125g)</span>
-                <span class="tool-sub" id="butterSub">${state.butterAdded ? '已稳稳包裹在面团中央，轻柔上下擀开！' : '先放上冰黄油再三折开酥'}</span>
+                <span class="tool-sub" id="butterSub">${state.butterAdded ? '已稳稳包裹在面团中央，轻柔上下擀开！' : '按住拖到上方操作台，或轻点放入'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.butterAdded ? 'done-pill' : ''}" id="placeButterBtn" type="button">
-                ${state.butterAdded ? '已放入 ✓' : '放入黄油'}
+                ${state.butterAdded ? '已放入 ✓' : '拖拽/放入'}
               </button>
             </div>
           </div>
         `;
       } else if (step.type === 'shape' && step.needsCore) {
         panelHTML = `
-          <div class="panel card">
+          <div class="panel card drag-card ${state.coreAdded ? 'done-card' : ''}" id="coreToolCard">
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">🧈 ${step.coreName}</span>
-                <span class="tool-sub" id="coreSub">${state.coreAdded ? '已就位！现在开始在画布上整形吧' : '先放上核心配料，再开始整形'}</span>
+                <span class="tool-sub" id="coreSub">${state.coreAdded ? '已就位！现在开始在画布上整形吧' : '按住拖到上方操作台，或轻点放上配料'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.coreAdded ? 'done-pill' : ''}" id="placeCoreBtn" type="button">
-                ${state.coreAdded ? '已就位 ✓' : '放上配料'}
+                ${state.coreAdded ? '已就位 ✓' : '拖拽/放入'}
               </button>
             </div>
           </div>
         `;
       } else if (step.type === 'topping' && step.mode === 'water-salt') {
         panelHTML = `
-          <div class="panel card">
+          <div class="panel card drag-card ${state.sprayed ? 'done-card' : ''}" id="sprayToolCard">
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">💧 清水喷雾 + 马尔顿海盐</span>
-                <span class="tool-sub" id="spraySub">${state.sprayed ? '已喷雾！轻点上方生海盐卷撒 4–9 粒海盐' : '先喷一层细水雾，再点击上方撒海盐'}</span>
+                <span class="tool-sub" id="spraySub">${state.sprayed ? '已喷雾！轻点上方生海盐卷撒 4–9 粒海盐' : '按住拖到上方喷细水雾，再点画布撒海盐'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.sprayed ? 'done-pill' : ''}" id="sprayBtn" type="button">
                 ${state.sprayed ? '已喷水 ✓' : '轻喷水雾'}
@@ -871,11 +871,11 @@
         `;
       } else if (step.type === 'topping' && step.mode === 'dust-score') {
         panelHTML = `
-          <div class="panel card">
+          <div class="panel card drag-card ${state.dusted ? 'done-card' : ''}" id="dustToolCard">
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">❄️ 筛面粉 + 割包刀</span>
-                <span class="tool-sub" id="dustSub">${state.dusted ? '雪白粉底完成！沿虚线弧线一刀划开割包' : '先筛雪白面粉，再沿弧线割包'}</span>
+                <span class="tool-sub" id="dustSub">${state.dusted ? '雪白粉底完成！沿虚线弧线一刀划开割包' : '按住拖到上方筛雪白面粉，再沿弧线割包'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.dusted ? 'done-pill' : ''}" id="dustBtn" type="button">
                 ${state.dusted ? '已筛粉 ✓' : '筛雪白粉'}
@@ -885,11 +885,11 @@
         `;
       } else if (step.type === 'topping' && step.mode === 'bagel-boil') {
         panelHTML = `
-          <div class="panel card">
+          <div class="panel card drag-card ${state.boiled ? 'done-card' : ''}" id="boilToolCard">
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">🫧 90°C 糖水烫煮 + 白芝麻</span>
-                <span class="tool-sub" id="boilSub">${state.boiled ? '烫煮完成表皮发亮！轻点贝果撒白芝麻' : '贝果灵魂步骤！先两面各烫 30 秒再撒芝麻'}</span>
+                <span class="tool-sub" id="boilSub">${state.boiled ? '烫煮完成表皮发亮！轻点贝果撒白芝麻' : '按住拖到上方烫煮 30 秒，再点贝果撒芝麻'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.boiled ? 'done-pill' : ''}" id="boilBtn" type="button">
                 ${state.boiled ? '已烫煮 ✓' : '糖水烫煮'}
@@ -899,11 +899,11 @@
         `;
       } else if (step.type === 'topping' && step.mode === 'lye-bath') {
         panelHTML = `
-          <div class="panel card">
+          <div class="panel card drag-card ${state.boiled ? 'done-card' : ''}" id="lyeToolCard">
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">🧪 4% 冰烘焙碱水浴 + 粗岩盐</span>
-                <span class="tool-sub" id="lyeSub">${state.boiled ? '碱水浴完成！轻点碱水结撒 4–9 粒粗岩盐' : '巴伐利亚灵魂工序！先浸冰碱水 20 秒再撒岩盐'}</span>
+                <span class="tool-sub" id="lyeSub">${state.boiled ? '碱水浴完成！轻点碱水结撒 4–9 粒粗岩盐' : '按住拖到上方浸冰碱水 20 秒，再撒岩盐'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.boiled ? 'done-pill' : ''}" id="lyeBtn" type="button">
                 ${state.boiled ? '已浸碱 ✓' : '浸 4% 碱水'}
@@ -913,11 +913,11 @@
         `;
       } else if (step.type === 'topping' && step.mode === 'baguette-score') {
         panelHTML = `
-          <div class="panel card">
+          <div class="panel card drag-card ${state.dusted ? 'done-card' : ''}" id="garlicToolCard">
             <div class="tool-row">
               <div class="tool-info">
                 <span class="tool-title">🧄 蒜蓉欧芹黄油 + 斜割口</span>
-                <span class="tool-sub" id="garlicSub">${state.dusted ? '蒜蓉黄油刷好！沿虚线斜划 4 道经典割口' : '先刷浓香蒜蓉黄油，再划法棍割口'}</span>
+                <span class="tool-sub" id="garlicSub">${state.dusted ? '蒜蓉黄油刷好！沿虚线斜划 4 道经典割口' : '按住拖到上方刷蒜蓉黄油，再划法棍割口'}</span>
               </div>
               <button class="btn-secondary small-tool-btn ${state.dusted ? 'done-pill' : ''}" id="garlicBtn" type="button">
                 ${state.dusted ? '已刷油 ✓' : '刷蒜蓉油'}
@@ -995,8 +995,10 @@
 
           <div class="canvas-shell card" id="canvasShell">
             <canvas id="stageCanvas" class="stage-canvas"></canvas>
+            <div class="drop-overlay" id="dropOverlay" hidden><span class="drop-badge" id="dropBadge">⬆️ 拖到操作台松手放入</span></div>
             <div class="toast-pill ${statusTone}" id="stageFeedback" ${feedbackText ? '' : 'hidden'}>${feedbackText}</div>
           </div>
+          <div class="drag-ghost" id="dragGhost" hidden></div>
 
           ${step.type !== 'bake' ? `
             <div class="meter-card card-cream">
@@ -1027,6 +1029,111 @@
       initStageCanvas(step);
     }
 
+    function attachDragToCanvas(el, opts) {
+      if (!el) return;
+      let pointerId = null;
+      let startX = 0;
+      let startY = 0;
+      let isDragging = false;
+      let isOver = false;
+
+      const getDropCheck = (cx, cy) => {
+        const c = document.getElementById('stageCanvas');
+        if (!c) return { over: false, x: 160, y: 120 };
+        const r = c.getBoundingClientRect();
+        const pad = 22;
+        const over = cx >= r.left - pad && cx <= r.right + pad && cy >= r.top - pad && cy <= r.bottom + pad;
+        const x = Math.max(24, Math.min(r.width - 24, cx - r.left));
+        const y = Math.max(24, Math.min(r.height - 24, cy - r.top));
+        return { over, x, y, w: r.width, h: r.height };
+      };
+
+      const cleanup = () => {
+        el.classList.remove('dragging');
+        const ghost = document.getElementById('dragGhost');
+        const overlay = document.getElementById('dropOverlay');
+        const shell = document.getElementById('canvasShell');
+        if (ghost) { ghost.hidden = true; ghost.classList.remove('over-target'); }
+        if (overlay) { overlay.hidden = true; overlay.classList.remove('ready'); }
+        if (shell) { shell.classList.remove('drop-active', 'drop-ready'); }
+        pointerId = null;
+        isDragging = false;
+        isOver = false;
+      };
+
+      el.addEventListener('pointerdown', (e) => {
+        if (opts.isDone && opts.isDone()) return;
+        e.preventDefault();
+        pointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        isDragging = false;
+        isOver = false;
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (pointerId !== e.pointerId) return;
+        const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+        if (!isDragging && dist > 8) {
+          isDragging = true;
+          el.classList.add('dragging');
+          const ghost = document.getElementById('dragGhost');
+          const overlay = document.getElementById('dropOverlay');
+          const shell = document.getElementById('canvasShell');
+          if (ghost) {
+            ghost.innerHTML = (opts.imgSrc
+              ? `<img class="drag-ghost-img" src="${opts.imgSrc}" alt="" />`
+              : `<span class="drag-ghost-emoji">${opts.emoji || '🧈'}</span>`)
+              + `<span class="drag-ghost-label">${opts.label}</span>`;
+            ghost.hidden = false;
+          }
+          if (overlay) overlay.hidden = false;
+          if (shell) shell.classList.add('drop-active');
+          Sound.vibrate(6);
+        }
+        if (isDragging) {
+          const ghost = document.getElementById('dragGhost');
+          const overlay = document.getElementById('dropOverlay');
+          const badge = document.getElementById('dropBadge');
+          const shell = document.getElementById('canvasShell');
+          if (ghost) {
+            ghost.style.left = `${e.clientX}px`;
+            ghost.style.top = `${e.clientY}px`;
+          }
+          const check = getDropCheck(e.clientX, e.clientY);
+          isOver = check.over;
+          if (ghost) ghost.classList.toggle('over-target', isOver);
+          if (overlay) overlay.classList.toggle('ready', isOver);
+          if (shell) shell.classList.toggle('drop-ready', isOver);
+          if (badge) {
+            badge.textContent = isOver
+              ? `✨ 松手放入「${opts.label}」！`
+              : `⬆️ 拖到上方操作台松手放入`;
+          }
+        }
+      });
+
+      el.addEventListener('pointerup', (e) => {
+        if (pointerId !== e.pointerId) return;
+        const wasDragging = isDragging;
+        const check = getDropCheck(e.clientX, e.clientY);
+        cleanup();
+        if (opts.isDone && opts.isDone()) return;
+        if (wasDragging) {
+          if (check.over) {
+            opts.onTrigger({ x: check.x, y: check.y, dragged: true });
+          } else {
+            showToast('拖到上方操作台松手放入，或直接轻点哦');
+          }
+        } else {
+          opts.onTrigger({ x: (check.w || 320) / 2, y: (check.h || 240) / 2 - 12, dragged: false });
+        }
+      });
+
+      el.addEventListener('pointercancel', cleanup);
+    }
+
     function bindStepEvents(step) {
       document.getElementById('tipToggleBtn').addEventListener('click', (ev) => {
         showTip = !showTip;
@@ -1038,42 +1145,45 @@
 
       if (step.type === 'mix') {
         appEl.querySelectorAll('[data-ing-idx]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.ingIdx);
-            const ing = ingredientList[idx];
-            if (!ing || ing.added) return;
-            if (ing.type === 'salt' && state.lastIngredientType === 'yeast') {
-              state.saltOnYeast = true;
-              feedbackText = '💡 哎呀！盐直接压在酵母上了，下次中间隔开粉类更好哦';
-              statusTone = 'warn';
-            } else {
-              feedbackText = `倒入了 ${ing.name} ${ing.amount}`;
-              statusTone = 'normal';
-            }
-            state.lastIngredientType = ing.type;
-            state.addedIngredients.push({ ...ing });
-            ingredientList[idx] = { ...ing, added: true };
+          const idx = Number(btn.dataset.ingIdx);
+          const ing0 = ingredientList[idx];
+          attachDragToCanvas(btn, {
+            label: `${ing0.name} ${ing0.amount}`,
+            imgSrc: `./assets/images/ingredients/${ing0.id}.png`,
+            isDone: () => !ingredientList[idx] || ingredientList[idx].added,
+            onTrigger: (drop) => {
+              const ing = ingredientList[idx];
+              if (!ing || ing.added) return;
+              if (ing.type === 'salt' && state.lastIngredientType === 'yeast') {
+                state.saltOnYeast = true;
+                feedbackText = '💡 哎呀！盐直接压在酵母上了，下次中间隔开粉类更好哦';
+                statusTone = 'warn';
+              } else {
+                feedbackText = `${drop.dragged ? '🥣 拖入' : '倒入了'} ${ing.name} ${ing.amount}`;
+                statusTone = 'normal';
+              }
+              state.lastIngredientType = ing.type;
+              state.addedIngredients.push({ ...ing });
+              ingredientList[idx] = { ...ing, added: true };
 
-            btn.classList.add('added');
-            const wrap = btn.querySelector('.ing-thumb-wrap');
-            if (wrap && !wrap.querySelector('.ing-done-mask')) {
-              const mask = document.createElement('div');
-              mask.className = 'ing-done-mask';
-              mask.textContent = '✓';
-              wrap.appendChild(mask);
-            }
-            const cnt = document.getElementById('addedCnt');
-            if (cnt) cnt.textContent = String(state.addedIngredients.length);
+              btn.classList.add('added');
+              const wrap = btn.querySelector('.ing-thumb-wrap');
+              if (wrap && !wrap.querySelector('.ing-done-mask')) {
+                const mask = document.createElement('div');
+                mask.className = 'ing-done-mask';
+                mask.textContent = '✓';
+                wrap.appendChild(mask);
+              }
+              const cnt = document.getElementById('addedCnt');
+              if (cnt) cnt.textContent = String(state.addedIngredients.length);
 
-            Sound.play('sprinkle', 60);
-            Sound.vibrate(10);
-            const c = document.getElementById('stageCanvas');
-            if (c) {
+              Sound.play('sprinkle', 60);
+              Sound.vibrate(10);
               const pCol = ing.id === 'wholewheat' ? '#B78852' : ing.id === 'egg' ? '#F6B22B' : ing.id === 'water' ? '#BCE2F8' : ing.color;
-              spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 12, 18, pCol, 3.4);
-              spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, `+ ${ing.name}`, '#9C5A22');
+              spawnParticles(drop.x, drop.y, 20, pCol, 3.6);
+              spawnFloater(drop.x, Math.max(36, drop.y - 16), `+ ${ing.name}`, '#9C5A22');
+              updateHUD();
             }
-            updateHUD();
           });
         });
       }
@@ -1113,126 +1223,163 @@
       }
 
       if (step.type === 'roll' && step.needsButterSlab) {
-        document.getElementById('placeButterBtn').addEventListener('click', (ev) => {
-          if (state.butterAdded) return;
-          state.butterAdded = true;
-          Sound.play('tap', 0);
-          ev.currentTarget.textContent = '已放入 ✓';
-          ev.currentTarget.classList.add('done-pill');
-          document.getElementById('butterSub').textContent = '已稳稳包裹在面团中央，轻柔上下擀开！';
-          const c = document.getElementById('stageCanvas');
-          if (c) spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, '🧈 冰黄油就位!', '#C48418');
-          feedbackText = '🧈 已放上冰片状黄油！请轻柔匀速上下擀开';
-          statusTone = 'good';
-          updateHUD();
+        attachDragToCanvas(document.getElementById('butterToolCard'), {
+          label: '冰片状发酵黄油 (125g)',
+          emoji: '🧈',
+          isDone: () => state.butterAdded,
+          onTrigger: (drop) => {
+            state.butterAdded = true;
+            Sound.play('tap', 0);
+            Sound.vibrate(14);
+            const btn = document.getElementById('placeButterBtn');
+            const card = document.getElementById('butterToolCard');
+            if (btn) { btn.textContent = '已放入 ✓'; btn.classList.add('done-pill'); }
+            if (card) card.classList.add('done-card');
+            document.getElementById('butterSub').textContent = '已稳稳包裹在面团中央，轻柔上下擀开！';
+            spawnParticles(drop.x, drop.y, 18, '#F6D365', 3.4);
+            spawnFloater(drop.x, Math.max(36, drop.y - 14), '🧈 冰黄油就位!', '#C48418');
+            feedbackText = '🧈 已放上冰片状黄油！请轻柔匀速上下擀开';
+            statusTone = 'good';
+            updateHUD();
+          }
         });
       }
 
       if (step.type === 'shape' && step.needsCore) {
-        document.getElementById('placeCoreBtn').addEventListener('click', (ev) => {
-          if (state.coreAdded) return;
-          state.coreAdded = true;
-          Sound.play('tap', 0);
-          ev.currentTarget.textContent = '已就位 ✓';
-          ev.currentTarget.classList.add('done-pill');
-          document.getElementById('coreSub').textContent = '已就位！现在开始在画布上整形吧';
-          const c = document.getElementById('stageCanvas');
-          if (c) spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, '🧈 配料就位!', '#C48418');
-          feedbackText = '✨ 已就位！按画面提示开始整形吧';
-          statusTone = 'good';
-          updateHUD();
+        attachDragToCanvas(document.getElementById('coreToolCard'), {
+          label: step.coreName || '核心配料',
+          emoji: '🧈',
+          isDone: () => state.coreAdded,
+          onTrigger: (drop) => {
+            state.coreAdded = true;
+            Sound.play('tap', 0);
+            Sound.vibrate(14);
+            const btn = document.getElementById('placeCoreBtn');
+            const card = document.getElementById('coreToolCard');
+            if (btn) { btn.textContent = '已就位 ✓'; btn.classList.add('done-pill'); }
+            if (card) card.classList.add('done-card');
+            document.getElementById('coreSub').textContent = '已就位！现在开始在画布上整形吧';
+            spawnParticles(drop.x, drop.y, 18, '#F7D36A', 3.4);
+            spawnFloater(drop.x, Math.max(36, drop.y - 14), `✨ ${step.coreName}就位!`, '#C48418');
+            feedbackText = '✨ 已就位！按画面提示开始整形吧';
+            statusTone = 'good';
+            updateHUD();
+          }
         });
       }
 
       if (step.type === 'topping' && step.mode === 'water-salt') {
-        document.getElementById('sprayBtn').addEventListener('click', (ev) => {
-          state.sprayed = true;
-          Sound.play('sprinkle', 0);
-          ev.currentTarget.textContent = '已喷水 ✓';
-          ev.currentTarget.classList.add('done-pill');
-          document.getElementById('spraySub').textContent = '已喷雾！轻点上方生海盐卷撒 4–9 粒海盐';
-          const c = document.getElementById('stageCanvas');
-          if (c) {
-            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 12, 18, 'rgba(135,206,250,0.85)', 3.6);
-            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, '💧 细密水雾!', '#3B82B6');
+        attachDragToCanvas(document.getElementById('sprayToolCard'), {
+          label: '细密清水喷雾',
+          emoji: '💧',
+          isDone: () => state.sprayed,
+          onTrigger: (drop) => {
+            state.sprayed = true;
+            Sound.play('sprinkle', 0);
+            Sound.vibrate(10);
+            const btn = document.getElementById('sprayBtn');
+            const card = document.getElementById('sprayToolCard');
+            if (btn) { btn.textContent = '已喷水 ✓'; btn.classList.add('done-pill'); }
+            if (card) card.classList.add('done-card');
+            document.getElementById('spraySub').textContent = '已喷雾！轻点上方生海盐卷撒 4–9 粒海盐';
+            spawnParticles(drop.x, drop.y, 20, 'rgba(135,206,250,0.88)', 3.8);
+            spawnFloater(drop.x, Math.max(36, drop.y - 14), '💧 细密水雾!', '#3B82B6');
+            feedbackText = '💧 水雾喷好啦！轻点面包撒上 4–9 粒海盐';
+            statusTone = 'good';
+            updateHUD();
           }
-          feedbackText = '💧 水雾喷好啦！轻点面包撒上 4–9 粒海盐';
-          statusTone = 'good';
-          updateHUD();
         });
       }
 
       if (step.type === 'topping' && step.mode === 'dust-score') {
-        document.getElementById('dustBtn').addEventListener('click', (ev) => {
-          state.dusted = true;
-          Sound.play('sprinkle', 0);
-          ev.currentTarget.textContent = '已筛粉 ✓';
-          ev.currentTarget.classList.add('done-pill');
-          document.getElementById('dustSub').textContent = '雪白粉底完成！沿虚线弧线一刀划开割包';
-          const c = document.getElementById('stageCanvas');
-          if (c) {
-            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 18, 24, '#FFFFFF', 4.2);
-            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.28, '❄️ 雪白筛粉!', '#8A6238');
+        attachDragToCanvas(document.getElementById('dustToolCard'), {
+          label: '雪白手粉筛',
+          emoji: '❄️',
+          isDone: () => state.dusted,
+          onTrigger: (drop) => {
+            state.dusted = true;
+            Sound.play('sprinkle', 0);
+            Sound.vibrate(10);
+            const btn = document.getElementById('dustBtn');
+            const card = document.getElementById('dustToolCard');
+            if (btn) { btn.textContent = '已筛粉 ✓'; btn.classList.add('done-pill'); }
+            if (card) card.classList.add('done-card');
+            document.getElementById('dustSub').textContent = '雪白粉底完成！沿虚线弧线一刀划开割包';
+            spawnParticles(drop.x, drop.y, 24, '#FFFFFF', 4.2);
+            spawnFloater(drop.x, Math.max(36, drop.y - 14), '❄️ 雪白筛粉!', '#8A6238');
+            feedbackText = '❄️ 筛好雪白面粉！请沿弧线一刀划出割包耳朵';
+            statusTone = 'good';
+            updateHUD();
           }
-          feedbackText = '❄️ 筛好雪白面粉！请沿弧线一刀划出割包耳朵';
-          statusTone = 'good';
-          updateHUD();
         });
       }
 
       if (step.type === 'topping' && step.mode === 'bagel-boil') {
-        document.getElementById('boilBtn').addEventListener('click', (ev) => {
-          state.boiled = true;
-          Sound.play('sprinkle', 0);
-          Sound.vibrate(18);
-          ev.currentTarget.textContent = '已烫煮 ✓';
-          ev.currentTarget.classList.add('done-pill');
-          document.getElementById('boilSub').textContent = '烫煮完成表皮发亮！轻点贝果撒白芝麻';
-          const c = document.getElementById('stageCanvas');
-          if (c) {
-            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 12, 22, '#FFF3C4', 3.8);
-            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.26, '🫧 90°C 烫煮 30s!', '#B8641C');
+        attachDragToCanvas(document.getElementById('boilToolCard'), {
+          label: '90°C 糖水烫煮',
+          emoji: '🫧',
+          isDone: () => state.boiled,
+          onTrigger: (drop) => {
+            state.boiled = true;
+            Sound.play('sprinkle', 0);
+            Sound.vibrate(18);
+            const btn = document.getElementById('boilBtn');
+            const card = document.getElementById('boilToolCard');
+            if (btn) { btn.textContent = '已烫煮 ✓'; btn.classList.add('done-pill'); }
+            if (card) card.classList.add('done-card');
+            document.getElementById('boilSub').textContent = '烫煮完成表皮发亮！轻点贝果撒白芝麻';
+            spawnParticles(drop.x, drop.y, 22, '#FFF3C4', 3.8);
+            spawnFloater(drop.x, Math.max(36, drop.y - 14), '🫧 90°C 烫煮 30s!', '#B8641C');
+            feedbackText = '🫧 糖水烫煮完成！表皮发亮了，点贝果撒白芝麻吧';
+            statusTone = 'good';
+            updateHUD();
           }
-          feedbackText = '🫧 糖水烫煮完成！表皮发亮了，点贝果撒白芝麻吧';
-          statusTone = 'good';
-          updateHUD();
         });
       }
 
       if (step.type === 'topping' && step.mode === 'lye-bath') {
-        document.getElementById('lyeBtn').addEventListener('click', (ev) => {
-          state.boiled = true;
-          Sound.play('sprinkle', 0);
-          Sound.vibrate(18);
-          ev.currentTarget.textContent = '已浸碱 ✓';
-          ev.currentTarget.classList.add('done-pill');
-          document.getElementById('lyeSub').textContent = '碱水浴完成！轻点碱水结撒 4–9 粒粗岩盐';
-          const c = document.getElementById('stageCanvas');
-          if (c) {
-            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 12, 22, '#E5F2FF', 3.8);
-            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.26, '🧪 4% 冰碱水浴 20s!', '#3C6E9C');
+        attachDragToCanvas(document.getElementById('lyeToolCard'), {
+          label: '4% 冰碱水浴',
+          emoji: '🧪',
+          isDone: () => state.boiled,
+          onTrigger: (drop) => {
+            state.boiled = true;
+            Sound.play('sprinkle', 0);
+            Sound.vibrate(18);
+            const btn = document.getElementById('lyeBtn');
+            const card = document.getElementById('lyeToolCard');
+            if (btn) { btn.textContent = '已浸碱 ✓'; btn.classList.add('done-pill'); }
+            if (card) card.classList.add('done-card');
+            document.getElementById('lyeSub').textContent = '碱水浴完成！轻点碱水结撒 4–9 粒粗岩盐';
+            spawnParticles(drop.x, drop.y, 22, '#E5F2FF', 3.8);
+            spawnFloater(drop.x, Math.max(36, drop.y - 14), '🧪 4% 冰碱水浴 20s!', '#3C6E9C');
+            feedbackText = '🧪 碱水浸泡到位！轻点碱水结撒 4–9 粒粗岩盐吧';
+            statusTone = 'good';
+            updateHUD();
           }
-          feedbackText = '🧪 碱水浸泡到位！轻点碱水结撒 4–9 粒粗岩盐吧';
-          statusTone = 'good';
-          updateHUD();
         });
       }
 
       if (step.type === 'topping' && step.mode === 'baguette-score') {
-        document.getElementById('garlicBtn').addEventListener('click', (ev) => {
-          state.dusted = true;
-          Sound.play('roll', 0);
-          ev.currentTarget.textContent = '已刷油 ✓';
-          ev.currentTarget.classList.add('done-pill');
-          document.getElementById('garlicSub').textContent = '蒜蓉黄油刷好！沿虚线斜划 4 道经典割口';
-          const c = document.getElementById('stageCanvas');
-          if (c) {
-            spawnParticles(c.clientWidth / 2, c.clientHeight / 2 - 10, 18, '#FCE482', 3.2);
-            spawnFloater(c.clientWidth / 2, c.clientHeight * 0.26, '🧄 蒜蓉欧芹黄油!', '#5B8442');
+        attachDragToCanvas(document.getElementById('garlicToolCard'), {
+          label: '蒜蓉欧芹黄油',
+          emoji: '🧄',
+          isDone: () => state.dusted,
+          onTrigger: (drop) => {
+            state.dusted = true;
+            Sound.play('roll', 0);
+            Sound.vibrate(10);
+            const btn = document.getElementById('garlicBtn');
+            const card = document.getElementById('garlicToolCard');
+            if (btn) { btn.textContent = '已刷油 ✓'; btn.classList.add('done-pill'); }
+            if (card) card.classList.add('done-card');
+            document.getElementById('garlicSub').textContent = '蒜蓉黄油刷好！沿虚线斜划 4 道经典割口';
+            spawnParticles(drop.x, drop.y, 18, '#FCE482', 3.2);
+            spawnFloater(drop.x, Math.max(36, drop.y - 14), '🧄 蒜蓉欧芹黄油!', '#5B8442');
+            feedbackText = '🧄 蒜蓉黄油刷满！沿斜虚线划出法棍经典割口';
+            statusTone = 'good';
+            updateHUD();
           }
-          feedbackText = '🧄 蒜蓉黄油刷满！沿斜虚线划出法棍经典割口';
-          statusTone = 'good';
-          updateHUD();
         });
       }
 

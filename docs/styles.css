@@ -564,12 +564,119 @@ html, body {
   background: #FFFDF8;
   border: 1.5px solid #E8D2B2;
   box-shadow: 0 2px 6px rgba(138, 86, 42, 0.06);
-  cursor: pointer;
+  cursor: grab;
   text-align: left;
   font-family: inherit;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.14s ease, opacity 0.14s ease, border-color 0.14s ease;
 }
-.ing-chip:active { background: #FFF2DE; border-color: #DF9B52; }
-.ing-chip.added { background: #F4FAF2; border-color: #B9D8B3; opacity: 0.78; }
+.ing-chip:active { background: #FFF2DE; border-color: #DF9B52; cursor: grabbing; }
+.ing-chip.added { background: #F4FAF2; border-color: #B9D8B3; opacity: 0.78; cursor: default; touch-action: auto; }
+.ing-chip.dragging, .drag-card.dragging { opacity: 0.38; transform: scale(0.96); }
+
+.drag-card {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  transition: transform 0.14s ease, opacity 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.drag-card:active { cursor: grabbing; background: #FFF8EC; border-color: #E2A159; }
+.drag-card.done-card { touch-action: auto; cursor: default; }
+
+.drag-hint-pill {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #B56926;
+  background: #FEF1DC;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.canvas-shell.drop-active {
+  border-color: #E59445;
+  box-shadow: 0 0 0 3px rgba(229, 148, 69, 0.22), 0 8px 20px rgba(186, 108, 42, 0.16);
+}
+.canvas-shell.drop-ready {
+  border-color: #63A05A;
+  box-shadow: 0 0 0 4px rgba(99, 160, 90, 0.28), 0 10px 26px rgba(84, 145, 74, 0.26);
+}
+.drop-overlay {
+  position: absolute;
+  inset: 7px;
+  border-radius: 12px;
+  border: 2px dashed rgba(224, 134, 52, 0.8);
+  background: rgba(255, 249, 236, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 12;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.drop-overlay[hidden] { display: none; }
+.drop-overlay.ready {
+  border-color: #55934D;
+  background: rgba(232, 247, 228, 0.52);
+}
+.drop-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(186, 98, 28, 0.92);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(126, 62, 16, 0.28);
+}
+.drop-overlay.ready .drop-badge {
+  background: rgba(74, 134, 65, 0.95);
+}
+
+.drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px 7px 9px;
+  border-radius: 999px;
+  background: #FFFDF8;
+  border: 2px solid #E59445;
+  box-shadow: 0 14px 28px rgba(112, 62, 22, 0.28);
+  transform: translate(-50%, -88%) scale(1.08) rotate(-3deg);
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  white-space: nowrap;
+}
+.drag-ghost[hidden] { display: none; }
+.drag-ghost.over-target {
+  transform: translate(-50%, -94%) scale(1.16) rotate(0deg);
+  border-color: #5D9B54;
+  box-shadow: 0 16px 34px rgba(74, 134, 65, 0.36);
+}
+.drag-ghost-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #EFE0C8;
+  background: #FFF9EE;
+}
+.drag-ghost-emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+.drag-ghost-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #4A301F;
+}
 
 .ing-thumb-wrap {
   position: relative;
